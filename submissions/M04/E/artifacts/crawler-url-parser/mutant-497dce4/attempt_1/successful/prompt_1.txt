@@ -15,7 +15,8 @@ const result_normalize_options = {
 	stripFragment: true,
 	normalizeHttps: false,
 	normalizeProtocol: true,
-	removeQueryParameters: [/^utm_\w+/i, 'ref']
+   	removeQueryParameters: [/^utm_\W+/i, 'ref']
+
 }
 
 function _has_illegal_chars(str) {
@@ -99,13 +100,13 @@ function extract(data, sourceUrl) {
 	$('a').each(function (i, el) {
 		let href = $(this).attr('href');
 		let text = $(this).text().trim();
-		//href = href.replace(/;.*$/g,"");
+		<PLACEHOLDER>
 		if (typeof href == "undefined" || href.length < 3 || /^(javascript|mailto:|ftp:)/ig.test(href)) return;
 
 		let currentUrl = parse(href, baseUrlStr);
 
 		if (currentUrl && currentUrl.url) {
-			<PLACEHOLDER>
+			if (urlMap.has(currentUrl.url)) {
 				let tmpUrl = urlMap.get(currentUrl.url);
 				if (!tmpUrl.text.includes(text)) {
 					tmpUrl.text = `${tmpUrl.text} ${text}`;
@@ -189,8 +190,7 @@ module.exports.gettype = gettype;
 
 //for testing purpose
 if (!module.parent) {
-   	console.log("");
-
+	console.log("for testing purpose");
 	//getlevel("www.domain.com/aaa/bbb/","www.domain.com/aaa/bbb/ccc");
 	//let res1 = getlevel("sub.domain.com/aaa/bbb/","sub.domain.com/aaa/bbb/ccc");
 	//let res2 = getlevel("sub.domain.com/aaa/bbb/ccc/ddd","sub.domain.com/aaa/bbb/ccc");
@@ -217,10 +217,10 @@ if (!module.parent) {
 
 In the original code, <PLACEHOLDER> has the value:
 
--   			if (urlMap.has(currentUrl.url)) {
+-   		if (typeof href == "undefined" || href.length < 3 || /^(javascript|mailto:|ftp:)/ig.test(href)) return;
 In the mutated code, <PLACEHOLDER> has the value:
 
-+   			if (false) {
++   		if (false) return;
 
 
 YOUR TASK
@@ -229,7 +229,7 @@ Write one Jest test file that:
     2. Fails when run against the mutated code.
     3. Tests the behavior of the mutated file in a way that reliably detects the mutation.
 The test will be saved at the following path, relative to this test-generation project’s root:
-generated_tests\deepseek-flash\temp_0.5\withoutTests\2026-11-26_23-33\artifacts\crawler-url-parser\attempt_1\pending_category\mutant-497dce4\testCase.test.ts
+generated_tests_E_ROUNDS\deepseek-flash\temp_0.5\withoutTests\2026-11-28_23-33\artifacts\crawler-url-parser\attempt_1\pending_category\mutant-8043845\testCase.test.ts
 
 ALLOWED LIBRARIES
 You may use:

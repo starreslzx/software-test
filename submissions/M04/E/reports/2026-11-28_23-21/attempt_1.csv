@@ -1,0 +1,4 @@
+Project Name,#Tested mutants,successful,fail_syntax_error,fail_forbidden_libraries,fail_fail_on_original,fail_pass_on_mutation,average time,average tokens_in,average tokens_out
+countries-and-timezones,1,,,,1,,41.00,1474.00,94.00
+Complex.js,0,1,,,,,18.00,10461.00,71.00
+Total,1,1,,,1,,41.00,1474.00,94.00

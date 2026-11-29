@@ -1,0 +1,26 @@
+FAIL generated_tests_E_ROUNDS/deepseek-flash/temp_0.5/withoutTests/2026-11-29_01-19/artifacts/q/attempt_3/pending_category/mutant-727d8b5/testCase.test.ts
+  Q.any progress notifications
+    × forwards progress notifications with index and value from pending promises (36 ms)
+
+  ● Q.any progress notifications › forwards progress notifications with index and value from pending promises
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1
+    Received: 0
+
+      26 |             setTimeout(() => {
+      27 |                 try {
+    > 28 |                     expect(progressEvents.length).toBe(1);
+         |                                                   ^
+      29 |                     expect(progressEvents[0]).toEqual({ index: 0, value: "halfway" });
+      30 |                     done();
+      31 |                 } catch (e) {
+
+      at Timeout.toBe [as _onTimeout] (generated_tests_E_ROUNDS/deepseek-flash/temp_0.5/withoutTests/2026-11-29_01-19/artifacts/q/attempt_3/pending_category/mutant-727d8b5/testCase.test.ts:28:51)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 1 total
+Snapshots:   0 total
+Time:        1.624 s, estimated 2 s
+Ran all test suites within paths "D:\桌面\软测小组报告\repro\official\source-code\generated_tests_E_ROUNDS\deepseek-flash\temp_0.5\withoutTests\2026-11-29_01-19\artifacts\q\attempt_3\pending_category\mutant-727d8b5\testCase.test.ts".

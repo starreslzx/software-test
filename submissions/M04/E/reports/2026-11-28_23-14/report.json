@@ -1,0 +1,83 @@
+{
+  "Complex.js": {
+    "attempts": {
+      "attempt_1": {
+        "fail_forbidden_libraries": {
+          "mutant-2fa9afb": {
+            "time": 3,
+            "tokensIn": 10476,
+            "tokensOut": 283,
+            "address": "generated_tests_E_ROUNDS\\deepseek-flash\\temp_0.5\\withoutTests\\2026-11-28_23-14\\artifacts\\Complex.js\\attempt_1\\fail_forbidden_libraries\\mutant-2fa9afb"
+          },
+          "mutant-44bef4d": {
+            "time": 2,
+            "tokensIn": 10459,
+            "tokensOut": 156,
+            "address": "generated_tests_E_ROUNDS\\deepseek-flash\\temp_0.5\\withoutTests\\2026-11-28_23-14\\artifacts\\Complex.js\\attempt_1\\fail_forbidden_libraries\\mutant-44bef4d"
+          },
+          "mutant-c8c916d": {
+            "time": 2,
+            "tokensIn": 10480,
+            "tokensOut": 223,
+            "address": "generated_tests_E_ROUNDS\\deepseek-flash\\temp_0.5\\withoutTests\\2026-11-28_23-14\\artifacts\\Complex.js\\attempt_1\\fail_forbidden_libraries\\mutant-c8c916d"
+          }
+        }
+      },
+      "attempt_2": {
+        "fail_pass_on_mutation": {
+          "mutant-c8c916d": {
+            "time": 17,
+            "tokensIn": 21261,
+            "tokensOut": 431,
+            "address": "generated_tests_E_ROUNDS\\deepseek-flash\\temp_0.5\\withoutTests\\2026-11-28_23-14\\artifacts\\Complex.js\\attempt_2\\fail_pass_on_mutation\\mutant-c8c916d"
+          }
+        },
+        "successful": {
+          "mutant-2fa9afb": {
+            "time": 20,
+            "tokensIn": 21313,
+            "tokensOut": 551,
+            "address": "generated_tests_E_ROUNDS\\deepseek-flash\\temp_0.5\\withoutTests\\2026-11-28_23-14\\artifacts\\Complex.js\\attempt_2\\successful\\mutant-2fa9afb"
+          },
+          "mutant-44bef4d": {
+            "time": 16,
+            "tokensIn": 21152,
+            "tokensOut": 273,
+            "address": "generated_tests_E_ROUNDS\\deepseek-flash\\temp_0.5\\withoutTests\\2026-11-28_23-14\\artifacts\\Complex.js\\attempt_2\\successful\\mutant-44bef4d"
+          }
+        }
+      },
+      "attempt_3": {
+        "fail_pass_on_mutation": {
+          "mutant-c8c916d": {
+            "time": 33,
+            "tokensIn": 32326,
+            "tokensOut": 810,
+            "address": "generated_tests_E_ROUNDS\\deepseek-flash\\temp_0.5\\withoutTests\\2026-11-28_23-14\\artifacts\\Complex.js\\attempt_3\\fail_pass_on_mutation\\mutant-c8c916d"
+          }
+        }
+      },
+      "attempt_4": {
+        "fail_pass_on_mutation": {
+          "mutant-c8c916d": {
+            "time": 49,
+            "tokensIn": 43846,
+            "tokensOut": 1218,
+            "address": "generated_tests_E_ROUNDS\\deepseek-flash\\temp_0.5\\withoutTests\\2026-11-28_23-14\\artifacts\\Complex.js\\attempt_4\\fail_pass_on_mutation\\mutant-c8c916d"
+          }
+        }
+      },
+      "attempt_5": {
+        "EQUIVALENT": {
+          "mutant-c8c916d": {
+            "time": 51,
+            "tokensIn": 55850,
+            "tokensOut": 1222,
+            "address": "generated_tests_E_ROUNDS\\deepseek-flash\\temp_0.5\\withoutTests\\2026-11-28_23-14\\artifacts\\Complex.js\\attempt_5\\EQUIVALENT\\mutant-c8c916d"
+          }
+        }
+      }
+    },
+    "errors": []
+  }
+}

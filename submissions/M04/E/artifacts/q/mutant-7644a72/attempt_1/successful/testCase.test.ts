@@ -1,50 +1,53 @@
-import * as fs from "fs";
 import * as path from "path";
 
-class ReturnValue {
-    value: any;
+describe("Q generator return value shim", () => {
+    it("uses the global ReturnValue constructor when one is defined", () => {
+        const qPath = path.resolve(
+            __dirname,
+            "../../../../../../../../../../../../subject_repositories/q/q.js"
+        );
 
-    constructor(value: any) {
-        this.value = value;
-    }
-}
-
-function locateQModule(): string {
-    let directory = __dirname;
-
-    // Walk up from the test file until the Q subject module is found.
-    while (true) {
-        const candidate = path.join(directory, "subject_repositories", "q", "q.js");
-        if (fs.existsSync(candidate)) {
-            return candidate;
+        // Simulate a SpiderMonkey-style environment that provides a global
+        // ReturnValue constructor. Q should pick it up and use it for the
+        // Q.return / Q["return"] mechanism.
+        class FakeReturnValue {
+            public value: any;
+            constructor(value: any) {
+                this.value = value;
+            }
         }
 
-        const parent = path.dirname(directory);
-        if (parent === directory) {
-            throw new Error("Could not locate subject_repositories/q/q.js");
-        }
-        directory = parent;
-    }
-}
-
-// Q inspects the global ReturnValue constructor when it loads, emulating
-// SpiderMonkey's generator return-value support.
-(global as any).ReturnValue = ReturnValue;
-
-const qModulePath = path.relative(__dirname, locateQModule());
-const Q = require(qModulePath);
-
-describe("Q.return with a global ReturnValue constructor", () => {
-    it("throws an instance of the provided ReturnValue with the given value", () => {
-        let error: any = null;
+        const globalAny = global as any;
+        const hadReturnValue = Object.prototype.hasOwnProperty.call(
+            globalAny,
+            "ReturnValue"
+        );
+        const previousReturnValue = globalAny.ReturnValue;
+        globalAny.ReturnValue = FakeReturnValue;
 
         try {
-            Q["return"]("generator result");
-        } catch (e) {
-            error = e;
-        }
+            // Fresh module load so the shim initialization runs with the
+            // global ReturnValue in place.
+            jest.resetModules();
+            // eslint-disable-next-line @typescript-eslint/no-var-requires
+            const Q = require(qPath);
 
-        expect(error).toBeInstanceOf(ReturnValue);
-        expect(error.value).toBe("generator result");
+            let thrown: any;
+            try {
+                Q["return"]("sentinel-value");
+            } catch (e) {
+                thrown = e;
+            }
+
+            expect(thrown).toBeInstanceOf(FakeReturnValue);
+            expect(thrown.value).toBe("sentinel-value");
+        } finally {
+            if (hadReturnValue) {
+                globalAny.ReturnValue = previousReturnValue;
+            } else {
+                delete globalAny.ReturnValue;
+            }
+            jest.resetModules();
+        }
     });
 });

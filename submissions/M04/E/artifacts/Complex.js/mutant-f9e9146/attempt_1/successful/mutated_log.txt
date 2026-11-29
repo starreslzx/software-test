@@ -1,0 +1,26 @@
+FAIL generated_tests_E_ROUNDS/deepseek-flash/temp_0.5/withoutTests/2026-11-28_22-49/artifacts/Complex.js/attempt_1/pending_category/mutant-f9e9146/testCase.test.ts
+  Complex.js ESM interop marker
+    × exposes __esModule as a non-enumerable true-valued property (11 ms)
+
+  ● Complex.js ESM interop marker › exposes __esModule as a non-enumerable true-valued property
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+       6 |
+       7 |     expect(descriptor).toBeDefined();
+    >  8 |     expect(descriptor!.value).toBe(true);
+         |                               ^
+       9 |     expect(descriptor!.enumerable).toBe(false);
+      10 |   });
+      11 | });
+
+      at Object.toBe (generated_tests_E_ROUNDS/deepseek-flash/temp_0.5/withoutTests/2026-11-28_22-49/artifacts/Complex.js/attempt_1/pending_category/mutant-f9e9146/testCase.test.ts:8:31)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 1 total
+Snapshots:   0 total
+Time:        4.287 s, estimated 23 s
+Ran all test suites within paths "D:\桌面\软测小组报告\repro\official\source-code\generated_tests_E_ROUNDS\deepseek-flash\temp_0.5\withoutTests\2026-11-28_22-49\artifacts\Complex.js\attempt_1\pending_category\mutant-f9e9146\testCase.test.ts".

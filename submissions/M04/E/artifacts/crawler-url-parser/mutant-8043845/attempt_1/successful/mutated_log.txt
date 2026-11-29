@@ -1,31 +1,26 @@
-ts-jest[ts-compiler] (WARN) Unable to process 'D:\桌面\软测小组报告\repro\subject_repositories\crawler-url-parser\crawler-url-parser.js', falling back to original file content. You can also configure Jest config option `transformIgnorePatterns` to ignore D:\桌面\软测小组报告\repro\subject_repositories\crawler-url-parser\crawler-url-parser.js from transformation or make sure that `outDir` in your tsconfig is neither `''` or `'.'`
-FAIL generated_tests/deepseek-flash/temp_0.5/withoutTests/2026-11-26_21-55/artifacts/crawler-url-parser/attempt_1/pending_category/mutant-8043845/testCase.test.ts
-  crawler-url-parser extract
-    × skips anchor hrefs shorter than three characters (10 ms)
+FAIL generated_tests_E_ROUNDS/deepseek-flash/temp_0.5/withoutTests/2026-11-28_23-33/artifacts/crawler-url-parser/attempt_1/pending_category/mutant-8043845/testCase.test.ts
+  extract
+    × should ignore javascript:, mailto:, and ftp: links and links shorter than 3 chars (10 ms)
 
-  ● crawler-url-parser extract › skips anchor hrefs shorter than three characters
+  ● extract › should ignore javascript:, mailto:, and ftp: links and links shorter than 3 chars
 
-    expect(received).toEqual(expected) // deep equality
+    expect(received).toBe(expected) // Object.is equality
 
-    - Expected  - 0
-    + Received  + 1
+    Expected: 1
+    Received: 2
 
-      Array [
-    +   "http://www.example.com/ab",
-        "http://www.example.com/valid-page",
-      ]
+      24 |     expect(urls).toContain("http://example.com/page");
+      25 |
+    > 26 |     expect(result.length).toBe(1);
+         |                           ^
+      27 |     expect(result[0].url).toBe("http://example.com/page");
+      28 |     expect(result[0].text).toBe("valid link");
+      29 |   });
 
-      15 |     const urls = links.map((link: any) => link.url).sort();
-      16 |
-    > 17 |     expect(urls).toEqual(["http://www.example.com/valid-page"]);
-         |                  ^
-      18 |   });
-      19 | });
-
-      at Object.toEqual (generated_tests/deepseek-flash/temp_0.5/withoutTests/2026-11-26_21-55/artifacts/crawler-url-parser/attempt_1/pending_category/mutant-8043845/testCase.test.ts:17:18)
+      at Object.toBe (generated_tests_E_ROUNDS/deepseek-flash/temp_0.5/withoutTests/2026-11-28_23-33/artifacts/crawler-url-parser/attempt_1/pending_category/mutant-8043845/testCase.test.ts:26:27)
 
 Test Suites: 1 failed, 1 total
 Tests:       1 failed, 1 total
 Snapshots:   0 total
-Time:        2.132 s
-Ran all test suites within paths "D:\桌面\软测小组报告\repro\official\source-code\generated_tests\deepseek-flash\temp_0.5\withoutTests\2026-11-26_21-55\artifacts\crawler-url-parser\attempt_1\pending_category\mutant-8043845\testCase.test.ts".
+Time:        1.872 s, estimated 2 s
+Ran all test suites within paths "D:\桌面\软测小组报告\repro\official\source-code\generated_tests_E_ROUNDS\deepseek-flash\temp_0.5\withoutTests\2026-11-28_23-33\artifacts\crawler-url-parser\attempt_1\pending_category\mutant-8043845\testCase.test.ts".

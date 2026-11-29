@@ -1,0 +1,26 @@
+FAIL generated_tests_E_ROUNDS/deepseek-flash/temp_0.5/withoutTests/2026-11-28_23-33/artifacts/crawler-url-parser/attempt_1/pending_category/mutant-bc3e948/testCase.test.ts
+  extract
+    × should preserve the anchor text of extracted links (8 ms)
+
+  ● extract › should preserve the anchor text of extracted links
+
+    expect(received).toEqual(expected) // deep equality
+
+    Expected: ArrayContaining [ObjectContaining {"text": "First Link", "url": "http://www.example.com/page1"}, ObjectContaining {"text": "Second Link", "url": "http://www.example.com/page2"}]
+    Received: [{"text": "", "type": "sublevel", "url": "http://www.example.com/page1"}, {"text": "", "type": "sublevel", "url": "http://www.example.com/page2"}]
+
+      14 |     const result = extract(html, "http://www.example.com/");
+      15 |
+    > 16 |     expect(result).toEqual(
+         |                    ^
+      17 |       expect.arrayContaining([
+      18 |         expect.objectContaining({
+      19 |           url: "http://www.example.com/page1",
+
+      at Object.toEqual (generated_tests_E_ROUNDS/deepseek-flash/temp_0.5/withoutTests/2026-11-28_23-33/artifacts/crawler-url-parser/attempt_1/pending_category/mutant-bc3e948/testCase.test.ts:16:20)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 1 total
+Snapshots:   0 total
+Time:        2.063 s
+Ran all test suites within paths "D:\桌面\软测小组报告\repro\official\source-code\generated_tests_E_ROUNDS\deepseek-flash\temp_0.5\withoutTests\2026-11-28_23-33\artifacts\crawler-url-parser\attempt_1\pending_category\mutant-bc3e948\testCase.test.ts".

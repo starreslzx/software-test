@@ -1,0 +1,61 @@
+{
+  "pull-stream": {
+    "attempts": {
+      "attempt_1": {
+        "fail_fail_on_original": {
+          "mutant-9c883ef": {
+            "time": 8,
+            "tokensIn": 926,
+            "tokensOut": 245,
+            "address": "generated_tests_E_ROUNDS\\deepseek-flash\\temp_0.5\\withoutTests\\2026-11-29_00-30\\artifacts\\pull-stream\\attempt_1\\fail_fail_on_original\\mutant-9c883ef"
+          },
+          "mutant-b35effe": {
+            "time": 12,
+            "tokensIn": 933,
+            "tokensOut": 199,
+            "address": "generated_tests_E_ROUNDS\\deepseek-flash\\temp_0.5\\withoutTests\\2026-11-29_00-30\\artifacts\\pull-stream\\attempt_1\\fail_fail_on_original\\mutant-b35effe"
+          }
+        }
+      },
+      "attempt_2": {
+        "fail_pass_on_mutation": {
+          "mutant-b35effe": {
+            "time": 24,
+            "tokensIn": 2648,
+            "tokensOut": 380,
+            "address": "generated_tests_E_ROUNDS\\deepseek-flash\\temp_0.5\\withoutTests\\2026-11-29_00-30\\artifacts\\pull-stream\\attempt_2\\fail_pass_on_mutation\\mutant-b35effe"
+          }
+        },
+        "successful": {
+          "mutant-9c883ef": {
+            "time": 20,
+            "tokensIn": 2672,
+            "tokensOut": 416,
+            "address": "generated_tests_E_ROUNDS\\deepseek-flash\\temp_0.5\\withoutTests\\2026-11-29_00-30\\artifacts\\pull-stream\\attempt_2\\successful\\mutant-9c883ef"
+          }
+        }
+      },
+      "attempt_3": {
+        "fail_pass_on_mutation": {
+          "mutant-b35effe": {
+            "time": 35,
+            "tokensIn": 4620,
+            "tokensOut": 560,
+            "address": "generated_tests_E_ROUNDS\\deepseek-flash\\temp_0.5\\withoutTests\\2026-11-29_00-30\\artifacts\\pull-stream\\attempt_3\\fail_pass_on_mutation\\mutant-b35effe"
+          }
+        }
+      },
+      "attempt_4": {
+        "successful": {
+          "mutant-b35effe": {
+            "time": 46,
+            "tokensIn": 6848,
+            "tokensOut": 715,
+            "address": "generated_tests_E_ROUNDS\\deepseek-flash\\temp_0.5\\withoutTests\\2026-11-29_00-30\\artifacts\\pull-stream\\attempt_4\\successful\\mutant-b35effe"
+          }
+        }
+      }
+    },
+    "errors": []
+  }
+}

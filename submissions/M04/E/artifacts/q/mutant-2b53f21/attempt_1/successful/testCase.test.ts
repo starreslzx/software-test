@@ -1,27 +1,25 @@
-import * as QModule from "../../../../../../../../../../../../subject_repositories/q/q.js";
+import Q from "../../../../../../../../../../../../subject_repositories/q/q.js";
 
-const Q: any = (QModule as any).default || QModule;
+describe("Q rejection tracking", () => {
+    it("removes a rejection from unhandled reasons once it is handled", async () => {
+        Q.resetUnhandledRejections();
 
-describe("Q unhandled rejection tracking", () => {
-    it("removes a rejection from the unhandled reasons once a rejection handler is attached", (done) => {
-        const failure = new Error("boom");
-        const rejected = Q.reject(failure);
+        const reason = new Error("boom");
+        const rejected = Q.reject(reason);
 
-        expect(Q.getUnhandledReasons()).toHaveLength(1);
-
-        const recovered = rejected.catch(() => "recovered");
-
-        recovered.then(
-            (value: string) => {
-                try {
-                    expect(value).toBe("recovered");
-                    expect(Q.getUnhandledReasons()).toHaveLength(0);
-                    done();
-                } catch (error) {
-                    done(error);
-                }
-            },
-            done
+        // Attach a rejection handler, which should untrack the rejection.
+        const handled = rejected.then(
+            () => "fulfilled",
+            (err: any) => "caught:" + err.message
         );
+
+        const result = await handled;
+        expect(result).toBe("caught:boom");
+
+        // Give Q's nextTick queue a chance to run any pending tasks.
+        await new Promise<void>((resolve) => setTimeout(resolve, 10));
+
+        const reasons = Q.getUnhandledReasons();
+        expect(reasons).toEqual([]);
     });
 });

@@ -1,0 +1,4 @@
+Project Name,#Tested mutants,successful,fail_syntax_error,fail_forbidden_libraries,fail_fail_on_original,fail_pass_on_mutation,average time,average tokens_in,average tokens_out
+node-jsonfile,1,,,,,1,34.00,4897.00,787.00
+node-geo-point,-1,,,,,1,19.00,12822.00,403.00
+Total,0,,,,,2,,,

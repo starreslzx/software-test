@@ -1,0 +1,29 @@
+This test case doesn't meet the criteria (Reminder: The criteria is that the test case must pass on the original code,and fail on the mutated code.)
+ 
+This test case fails on the original code with the following log:
+FAIL generated_tests_E_ROUNDS/deepseek-flash/temp_0.5/withoutTests/2026-11-28_23-47/artifacts/node-dirty/attempt_9/pending_category/mutant-0af9d8e/testCase.test.ts
+  Dirty drain event after write stream drains with empty queue
+    × emits drain after the in-flight write completes when the write stream drains (455 ms)
+
+  ● Dirty drain event after write stream drains with empty queue › emits drain after the in-flight write completes when the write stream drains
+
+    Expected drain event after the write completed
+
+      71 |         setTimeout(() => {
+      72 |           if (drainCount < 1) {
+    > 73 |             finish(new Error("Expected drain event after the write completed"));
+         |                    ^
+      74 |             return;
+      75 |           }
+      76 |           finish();
+
+      at Timeout._onTimeout (generated_tests_E_ROUNDS/deepseek-flash/temp_0.5/withoutTests/2026-11-28_23-47/artifacts/node-dirty/attempt_9/pending_category/mutant-0af9d8e/testCase.test.ts:73:20)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 1 total
+Snapshots:   0 total
+Time:        2.055 s
+Ran all test suites within paths "D:\桌面\软测小组报告\repro\official\source-code\generated_tests_E_ROUNDS\deepseek-flash\temp_0.5\withoutTests\2026-11-28_23-47\artifacts\node-dirty\attempt_9\pending_category\mutant-0af9d8e\testCase.test.ts".
+
+---
+Please try again and give me a new test case.

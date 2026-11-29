@@ -1,0 +1,17 @@
+{
+  "q": {
+    "attempts": {
+      "attempt_1": {
+        "successful": {
+          "mutant-c4ba1f4": {
+            "time": 19,
+            "tokensIn": 15622,
+            "tokensOut": 302,
+            "address": "generated_tests_E_ROUNDS\\deepseek-flash\\temp_0.5\\withoutTests\\2026-11-29_01-07\\artifacts\\q\\attempt_1\\successful\\mutant-c4ba1f4"
+          }
+        }
+      }
+    },
+    "errors": []
+  }
+}

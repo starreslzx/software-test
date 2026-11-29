@@ -1,29 +1,23 @@
-function loadQ(): any {
-    for (let depth = 8; depth <= 20; depth++) {
-        const modulePath = "../".repeat(depth) + "subject_repositories/q/q.js";
-        try {
-            // eslint-disable-next-line @typescript-eslint/no-var-requires
-            return require(modulePath);
-        } catch (error) {
-            // Keep searching parent directories until the subject module is found.
-        }
-    }
-    throw new Error("Could not locate subject_repositories/q/q.js");
-}
+import Q from "../../../../../../../../../../../../subject_repositories/q/q.js";
 
-const Q = loadQ();
-
-describe("Q.all", () => {
-    it("waits for pending promises and resolves with their fulfillment values", async () => {
+describe("Q.all with a pending promise", () => {
+    it("does not resolve until the pending promise settles", async () => {
         const deferred = Q.defer();
-        const allPromise = Q.all([Q(1), deferred.promise]);
+        let resolved = false;
 
-        Q.nextTick(() => {
-            deferred.resolve(2);
+        const allPromise = Q.all([deferred.promise]);
+        allPromise.then(() => {
+            resolved = true;
         });
 
-        const values = await allPromise;
+        // Give the event loop several turns; the all-promise must remain
+        // pending because the single contained promise has not settled.
+        await new Promise<void>((resolve) => setTimeout(resolve, 20));
 
-        expect(values).toEqual([1, 2]);
+        expect(resolved).toBe(false);
+
+        deferred.resolve("done");
+        const result = await allPromise;
+        expect(result).toEqual(["done"]);
     });
 });

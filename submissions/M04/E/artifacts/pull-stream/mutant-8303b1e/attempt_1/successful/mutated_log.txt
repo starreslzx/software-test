@@ -1,0 +1,23 @@
+FAIL generated_tests_E_ROUNDS/deepseek-flash/temp_0.5/withoutTests/2026-11-29_00-29/artifacts/pull-stream/attempt_1/pending_category/mutant-8303b1e/testCase.test.ts
+  prop
+    × should extract matches from a regexp key (1 ms)
+
+  ● prop › should extract matches from a regexp key
+
+    TypeError: getMatch is not a function
+
+      4 |   it("should extract matches from a regexp key", () => {
+      5 |     const getMatch = prop(/a(b+)c/);
+    > 6 |     expect(getMatch("xxabbbcyy")).toBe("abbbc");
+        |            ^
+      7 |     expect(getMatch("no match here")).toBe(null);
+      8 |   });
+      9 | });
+
+      at Object.getMatch (generated_tests_E_ROUNDS/deepseek-flash/temp_0.5/withoutTests/2026-11-29_00-29/artifacts/pull-stream/attempt_1/pending_category/mutant-8303b1e/testCase.test.ts:6:12)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 1 total
+Snapshots:   0 total
+Time:        1.559 s, estimated 2 s
+Ran all test suites within paths "D:\桌面\软测小组报告\repro\official\source-code\generated_tests_E_ROUNDS\deepseek-flash\temp_0.5\withoutTests\2026-11-29_00-29\artifacts\pull-stream\attempt_1\pending_category\mutant-8303b1e\testCase.test.ts".

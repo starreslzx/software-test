@@ -3,8 +3,8 @@
   "mutationShortId": "mutant-b68e5f9",
   "attempt": 1,
   "category": "successful",
-  "elapsedSeconds": 68,
-  "tokensIn": 15453,
-  "tokensOut": 12583,
-  "address": "generated_tests\\deepseek-flash\\temp_0.5\\withoutTests\\2026-11-27_11-18\\artifacts\\q\\attempt_1\\successful\\mutant-b68e5f9"
+  "elapsedSeconds": 11,
+  "tokensIn": 15574,
+  "tokensOut": 73,
+  "address": "generated_tests_E_ROUNDS\\deepseek-flash\\temp_0.5\\withoutTests\\2026-11-29_01-20\\artifacts\\q\\attempt_1\\successful\\mutant-b68e5f9"
 }

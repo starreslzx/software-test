@@ -1,0 +1,13 @@
+ts-jest[ts-compiler] (WARN) [96mgenerated_tests_E_ROUNDS/deepseek-flash/temp_0.5/withoutTests/2026-11-29_01-09/artifacts/q/attempt_1/pending_category/mutant-982069b/testCase.test.ts[0m:[93m34[0m:[93m27[0m - [91merror[0m[90m TS18048: [0m'error.stack' is possibly 'undefined'.
+
+[7m34[0m             const lines = error.stack.split("\n");
+[7m  [0m [91m                          ~~~~~~~~~~~[0m
+PASS generated_tests_E_ROUNDS/deepseek-flash/temp_0.5/withoutTests/2026-11-29_01-09/artifacts/q/attempt_1/pending_category/mutant-982069b/testCase.test.ts
+  Q long stack traces
+    √ filters internal Q frames from the concatenated stack trace (60 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       1 passed, 1 total
+Snapshots:   0 total
+Time:        2.087 s
+Ran all test suites within paths "D:\桌面\软测小组报告\repro\official\source-code\generated_tests_E_ROUNDS\deepseek-flash\temp_0.5\withoutTests\2026-11-29_01-09\artifacts\q\attempt_1\pending_category\mutant-982069b\testCase.test.ts".

@@ -1,0 +1,9 @@
+PASS generated_tests_E_ROUNDS/deepseek-flash/temp_0.5/withoutTests/2026-11-28_23-37/artifacts/delta/attempt_5/pending_category/mutant-1b83b53/testCase.test.ts
+  Delta compose with embed handlers
+    √ passes keepNull=true to the embed handler when composing a retain with a retain (4 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       1 passed, 1 total
+Snapshots:   0 total
+Time:        1.747 s
+Ran all test suites within paths "D:\桌面\软测小组报告\repro\official\source-code\generated_tests_E_ROUNDS\deepseek-flash\temp_0.5\withoutTests\2026-11-28_23-37\artifacts\delta\attempt_5\pending_category\mutant-1b83b53\testCase.test.ts".

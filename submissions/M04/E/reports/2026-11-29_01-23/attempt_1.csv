@@ -1,0 +1,4 @@
+Project Name,#Tested mutants,successful,fail_syntax_error,fail_forbidden_libraries,fail_fail_on_original,fail_pass_on_mutation,average time,average tokens_in,average tokens_out
+zip-a-folder,1,1,,,,,19.00,1915.00,415.00
+spacl-core,0,1,,,,,15.00,1790.00,96.00
+Total,1,2,,,,,19.00,1915.00,415.00

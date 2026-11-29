@@ -1,9 +1,8 @@
-ts-jest[ts-compiler] (WARN) Unable to process 'D:\桌面\软测小组报告\repro\subject_repositories\q\q.js', falling back to original file content. You can also configure Jest config option `transformIgnorePatterns` to ignore D:\桌面\软测小组报告\repro\subject_repositories\q\q.js from transformation or make sure that `outDir` in your tsconfig is neither `''` or `'.'`
-FAIL generated_tests/deepseek-flash/temp_0.5/withoutTests/2026-11-27_10-25/artifacts/q/attempt_2/pending_category/mutant-c125836/testCase.test.ts
-  Q.all when the native Array.prototype.reduce is unavailable
-    × resolves every element in the input array, including the first one (678 ms)
+FAIL generated_tests_E_ROUNDS/deepseek-flash/temp_0.5/withoutTests/2026-11-29_01-08/artifacts/q/attempt_2/pending_category/mutant-c125836/testCase.test.ts (6.648 s)
+  Q array_reduce shim behavior via promise API
+    × reduce with no initial value on a sparse array uses first present element as basis (5014 ms)
 
-  ● Q.all when the native Array.prototype.reduce is unavailable › resolves every element in the input array, including the first one
+  ● Q array_reduce shim behavior via promise API › reduce with no initial value on a sparse array uses first present element as basis
 
     TypeError:
 
@@ -19,16 +18,52 @@ FAIL generated_tests/deepseek-flash/temp_0.5/withoutTests/2026-11-27_10-25/artif
       at apply (../../subject_repositories/q/q.js:263:21)
       at array_reduce (../../subject_repositories/q/q.js:623:9)
       at defer.become [as resolve] (../../subject_repositories/q/q.js:639:9)
-      at resolve (../../subject_repositories/q/q.js:1611:22)
-      at fulfilled (../../subject_repositories/q/q.js:855:54)
-      at _fulfilled (../../subject_repositories/q/q.js:884:30)
+      at resolve (../../subject_repositories/q/q.js:884:22)
       at Promise.resolve [as promiseDispatch] (../../subject_repositories/q/q.js:817:13)
       at promiseDispatch (../../subject_repositories/q/q.js:878:14)
       at task (../../subject_repositories/q/q.js:137:13)
       at runSingle (../../subject_repositories/q/q.js:125:13)
 
+  ● Q array_reduce shim behavior via promise API › reduce with no initial value on a sparse array uses first present element as basis
+
+    TypeError:
+
+      285 |                 }
+      286 |                 if (++index >= length) {
+    > 287 |                     throw new TypeError();
+          |                           ^
+      288 |                 }
+      289 |             } while (1);
+      290 |         }
+
+      at Array.<anonymous> (../../subject_repositories/q/q.js:287:27)
+      at apply (../../subject_repositories/q/q.js:263:21)
+      at array_reduce (../../subject_repositories/q/q.js:623:9)
+      at defer.become [as resolve] (../../subject_repositories/q/q.js:639:9)
+      at resolve (../../subject_repositories/q/q.js:884:22)
+      at Promise.resolve [as promiseDispatch] (../../subject_repositories/q/q.js:817:13)
+      at promiseDispatch (../../subject_repositories/q/q.js:878:14)
+      at task (../../subject_repositories/q/q.js:137:13)
+      at Timeout.runSingle [as _onTimeout] (../../subject_repositories/q/q.js:125:13)
+
+  ● Q array_reduce shim behavior via promise API › reduce with no initial value on a sparse array uses first present element as basis
+
+    thrown: "Exceeded timeout of 5000 ms for a test.
+    Add a timeout value to this test to increase the timeout, if this is a long-running test. See https://jestjs.io/docs/api#testname-fn-timeout."
+
+      2 |
+      3 | describe("Q array_reduce shim behavior via promise API", () => {
+    > 4 |     test("reduce with no initial value on a sparse array uses first present element as basis", async () => {
+        |     ^
+      5 |         const originalReduce = Array.prototype.reduce;
+      6 |         let Qmod: any;
+      7 |         try {
+
+      at test (generated_tests_E_ROUNDS/deepseek-flash/temp_0.5/withoutTests/2026-11-29_01-08/artifacts/q/attempt_2/pending_category/mutant-c125836/testCase.test.ts:4:5)
+      at Object.describe (generated_tests_E_ROUNDS/deepseek-flash/temp_0.5/withoutTests/2026-11-29_01-08/artifacts/q/attempt_2/pending_category/mutant-c125836/testCase.test.ts:3:1)
+
 Test Suites: 1 failed, 1 total
 Tests:       1 failed, 1 total
 Snapshots:   0 total
-Time:        1.675 s, estimated 2 s
-Ran all test suites within paths "D:\桌面\软测小组报告\repro\official\source-code\generated_tests\deepseek-flash\temp_0.5\withoutTests\2026-11-27_10-25\artifacts\q\attempt_2\pending_category\mutant-c125836\testCase.test.ts".
+Time:        6.899 s
+Ran all test suites within paths "D:\桌面\软测小组报告\repro\official\source-code\generated_tests_E_ROUNDS\deepseek-flash\temp_0.5\withoutTests\2026-11-29_01-08\artifacts\q\attempt_2\pending_category\mutant-c125836\testCase.test.ts".

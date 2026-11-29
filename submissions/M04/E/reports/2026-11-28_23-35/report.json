@@ -1,0 +1,115 @@
+{
+  "delta": {
+    "attempts": {
+      "attempt_1": {
+        "fail_fail_on_original": {
+          "mutant-bfe4f6d": {
+            "time": 10,
+            "tokensIn": 5073,
+            "tokensOut": 116,
+            "address": "generated_tests_E_ROUNDS\\deepseek-flash\\temp_0.5\\withoutTests\\2026-11-28_23-35\\artifacts\\delta\\attempt_1\\fail_fail_on_original\\mutant-bfe4f6d"
+          }
+        },
+        "successful": {
+          "mutant-2f2fb49": {
+            "time": 16,
+            "tokensIn": 1516,
+            "tokensOut": 90,
+            "address": "generated_tests_E_ROUNDS\\deepseek-flash\\temp_0.5\\withoutTests\\2026-11-28_23-35\\artifacts\\delta\\attempt_1\\successful\\mutant-2f2fb49"
+          }
+        }
+      },
+      "attempt_10": {
+        "successful": {
+          "mutant-bfe4f6d": {
+            "time": 152,
+            "tokensIn": 67513,
+            "tokensOut": 1353,
+            "address": "generated_tests_E_ROUNDS\\deepseek-flash\\temp_0.5\\withoutTests\\2026-11-28_23-35\\artifacts\\delta\\attempt_10\\successful\\mutant-bfe4f6d"
+          }
+        }
+      },
+      "attempt_2": {
+        "fail_pass_on_mutation": {
+          "mutant-bfe4f6d": {
+            "time": 27,
+            "tokensIn": 10764,
+            "tokensOut": 223,
+            "address": "generated_tests_E_ROUNDS\\deepseek-flash\\temp_0.5\\withoutTests\\2026-11-28_23-35\\artifacts\\delta\\attempt_2\\fail_pass_on_mutation\\mutant-bfe4f6d"
+          }
+        }
+      },
+      "attempt_3": {
+        "fail_pass_on_mutation": {
+          "mutant-bfe4f6d": {
+            "time": 46,
+            "tokensIn": 16638,
+            "tokensOut": 329,
+            "address": "generated_tests_E_ROUNDS\\deepseek-flash\\temp_0.5\\withoutTests\\2026-11-28_23-35\\artifacts\\delta\\attempt_3\\fail_pass_on_mutation\\mutant-bfe4f6d"
+          }
+        }
+      },
+      "attempt_4": {
+        "fail_fail_on_original": {
+          "mutant-bfe4f6d": {
+            "time": 54,
+            "tokensIn": 22694,
+            "tokensOut": 464,
+            "address": "generated_tests_E_ROUNDS\\deepseek-flash\\temp_0.5\\withoutTests\\2026-11-28_23-35\\artifacts\\delta\\attempt_4\\fail_fail_on_original\\mutant-bfe4f6d"
+          }
+        }
+      },
+      "attempt_5": {
+        "fail_pass_on_mutation": {
+          "mutant-bfe4f6d": {
+            "time": 71,
+            "tokensIn": 29421,
+            "tokensOut": 592,
+            "address": "generated_tests_E_ROUNDS\\deepseek-flash\\temp_0.5\\withoutTests\\2026-11-28_23-35\\artifacts\\delta\\attempt_5\\fail_pass_on_mutation\\mutant-bfe4f6d"
+          }
+        }
+      },
+      "attempt_6": {
+        "fail_pass_on_mutation": {
+          "mutant-bfe4f6d": {
+            "time": 90,
+            "tokensIn": 36352,
+            "tokensOut": 719,
+            "address": "generated_tests_E_ROUNDS\\deepseek-flash\\temp_0.5\\withoutTests\\2026-11-28_23-35\\artifacts\\delta\\attempt_6\\fail_pass_on_mutation\\mutant-bfe4f6d"
+          }
+        }
+      },
+      "attempt_7": {
+        "fail_fail_on_original": {
+          "mutant-bfe4f6d": {
+            "time": 98,
+            "tokensIn": 43486,
+            "tokensOut": 854,
+            "address": "generated_tests_E_ROUNDS\\deepseek-flash\\temp_0.5\\withoutTests\\2026-11-28_23-35\\artifacts\\delta\\attempt_7\\fail_fail_on_original\\mutant-bfe4f6d"
+          }
+        }
+      },
+      "attempt_8": {
+        "fail_pass_on_mutation": {
+          "mutant-bfe4f6d": {
+            "time": 116,
+            "tokensIn": 51291,
+            "tokensOut": 982,
+            "address": "generated_tests_E_ROUNDS\\deepseek-flash\\temp_0.5\\withoutTests\\2026-11-28_23-35\\artifacts\\delta\\attempt_8\\fail_pass_on_mutation\\mutant-bfe4f6d"
+          }
+        }
+      },
+      "attempt_9": {
+        "fail_pass_on_mutation": {
+          "mutant-bfe4f6d": {
+            "time": 133,
+            "tokensIn": 59300,
+            "tokensOut": 1110,
+            "address": "generated_tests_E_ROUNDS\\deepseek-flash\\temp_0.5\\withoutTests\\2026-11-28_23-35\\artifacts\\delta\\attempt_9\\fail_pass_on_mutation\\mutant-bfe4f6d"
+          }
+        }
+      }
+    },
+    "errors": []
+  }
+}

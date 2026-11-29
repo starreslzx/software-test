@@ -1,0 +1,27 @@
+ts-jest[ts-compiler] (WARN) Unable to process 'D:\桌面\软测小组报告\repro\subject_repositories\pull-stream\util\tester.js', falling back to original file content. You can also configure Jest config option `transformIgnorePatterns` to ignore D:\桌面\软测小组报告\repro\subject_repositories\pull-stream\util\tester.js from transformation or make sure that `outDir` in your tsconfig is neither `''` or `'.'`
+FAIL generated_tests_E_ROUNDS/deepseek-flash/temp_0.5/withoutTests/2026-11-29_00-31/artifacts/pull-stream/attempt_1/pending_category/mutant-53fc850/testCase.test.ts
+  tester
+    × uses the object's test function when given an object with a test method (3 ms)
+
+  ● tester › uses the object's test function when given an object with a test method
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: "foo"
+
+       5 |     const regexp = /foo/
+       6 |     const wrapped = tester(regexp)
+    >  7 |     expect(wrapped("foo")).toBe(true)
+         |                            ^
+       8 |     expect(wrapped("bar")).toBe(false)
+       9 |   })
+      10 | })
+
+      at Object.toBe (generated_tests_E_ROUNDS/deepseek-flash/temp_0.5/withoutTests/2026-11-29_00-31/artifacts/pull-stream/attempt_1/pending_category/mutant-53fc850/testCase.test.ts:7:28)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 1 total
+Snapshots:   0 total
+Time:        2.259 s
+Ran all test suites within paths "D:\桌面\软测小组报告\repro\official\source-code\generated_tests_E_ROUNDS\deepseek-flash\temp_0.5\withoutTests\2026-11-29_00-31\artifacts\pull-stream\attempt_1\pending_category\mutant-53fc850\testCase.test.ts".

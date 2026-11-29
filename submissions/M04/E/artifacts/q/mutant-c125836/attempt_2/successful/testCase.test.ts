@@ -1,44 +1,21 @@
-import * as fs from "fs";
-import * as path from "path";
+import * as Q from "../../../../../../../../../../../../subject_repositories/q/q.js";
 
-describe("Q.all when the native Array.prototype.reduce is unavailable", () => {
-  it("resolves every element in the input array, including the first one", async () => {
-    function loadQ(specifier: string): any {
-      const savedReduce = (Array.prototype as any).reduce;
-      try {
-        delete (Array.prototype as any).reduce;
-        return require(specifier);
-      } finally {
-        (Array.prototype as any).reduce = savedReduce;
-      }
-    }
-
-    function locateQFile(): string {
-      let dir = __dirname;
-      for (;;) {
-        const candidate = path.join(dir, "subject_repositories", "q", "q.js");
-        if (fs.existsSync(candidate)) {
-          return candidate;
+describe("Q array_reduce shim behavior via promise API", () => {
+    test("reduce with no initial value on a sparse array uses first present element as basis", async () => {
+        const originalReduce = Array.prototype.reduce;
+        let Qmod: any;
+        try {
+            // @ts-ignore
+            delete (Array.prototype as any).reduce;
+            jest.isolateModules(() => {
+                Qmod = require("../../../../../../../../../../../../subject_repositories/q/q.js");
+            });
+        } finally {
+            Array.prototype.reduce = originalReduce;
         }
-        const parent = path.dirname(dir);
-        if (parent === dir) {
-          throw new Error("Could not find subject_repositories/q/q.js");
-        }
-        dir = parent;
-      }
-    }
 
-    let Q: any;
-    try {
-      Q = loadQ("../../../../../../../../../../../../subject_repositories/q/q.js");
-    } catch {
-      Q = loadQ(locateQFile());
-    }
-
-    const values = await Q.all([Q(1), Q(2), Q(3)]);
-
-    expect(values[0]).toBe(1);
-    expect(values[1]).toBe(2);
-    expect(values[2]).toBe(3);
-  });
+        const values = [1, 2, 3];
+        const result = await Qmod.all(values);
+        expect(result).toEqual([1, 2, 3]);
+    });
 });

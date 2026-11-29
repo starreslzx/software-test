@@ -1,0 +1,26 @@
+FAIL generated_tests_E_ROUNDS/deepseek-flash/temp_0.5/withoutTests/2026-11-29_00-29/artifacts/pull-stream/attempt_4/pending_category/mutant-9937593/testCase.test.ts
+  drain sink error handling
+    × throws the error when no done callback is supplied and the source ends with an error (2 ms)
+
+  ● drain sink error handling › throws the error when no done callback is supplied and the source ends with an error
+
+    expect(received).toThrow(expected)
+
+    Expected message: "boom"
+
+    Received function did not throw
+
+      11 |     const sink = drain(() => {});
+      12 |
+    > 13 |     expect(() => sink(source)).toThrow(error);
+         |                                ^
+      14 |   });
+      15 | });
+
+      at Object.toThrow (generated_tests_E_ROUNDS/deepseek-flash/temp_0.5/withoutTests/2026-11-29_00-29/artifacts/pull-stream/attempt_4/pending_category/mutant-9937593/testCase.test.ts:13:32)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 1 total
+Snapshots:   0 total
+Time:        2.131 s
+Ran all test suites within paths "D:\桌面\软测小组报告\repro\official\source-code\generated_tests_E_ROUNDS\deepseek-flash\temp_0.5\withoutTests\2026-11-29_00-29\artifacts\pull-stream\attempt_4\pending_category\mutant-9937593\testCase.test.ts".

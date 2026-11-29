@@ -1,0 +1,10 @@
+{
+  "project": "delta",
+  "mutationShortId": "mutant-1b83b53",
+  "attempt": 5,
+  "category": "successful",
+  "elapsedSeconds": 56,
+  "tokensIn": 35123,
+  "tokensOut": 1532,
+  "address": "generated_tests_E_ROUNDS\\deepseek-flash\\temp_0.5\\withoutTests\\2026-11-28_23-37\\artifacts\\delta\\attempt_5\\successful\\mutant-1b83b53"
+}

@@ -1,12 +1,9 @@
 import { GeoPoint } from "../../../../../../../../../../../../subject_repositories/node-geo-point/src/geo-point.ts";
 
-describe('GeoPoint.fromGeoJSON', () => {
-  it('rejects callable values that carry point-like properties instead of treating them as objects', () => {
-    const fakePoint = Object.assign(() => undefined, {
-      type: 'Point',
-      coordinates: [13.405, 52.52],
-    });
-
-    expect(() => GeoPoint.fromGeoJSON(fakePoint as any)).toThrow('GeoPoint: Argument must be an object');
+describe("GeoPoint constructor longitude validation", () => {
+  it("throws a RangeError with the message 'bad longitude value' for out-of-range longitude", () => {
+    expect(() => new GeoPoint(0, 181)).toThrow(RangeError);
+    expect(() => new GeoPoint(0, 181)).toThrow("bad longitude value");
+    expect(() => new GeoPoint(0, -181)).toThrow("bad longitude value");
   });
 });

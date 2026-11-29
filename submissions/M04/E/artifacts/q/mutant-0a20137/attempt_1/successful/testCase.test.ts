@@ -1,18 +1,13 @@
-const Q = require("../../../../../../../../../../../../subject_repositories/q/q.js");
+import Q from "../../../../../../../../../../../../subject_repositories/q/q.js";
 
-describe("Q.join", () => {
-  it("resolves when both values are identical and rejects when they differ", async () => {
-    const joined = await Q.join(42, 42);
-    expect(joined).toBe(42);
+describe("makeNodeResolver", () => {
+  it("resolves with an array of values when more than two arguments are provided", async () => {
+    const deferred = Q.defer();
+    const nodeback = deferred.makeNodeResolver();
 
-    let rejection: any;
-    try {
-      await Q.join("a", "b");
-    } catch (error) {
-      rejection = error;
-    }
+    nodeback(null, "a", "b", "c");
 
-    expect(rejection).toBeInstanceOf(Error);
-    expect(rejection.message).toContain("not the same");
+    const value = await deferred.promise;
+    expect(value).toEqual(["a", "b", "c"]);
   });
 });

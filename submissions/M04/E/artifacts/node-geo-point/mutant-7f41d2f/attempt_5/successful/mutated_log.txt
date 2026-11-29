@@ -1,0 +1,29 @@
+FAIL generated_tests_E_ROUNDS/deepseek-flash/temp_0.5/withoutTests/2026-11-29_00-24/artifacts/node-geo-point/attempt_5/pending_category/mutant-7f41d2f/testCase.test.ts
+  GeoPoint.calculateDestination
+    × computes the correct destination point for a given distance and bearing (3 ms)
+
+  ● GeoPoint.calculateDestination › computes the correct destination point for a given distance and bearing
+
+    expect(received).toBeCloseTo(expected, precision)
+
+    Expected: 10.1055
+    Received: 2.9113963736576807
+
+    Expected precision:    1
+    Expected difference: < 0.05
+    Received difference:   7.194103626342319
+
+       7 |
+       8 |     expect(destination.latitude).toBeCloseTo(50.9194, 1);
+    >  9 |     expect(destination.longitude).toBeCloseTo(10.1055, 1);
+         |                                   ^
+      10 |   });
+      11 | });
+
+      at Object.toBeCloseTo (generated_tests_E_ROUNDS/deepseek-flash/temp_0.5/withoutTests/2026-11-29_00-24/artifacts/node-geo-point/attempt_5/pending_category/mutant-7f41d2f/testCase.test.ts:9:35)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 1 total
+Snapshots:   0 total
+Time:        1.157 s
+Ran all test suites within paths "D:\桌面\软测小组报告\repro\official\source-code\generated_tests_E_ROUNDS\deepseek-flash\temp_0.5\withoutTests\2026-11-29_00-24\artifacts\node-geo-point\attempt_5\pending_category\mutant-7f41d2f\testCase.test.ts".

@@ -1,0 +1,9 @@
+PASS generated_tests_E_ROUNDS/deepseek-flash/temp_0.5/withoutTests/2026-11-28_23-46/artifacts/node-dirty/attempt_5/pending_category/mutant-7491a14/testCase.test.ts
+  Dirty read stream encoding
+    √ loads multi-byte UTF-8 characters that straddle a read chunk boundary (19 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       1 passed, 1 total
+Snapshots:   0 total
+Time:        1.523 s
+Ran all test suites within paths "D:\桌面\软测小组报告\repro\official\source-code\generated_tests_E_ROUNDS\deepseek-flash\temp_0.5\withoutTests\2026-11-28_23-46\artifacts\node-dirty\attempt_5\pending_category\mutant-7491a14\testCase.test.ts".

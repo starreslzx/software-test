@@ -1,9 +1,9 @@
-PASS generated_tests/deepseek-flash/temp_0.5/withoutTests/2026-11-26_21-12/artifacts/Complex.js/attempt_2/pending_category/mutant-fb78f3a/testCase.test.ts
+PASS generated_tests_E_ROUNDS/deepseek-flash/temp_0.5/withoutTests/2026-11-28_23-13/artifacts/Complex.js/attempt_2/pending_category/mutant-fb78f3a/testCase.test.ts
   Complex asec
-    √ returns the principal arcsecant for real numbers (3 ms)
+    √ returns the arcsecant of zero as 0 + Infinity*i (1 ms)
 
 Test Suites: 1 passed, 1 total
 Tests:       1 passed, 1 total
 Snapshots:   0 total
-Time:        1.407 s
-Ran all test suites within paths "D:\桌面\软测小组报告\repro\official\source-code\generated_tests\deepseek-flash\temp_0.5\withoutTests\2026-11-26_21-12\artifacts\Complex.js\attempt_2\pending_category\mutant-fb78f3a\testCase.test.ts".
+Time:        1.516 s
+Ran all test suites within paths "D:\桌面\软测小组报告\repro\official\source-code\generated_tests_E_ROUNDS\deepseek-flash\temp_0.5\withoutTests\2026-11-28_23-13\artifacts\Complex.js\attempt_2\pending_category\mutant-fb78f3a\testCase.test.ts".

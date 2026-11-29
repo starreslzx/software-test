@@ -1,48 +1,21 @@
-declare function require(name: string): any;
+import * as Q from "../../../../../../../../../../../../subject_repositories/q/q.js";
 
-const fs = require("fs");
-const path = require("path");
+describe("Q array_reduce shim behavior via promise API", () => {
+    test("reduce with no initial value on a sparse array uses first present element as basis", async () => {
+        const originalReduce = Array.prototype.reduce;
+        let Qmod: any;
+        try {
+            // @ts-ignore
+            delete (Array.prototype as any).reduce;
+            jest.isolateModules(() => {
+                Qmod = require("../../../../../../../../../../../../subject_repositories/q/q.js");
+            });
+        } finally {
+            Array.prototype.reduce = originalReduce;
+        }
 
-function locateQ(): any {
-  let dir: string = __dirname;
-  for (let i = 0; i < 40; i++) {
-    const candidates = [
-      path.join(dir, "subject_repositories", "q", "q.js"),
-      path.join(dir, "subject_repositories", "q.js"),
-    ];
-    for (let j = 0; j < candidates.length; j++) {
-      if (fs.existsSync(candidates[j])) {
-        return require(candidates[j]);
-      }
-    }
-    const parent = path.dirname(dir);
-    if (parent === dir) {
-      break;
-    }
-    dir = parent;
-  }
-  throw new Error("Unable to locate the Q library source file");
-}
-
-const Q = locateQ();
-
-describe("Q long stack trace filtering", () => {
-  it("preserves the 'From previous event:' marker in a rejected promise's stack", () => {
-    Q.longStackSupport = true;
-
-    const deferred = Q.defer();
-    const error = new Error("boom");
-    deferred.reject(error);
-
-    return Q(deferred.promise).then(
-      () => {
-        throw new Error("Expected the promise to be rejected");
-      },
-      (caught: any) => {
-        expect(caught).toBe(error);
-        expect(typeof caught.stack).toBe("string");
-        expect(caught.stack).toContain("From previous event:");
-      }
-    );
-  });
+        const values = [1, 2, 3];
+        const result = await Qmod.all(values);
+        expect(result).toEqual([1, 2, 3]);
+    });
 });

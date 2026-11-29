@@ -1,0 +1,9 @@
+PASS generated_tests_E_ROUNDS/deepseek-flash/temp_0.5/withoutTests/2026-11-29_01-10/artifacts/q/attempt_9/pending_category/mutant-c854557/testCase.test.ts
+  q.js stack trace line parsing
+    √ filters anonymous internal frames with multi-digit line numbers from stack traces (41 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       1 passed, 1 total
+Snapshots:   0 total
+Time:        1.804 s
+Ran all test suites within paths "D:\桌面\软测小组报告\repro\official\source-code\generated_tests_E_ROUNDS\deepseek-flash\temp_0.5\withoutTests\2026-11-29_01-10\artifacts\q\attempt_9\pending_category\mutant-c854557\testCase.test.ts".

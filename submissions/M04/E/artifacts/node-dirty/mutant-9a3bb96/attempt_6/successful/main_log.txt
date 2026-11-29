@@ -1,0 +1,9 @@
+PASS generated_tests_E_ROUNDS/deepseek-flash/temp_0.5/withoutTests/2026-11-28_23-44/artifacts/node-dirty/attempt_6/pending_category/mutant-9a3bb96/testCase.test.ts
+  Dirty close defers while writes are in flight
+    √ keeps the write stream usable after close() when a write is pending (1022 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       1 passed, 1 total
+Snapshots:   0 total
+Time:        2.74 s
+Ran all test suites within paths "D:\桌面\软测小组报告\repro\official\source-code\generated_tests_E_ROUNDS\deepseek-flash\temp_0.5\withoutTests\2026-11-28_23-44\artifacts\node-dirty\attempt_6\pending_category\mutant-9a3bb96\testCase.test.ts".

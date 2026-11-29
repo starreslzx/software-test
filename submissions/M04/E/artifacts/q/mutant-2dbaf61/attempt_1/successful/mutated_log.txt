@@ -1,0 +1,41 @@
+FAIL generated_tests_E_ROUNDS/deepseek-flash/temp_0.5/withoutTests/2026-11-29_00-37/artifacts/q/attempt_1/pending_category/mutant-2dbaf61/testCase.test.ts
+  Q long stack traces
+    × should include the source promise's stack when long stack support is enabled (48 ms)
+
+  ● Q long stack traces › should include the source promise's stack when long stack support is enabled
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected substring: "From previous event:"
+    Received string:    "Error: boom
+
+      10 |
+      11 |             const outer = deferred.promise.then(function stepOne() {
+    > 12 |                 throw new Error("boom");
+         |                       ^
+      13 |             });
+      14 |
+      15 |             const chained = outer.then(void 0, function (error: Error) {
+
+      at stepOne (generated_tests_E_ROUNDS/deepseek-flash/temp_0.5/withoutTests/2026-11-29_00-37/artifacts/q/attempt_1/pending_category/mutant-2dbaf61/testCase.test.ts:12:23)
+      at fulfilled (../../subject_repositories/q/q.js:853:54)
+      at _fulfilled (../../subject_repositories/q/q.js:882:30)
+      at Promise.resolve [as promiseDispatch] (../../subject_repositories/q/q.js:815:13)
+      at apply (../../subject_repositories/q/q.js:569:49)
+      at task (../../subject_repositories/q/q.js:136:13)
+      at runSingle (../../subject_repositories/q/q.js:124:13)
+      at processTicksAndRejections (node:internal/process/task_queues:84:11)"
+      at toContain (generated_tests_E_ROUNDS/deepseek-flash/temp_0.5/withoutTests/2026-11-29_00-37/artifacts/q/attempt_1/pending_category/mutant-2dbaf61/testCase.test.ts:20:41)
+      at rejected (../../subject_repositories/q/q.js:863:24)
+      at _rejected (../../subject_repositories/q/q.js:889:30)
+      at Promise.rejected (../../subject_repositories/q/q.js:1141:31)
+      at Promise.apply [as promiseDispatch] (../../subject_repositories/q/q.js:807:41)
+      at apply (../../subject_repositories/q/q.js:623:44)
+      at task (../../subject_repositories/q/q.js:136:13)
+      at runSingle (../../subject_repositories/q/q.js:124:13)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 1 total
+Snapshots:   0 total
+Time:        2.669 s
+Ran all test suites within paths "D:\桌面\软测小组报告\repro\official\source-code\generated_tests_E_ROUNDS\deepseek-flash\temp_0.5\withoutTests\2026-11-29_00-37\artifacts\q\attempt_1\pending_category\mutant-2dbaf61\testCase.test.ts".

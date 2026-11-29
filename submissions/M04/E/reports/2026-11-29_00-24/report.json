@@ -1,0 +1,170 @@
+{
+  "node-jsonfile": {
+    "attempts": {
+      "attempt_1": {
+        "fail_pass_on_mutation": {
+          "mutant-d9833fc": {
+            "time": 12,
+            "tokensIn": 1333,
+            "tokensOut": 244,
+            "address": "generated_tests_E_ROUNDS\\deepseek-flash\\temp_0.5\\withoutTests\\2026-11-29_00-24\\artifacts\\node-jsonfile\\attempt_1\\fail_pass_on_mutation\\mutant-d9833fc"
+          }
+        }
+      },
+      "attempt_10": {
+        "fail_syntax_error": {
+          "mutant-d9833fc": {
+            "time": 107,
+            "tokensIn": 33800,
+            "tokensOut": 4323,
+            "address": "generated_tests_E_ROUNDS\\deepseek-flash\\temp_0.5\\withoutTests\\2026-11-29_00-24\\artifacts\\node-jsonfile\\attempt_10\\fail_syntax_error\\mutant-d9833fc"
+          }
+        }
+      },
+      "attempt_2": {
+        "fail_pass_on_mutation": {
+          "mutant-d9833fc": {
+            "time": 22,
+            "tokensIn": 2986,
+            "tokensOut": 426,
+            "address": "generated_tests_E_ROUNDS\\deepseek-flash\\temp_0.5\\withoutTests\\2026-11-29_00-24\\artifacts\\node-jsonfile\\attempt_2\\fail_pass_on_mutation\\mutant-d9833fc"
+          }
+        }
+      },
+      "attempt_3": {
+        "fail_pass_on_mutation": {
+          "mutant-d9833fc": {
+            "time": 34,
+            "tokensIn": 4897,
+            "tokensOut": 787,
+            "address": "generated_tests_E_ROUNDS\\deepseek-flash\\temp_0.5\\withoutTests\\2026-11-29_00-24\\artifacts\\node-jsonfile\\attempt_3\\fail_pass_on_mutation\\mutant-d9833fc"
+          }
+        }
+      },
+      "attempt_4": {
+        "fail_pass_on_mutation": {
+          "mutant-d9833fc": {
+            "time": 45,
+            "tokensIn": 7245,
+            "tokensOut": 1120,
+            "address": "generated_tests_E_ROUNDS\\deepseek-flash\\temp_0.5\\withoutTests\\2026-11-29_00-24\\artifacts\\node-jsonfile\\attempt_4\\fail_pass_on_mutation\\mutant-d9833fc"
+          }
+        }
+      },
+      "attempt_5": {
+        "fail_pass_on_mutation": {
+          "mutant-d9833fc": {
+            "time": 56,
+            "tokensIn": 10002,
+            "tokensOut": 1856,
+            "address": "generated_tests_E_ROUNDS\\deepseek-flash\\temp_0.5\\withoutTests\\2026-11-29_00-24\\artifacts\\node-jsonfile\\attempt_5\\fail_pass_on_mutation\\mutant-d9833fc"
+          }
+        }
+      },
+      "attempt_6": {
+        "fail_pass_on_mutation": {
+          "mutant-d9833fc": {
+            "time": 68,
+            "tokensIn": 13571,
+            "tokensOut": 2316,
+            "address": "generated_tests_E_ROUNDS\\deepseek-flash\\temp_0.5\\withoutTests\\2026-11-29_00-24\\artifacts\\node-jsonfile\\attempt_6\\fail_pass_on_mutation\\mutant-d9833fc"
+          }
+        }
+      },
+      "attempt_7": {
+        "fail_pass_on_mutation": {
+          "mutant-d9833fc": {
+            "time": 79,
+            "tokensIn": 17676,
+            "tokensOut": 2900,
+            "address": "generated_tests_E_ROUNDS\\deepseek-flash\\temp_0.5\\withoutTests\\2026-11-29_00-24\\artifacts\\node-jsonfile\\attempt_7\\fail_pass_on_mutation\\mutant-d9833fc"
+          }
+        }
+      },
+      "attempt_8": {
+        "fail_pass_on_mutation": {
+          "mutant-d9833fc": {
+            "time": 93,
+            "tokensIn": 22441,
+            "tokensOut": 3398,
+            "address": "generated_tests_E_ROUNDS\\deepseek-flash\\temp_0.5\\withoutTests\\2026-11-29_00-24\\artifacts\\node-jsonfile\\attempt_8\\fail_pass_on_mutation\\mutant-d9833fc"
+          }
+        }
+      },
+      "attempt_9": {
+        "fail_pass_on_mutation": {
+          "mutant-d9833fc": {
+            "time": 105,
+            "tokensIn": 27780,
+            "tokensOut": 4003,
+            "address": "generated_tests_E_ROUNDS\\deepseek-flash\\temp_0.5\\withoutTests\\2026-11-29_00-24\\artifacts\\node-jsonfile\\attempt_9\\fail_pass_on_mutation\\mutant-d9833fc"
+          }
+        }
+      }
+    },
+    "errors": []
+  },
+  "node-geo-point": {
+    "attempts": {
+      "attempt_1": {
+        "fail_fail_on_original": {
+          "mutant-7f41d2f": {
+            "time": 5,
+            "tokensIn": 3476,
+            "tokensOut": 135,
+            "address": "generated_tests_E_ROUNDS\\deepseek-flash\\temp_0.5\\withoutTests\\2026-11-29_00-24\\artifacts\\node-geo-point\\attempt_1\\fail_fail_on_original\\mutant-7f41d2f"
+          }
+        },
+        "successful": {
+          "mutant-7631766": {
+            "time": 10,
+            "tokensIn": 3494,
+            "tokensOut": 105,
+            "address": "generated_tests_E_ROUNDS\\deepseek-flash\\temp_0.5\\withoutTests\\2026-11-29_00-24\\artifacts\\node-geo-point\\attempt_1\\successful\\mutant-7631766"
+          }
+        }
+      },
+      "attempt_2": {
+        "fail_fail_on_original": {
+          "mutant-7f41d2f": {
+            "time": 10,
+            "tokensIn": 7828,
+            "tokensOut": 269,
+            "address": "generated_tests_E_ROUNDS\\deepseek-flash\\temp_0.5\\withoutTests\\2026-11-29_00-24\\artifacts\\node-geo-point\\attempt_2\\fail_fail_on_original\\mutant-7f41d2f"
+          }
+        }
+      },
+      "attempt_3": {
+        "fail_pass_on_mutation": {
+          "mutant-7f41d2f": {
+            "time": 19,
+            "tokensIn": 12822,
+            "tokensOut": 403,
+            "address": "generated_tests_E_ROUNDS\\deepseek-flash\\temp_0.5\\withoutTests\\2026-11-29_00-24\\artifacts\\node-geo-point\\attempt_3\\fail_pass_on_mutation\\mutant-7f41d2f"
+          }
+        }
+      },
+      "attempt_4": {
+        "fail_pass_on_mutation": {
+          "mutant-7f41d2f": {
+            "time": 28,
+            "tokensIn": 18026,
+            "tokensOut": 595,
+            "address": "generated_tests_E_ROUNDS\\deepseek-flash\\temp_0.5\\withoutTests\\2026-11-29_00-24\\artifacts\\node-geo-point\\attempt_4\\fail_pass_on_mutation\\mutant-7f41d2f"
+          }
+        }
+      },
+      "attempt_5": {
+        "successful": {
+          "mutant-7f41d2f": {
+            "time": 43,
+            "tokensIn": 23498,
+            "tokensOut": 2756,
+            "address": "generated_tests_E_ROUNDS\\deepseek-flash\\temp_0.5\\withoutTests\\2026-11-29_00-24\\artifacts\\node-geo-point\\attempt_5\\successful\\mutant-7f41d2f"
+          }
+        }
+      }
+    },
+    "errors": []
+  }
+}

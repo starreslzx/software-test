@@ -1,0 +1,24 @@
+FAIL generated_tests_E_ROUNDS/deepseek-flash/temp_0.5/withoutTests/2026-11-29_01-07/artifacts/q/attempt_1/pending_category/mutant-c4ba1f4/testCase.test.ts
+  Q nextTick scheduling
+    × schedules tasks asynchronously via setImmediate when available (80 ms)
+
+  ● Q nextTick scheduling › schedules tasks asynchronously via setImmediate when available
+
+    TypeError: requestTick is not a function
+
+      178 |         if (!flushing) {
+      179 |             flushing = true;
+    > 180 |             requestTick();
+          |             ^
+      181 |         }
+      182 |     };
+      183 |
+
+      at Function.requestTick [as nextTick] (../../subject_repositories/q/q.js:180:13)
+      at Object.nextTick (generated_tests_E_ROUNDS/deepseek-flash/temp_0.5/withoutTests/2026-11-29_01-07/artifacts/q/attempt_1/pending_category/mutant-c4ba1f4/testCase.test.ts:26:7)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 1 total
+Snapshots:   0 total
+Time:        1.468 s, estimated 3 s
+Ran all test suites within paths "D:\桌面\软测小组报告\repro\official\source-code\generated_tests_E_ROUNDS\deepseek-flash\temp_0.5\withoutTests\2026-11-29_01-07\artifacts\q\attempt_1\pending_category\mutant-c4ba1f4\testCase.test.ts".

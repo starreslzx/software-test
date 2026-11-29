@@ -1,0 +1,30 @@
+FAIL generated_tests_E_ROUNDS/deepseek-flash/temp_0.5/withoutTests/2026-11-28_23-20/artifacts/Complex.js/attempt_1/pending_category/mutant-374868f/testCase.test.ts
+  Complex asech
+    × computes asech of a complex number with nonzero imaginary part (2 ms)
+
+  ● Complex asech › computes asech of a complex number with nonzero imaginary part
+
+    expect(received).toBeCloseTo(expected, precision)
+
+    Expected: 1.0612750619050357
+    Received: 0.8924633639033482
+
+    Expected precision:    10
+    Expected difference: < 0.00000000005
+    Received difference:   0.1688116980016875
+
+       8 |     const expected = new Complex(1, -1).acosh();
+       9 |
+    > 10 |     expect(result.re).toBeCloseTo(expected.re, 10);
+         |                       ^
+      11 |     expect(result.im).toBeCloseTo(expected.im, 10);
+      12 |   });
+      13 | });
+
+      at Object.toBeCloseTo (generated_tests_E_ROUNDS/deepseek-flash/temp_0.5/withoutTests/2026-11-28_23-20/artifacts/Complex.js/attempt_1/pending_category/mutant-374868f/testCase.test.ts:10:23)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 1 total
+Snapshots:   0 total
+Time:        1.393 s, estimated 2 s
+Ran all test suites within paths "D:\桌面\软测小组报告\repro\official\source-code\generated_tests_E_ROUNDS\deepseek-flash\temp_0.5\withoutTests\2026-11-28_23-20\artifacts\Complex.js\attempt_1\pending_category\mutant-374868f\testCase.test.ts".

@@ -1,0 +1,37 @@
+{
+  "q": {
+    "attempts": {
+      "attempt_1": {
+        "fail_pass_on_mutation": {
+          "mutant-5095899": {
+            "time": 14,
+            "tokensIn": 15516,
+            "tokensOut": 345,
+            "address": "generated_tests_E_ROUNDS\\deepseek-flash\\temp_0.5\\withoutTests\\2026-11-29_00-36\\artifacts\\q\\attempt_1\\fail_pass_on_mutation\\mutant-5095899"
+          }
+        }
+      },
+      "attempt_2": {
+        "fail_pass_on_mutation": {
+          "mutant-5095899": {
+            "time": 26,
+            "tokensIn": 31453,
+            "tokensOut": 694,
+            "address": "generated_tests_E_ROUNDS\\deepseek-flash\\temp_0.5\\withoutTests\\2026-11-29_00-36\\artifacts\\q\\attempt_2\\fail_pass_on_mutation\\mutant-5095899"
+          }
+        }
+      },
+      "attempt_3": {
+        "successful": {
+          "mutant-5095899": {
+            "time": 43,
+            "tokensIn": 47815,
+            "tokensOut": 1270,
+            "address": "generated_tests_E_ROUNDS\\deepseek-flash\\temp_0.5\\withoutTests\\2026-11-29_00-36\\artifacts\\q\\attempt_3\\successful\\mutant-5095899"
+          }
+        }
+      }
+    },
+    "errors": []
+  }
+}

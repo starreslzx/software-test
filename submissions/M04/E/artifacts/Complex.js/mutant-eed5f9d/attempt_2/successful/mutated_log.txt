@@ -1,28 +1,30 @@
-ts-jest[ts-compiler] (WARN) Unable to process 'D:\桌面\软测小组报告\repro\subject_repositories\Complex.js\complex.js', falling back to original file content. You can also configure Jest config option `transformIgnorePatterns` to ignore D:\桌面\软测小组报告\repro\subject_repositories\Complex.js\complex.js from transformation or make sure that `outDir` in your tsconfig is neither `''` or `'.'`
-FAIL generated_tests/deepseek-flash/temp_0.5/withoutTests/2026-11-26_21-34/artifacts/Complex.js/attempt_2/pending_category/mutant-eed5f9d/testCase.test.ts
-  Complex.acsch fallback for a vanishing denominator
-    × evaluates the real component when the magnitude squared is zero (6 ms)
+FAIL generated_tests_E_ROUNDS/deepseek-flash/temp_0.5/withoutTests/2026-11-28_23-17/artifacts/Complex.js/attempt_2/pending_category/mutant-d8fad7c/testCase.test.ts
+  Complex.acsch real branch
+    × computes acsch for a positive real number (2 ms)
 
-  ● Complex.acsch fallback for a vanishing denominator › evaluates the real component when the magnitude squared is zero
+  ● Complex.acsch real branch › computes acsch for a positive real number
 
-    expect(received).toThrow(expected)
+    expect(received).toBeCloseTo(expected, precision)
 
-    Expected substring: "real component evaluated in fallback branch"
+    Expected: 1.4436354751788103
+    Received: Infinity
 
-    Received function did not throw
+    Expected precision:    12
+    Expected difference: < 0.0000000000005
+    Received difference:   Infinity
 
-      26 |     imaginaryTouched = false;
-      27 |
-    > 28 |     expect(() => (z as any).acsch()).toThrow(
-         |                                      ^
-      29 |       "real component evaluated in fallback branch"
-      30 |     );
-      31 |   });
+       5 |     const result = new Complex(2, 0).acsch();
+       6 |     const expected = Math.log(2 + Math.sqrt(2 * 2 + 1));
+    >  7 |     expect(result.re).toBeCloseTo(expected, 12);
+         |                       ^
+       8 |     expect(result.im).toBeCloseTo(0, 12);
+       9 |   });
+      10 | });
 
-      at Object.toThrow (generated_tests/deepseek-flash/temp_0.5/withoutTests/2026-11-26_21-34/artifacts/Complex.js/attempt_2/pending_category/mutant-eed5f9d/testCase.test.ts:28:38)
+      at Object.toBeCloseTo (generated_tests_E_ROUNDS/deepseek-flash/temp_0.5/withoutTests/2026-11-28_23-17/artifacts/Complex.js/attempt_2/pending_category/mutant-d8fad7c/testCase.test.ts:7:23)
 
 Test Suites: 1 failed, 1 total
 Tests:       1 failed, 1 total
 Snapshots:   0 total
-Time:        2.252 s, estimated 3 s
-Ran all test suites within paths "D:\桌面\软测小组报告\repro\official\source-code\generated_tests\deepseek-flash\temp_0.5\withoutTests\2026-11-26_21-34\artifacts\Complex.js\attempt_2\pending_category\mutant-eed5f9d\testCase.test.ts".
+Time:        1.201 s, estimated 2 s
+Ran all test suites within paths "D:\桌面\软测小组报告\repro\official\source-code\generated_tests_E_ROUNDS\deepseek-flash\temp_0.5\withoutTests\2026-11-28_23-17\artifacts\Complex.js\attempt_2\pending_category\mutant-d8fad7c\testCase.test.ts".

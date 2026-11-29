@@ -1,0 +1,26 @@
+FAIL generated_tests_E_ROUNDS/deepseek-flash/temp_0.5/withoutTests/2026-11-29_01-08/artifacts/q/attempt_1/pending_category/mutant-7644a72/testCase.test.ts
+  Q generator return value shim
+    × uses the global ReturnValue constructor when one is defined (64 ms)
+
+  ● Q generator return value shim › uses the global ReturnValue constructor when one is defined
+
+    expect(received).toBeInstanceOf(expected)
+
+    Expected constructor: FakeReturnValue
+    Received constructor: QReturnValue
+
+      40 |             }
+      41 |
+    > 42 |             expect(thrown).toBeInstanceOf(FakeReturnValue);
+         |                            ^
+      43 |             expect(thrown.value).toBe("sentinel-value");
+      44 |         } finally {
+      45 |             if (hadReturnValue) {
+
+      at Object.toBeInstanceOf (generated_tests_E_ROUNDS/deepseek-flash/temp_0.5/withoutTests/2026-11-29_01-08/artifacts/q/attempt_1/pending_category/mutant-7644a72/testCase.test.ts:42:28)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 1 total
+Snapshots:   0 total
+Time:        1.543 s, estimated 2 s
+Ran all test suites within paths "D:\桌面\软测小组报告\repro\official\source-code\generated_tests_E_ROUNDS\deepseek-flash\temp_0.5\withoutTests\2026-11-29_01-08\artifacts\q\attempt_1\pending_category\mutant-7644a72\testCase.test.ts".

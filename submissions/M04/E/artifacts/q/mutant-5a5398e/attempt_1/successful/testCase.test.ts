@@ -1,7 +1,14 @@
-const Q = require("../../../../../../../../../../../../subject_repositories/q/q.js");
+import Q from "../../../../../../../../../../../../subject_repositories/q/q.js";
 
-describe("Q.denodeify input validation", () => {
-  it("reports a descriptive error when no function is provided", () => {
-    expect(() => Q.denodeify()).toThrow("Q can't wrap an undefined function");
-  });
+describe("Q.denodeify undefined callback", () => {
+    it("throws an error with a descriptive message when callback is undefined", () => {
+        let caught: any;
+        try {
+            (Q as any).denodeify(undefined);
+        } catch (e) {
+            caught = e;
+        }
+        expect(caught).toBeInstanceOf(Error);
+        expect(caught.message).toBe("Q can't wrap an undefined function");
+    });
 });

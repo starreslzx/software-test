@@ -1,0 +1,50 @@
+FAIL generated_tests_E_ROUNDS/deepseek-flash/temp_0.5/withoutTests/2026-11-28_23-44/artifacts/node-dirty/attempt_6/pending_category/mutant-9a3bb96/testCase.test.ts
+  Dirty close defers while writes are in flight
+    × keeps the write stream usable after close() when a write is pending (19 ms)
+
+  ● Dirty close defers while writes are in flight › keeps the write stream usable after close() when a write is pending
+
+    write after end
+
+      187 |       const data = `${JSON.stringify({key, val: this._data.get(key)})}\n`;
+      188 |       ++this._inFlightWrites;
+    > 189 |       this._waitForDrain = !this._writeStream.write(data, (err) => {
+          |                                               ^
+      190 |         if (!cbs.length && err != null) this.emit('error', err);
+      191 |         if (--this._inFlightWrites <= 0 && !this._waitForDrain) this.emit('drain');
+      192 |         for (const cb of cbs) cb(err);
+
+      at Dirty.write [as _flush] (../../subject_repositories/node-dirty/lib/dirty/dirty.js:189:47)
+      at Dirty._flush [as set] (../../subject_repositories/node-dirty/lib/dirty/dirty.js:37:12)
+      at Dirty.set (generated_tests_E_ROUNDS/deepseek-flash/temp_0.5/withoutTests/2026-11-28_23-44/artifacts/node-dirty/attempt_6/pending_category/mutant-9a3bb96/testCase.test.ts:49:12)
+      at ReadStream.emit (../../subject_repositories/node-dirty/lib/dirty/dirty.js:115:18)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 1 total
+Snapshots:   0 total
+Time:        1.866 s, estimated 3 s
+Ran all test suites within paths "D:\桌面\软测小组报告\repro\official\source-code\generated_tests_E_ROUNDS\deepseek-flash\temp_0.5\withoutTests\2026-11-28_23-44\artifacts\node-dirty\attempt_6\pending_category\mutant-9a3bb96\testCase.test.ts".
+node:events:497
+      throw er; // Unhandled 'error' event
+      ^
+
+Error: write after end
+    at _write (node:internal/streams/writable:489:11)
+    at WriteStream.Writable.write (node:internal/streams/writable:510:10)
+    at Dirty.write [as _flush] (D:\桌面\软测小组报告\repro\subject_repositories\node-dirty\lib\dirty\dirty.js:189:47)
+    at Dirty._flush [as set] (D:\桌面\软测小组报告\repro\subject_repositories\node-dirty\lib\dirty\dirty.js:37:12)
+    at Dirty.set (D:\桌面\软测小组报告\repro\official\source-code\generated_tests_E_ROUNDS\deepseek-flash\temp_0.5\withoutTests\2026-11-28_23-44\artifacts\node-dirty\attempt_6\pending_category\mutant-9a3bb96\testCase.test.ts:49:12)
+    at Dirty.emit (node:events:519:28)
+    at ReadStream.emit (D:\桌面\软测小组报告\repro\subject_repositories\node-dirty\lib\dirty\dirty.js:115:18)
+    at ReadStream.emit (node:events:519:28)
+    at emitErrorNT (node:internal/streams/destroy:170:8)
+    at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+    at processTicksAndRejections (node:internal/process/task_queues:89:21)
+Emitted 'error' event on WriteStream instance at:
+    at emitErrorNT (node:internal/streams/destroy:170:8)
+    at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+    at processTicksAndRejections (node:internal/process/task_queues:89:21) {
+  code: 'ERR_STREAM_WRITE_AFTER_END'
+}
+
+Node.js v22.22.2

@@ -1,0 +1,127 @@
+{
+  "plural": {
+    "attempts": {
+      "attempt_1": {
+        "fail_pass_on_mutation": {
+          "mutant-57409fb": {
+            "time": 10,
+            "tokensIn": 1964,
+            "tokensOut": 106,
+            "address": "generated_tests_E_ROUNDS\\deepseek-flash\\temp_0.5\\withoutTests\\2026-11-29_00-27\\artifacts\\plural\\attempt_1\\fail_pass_on_mutation\\mutant-57409fb"
+          }
+        },
+        "successful": {
+          "mutant-a014dbb": {
+            "time": 10,
+            "tokensIn": 1961,
+            "tokensOut": 76,
+            "address": "generated_tests_E_ROUNDS\\deepseek-flash\\temp_0.5\\withoutTests\\2026-11-29_00-27\\artifacts\\plural\\attempt_1\\successful\\mutant-a014dbb"
+          },
+          "mutant-c94c06c": {
+            "time": 11,
+            "tokensIn": 1955,
+            "tokensOut": 85,
+            "address": "generated_tests_E_ROUNDS\\deepseek-flash\\temp_0.5\\withoutTests\\2026-11-29_00-27\\artifacts\\plural\\attempt_1\\successful\\mutant-c94c06c"
+          },
+          "mutant-d5bab3b": {
+            "time": 10,
+            "tokensIn": 1982,
+            "tokensOut": 103,
+            "address": "generated_tests_E_ROUNDS\\deepseek-flash\\temp_0.5\\withoutTests\\2026-11-29_00-27\\artifacts\\plural\\attempt_1\\successful\\mutant-d5bab3b"
+          }
+        }
+      },
+      "attempt_10": {
+        "fail_syntax_error": {
+          "mutant-57409fb": {
+            "time": 69,
+            "tokensIn": 27500,
+            "tokensOut": 979,
+            "address": "generated_tests_E_ROUNDS\\deepseek-flash\\temp_0.5\\withoutTests\\2026-11-29_00-27\\artifacts\\plural\\attempt_10\\fail_syntax_error\\mutant-57409fb"
+          }
+        }
+      },
+      "attempt_2": {
+        "fail_pass_on_mutation": {
+          "mutant-57409fb": {
+            "time": 20,
+            "tokensIn": 4110,
+            "tokensOut": 187,
+            "address": "generated_tests_E_ROUNDS\\deepseek-flash\\temp_0.5\\withoutTests\\2026-11-29_00-27\\artifacts\\plural\\attempt_2\\fail_pass_on_mutation\\mutant-57409fb"
+          }
+        }
+      },
+      "attempt_3": {
+        "fail_pass_on_mutation": {
+          "mutant-57409fb": {
+            "time": 30,
+            "tokensIn": 6413,
+            "tokensOut": 260,
+            "address": "generated_tests_E_ROUNDS\\deepseek-flash\\temp_0.5\\withoutTests\\2026-11-29_00-27\\artifacts\\plural\\attempt_3\\fail_pass_on_mutation\\mutant-57409fb"
+          }
+        }
+      },
+      "attempt_4": {
+        "fail_syntax_error": {
+          "mutant-57409fb": {
+            "time": 32,
+            "tokensIn": 8865,
+            "tokensOut": 385,
+            "address": "generated_tests_E_ROUNDS\\deepseek-flash\\temp_0.5\\withoutTests\\2026-11-29_00-27\\artifacts\\plural\\attempt_4\\fail_syntax_error\\mutant-57409fb"
+          }
+        }
+      },
+      "attempt_5": {
+        "fail_pass_on_mutation": {
+          "mutant-57409fb": {
+            "time": 42,
+            "tokensIn": 11536,
+            "tokensOut": 454,
+            "address": "generated_tests_E_ROUNDS\\deepseek-flash\\temp_0.5\\withoutTests\\2026-11-29_00-27\\artifacts\\plural\\attempt_5\\fail_pass_on_mutation\\mutant-57409fb"
+          }
+        }
+      },
+      "attempt_6": {
+        "fail_syntax_error": {
+          "mutant-57409fb": {
+            "time": 44,
+            "tokensIn": 14352,
+            "tokensOut": 576,
+            "address": "generated_tests_E_ROUNDS\\deepseek-flash\\temp_0.5\\withoutTests\\2026-11-29_00-27\\artifacts\\plural\\attempt_6\\fail_syntax_error\\mutant-57409fb"
+          }
+        }
+      },
+      "attempt_7": {
+        "fail_pass_on_mutation": {
+          "mutant-57409fb": {
+            "time": 55,
+            "tokensIn": 17377,
+            "tokensOut": 645,
+            "address": "generated_tests_E_ROUNDS\\deepseek-flash\\temp_0.5\\withoutTests\\2026-11-29_00-27\\artifacts\\plural\\attempt_7\\fail_pass_on_mutation\\mutant-57409fb"
+          }
+        }
+      },
+      "attempt_8": {
+        "fail_syntax_error": {
+          "mutant-57409fb": {
+            "time": 57,
+            "tokensIn": 20547,
+            "tokensOut": 776,
+            "address": "generated_tests_E_ROUNDS\\deepseek-flash\\temp_0.5\\withoutTests\\2026-11-29_00-27\\artifacts\\plural\\attempt_8\\fail_syntax_error\\mutant-57409fb"
+          }
+        }
+      },
+      "attempt_9": {
+        "fail_pass_on_mutation": {
+          "mutant-57409fb": {
+            "time": 68,
+            "tokensIn": 23935,
+            "tokensOut": 877,
+            "address": "generated_tests_E_ROUNDS\\deepseek-flash\\temp_0.5\\withoutTests\\2026-11-29_00-27\\artifacts\\plural\\attempt_9\\fail_pass_on_mutation\\mutant-57409fb"
+          }
+        }
+      }
+    },
+    "errors": []
+  }
+}

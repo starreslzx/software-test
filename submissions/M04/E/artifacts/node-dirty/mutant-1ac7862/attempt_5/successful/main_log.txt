@@ -1,0 +1,9 @@
+PASS generated_tests_E_ROUNDS/deepseek-flash/temp_0.5/withoutTests/2026-11-29_00-21/artifacts/node-dirty/attempt_5/pending_category/mutant-1ac7862/testCase.test.ts
+  Dirty flush continues writing queued keys when buffer is not full
+    √ persists all keys that were queued while waiting for drain (1042 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       1 passed, 1 total
+Snapshots:   0 total
+Time:        2.686 s
+Ran all test suites within paths "D:\桌面\软测小组报告\repro\official\source-code\generated_tests_E_ROUNDS\deepseek-flash\temp_0.5\withoutTests\2026-11-29_00-21\artifacts\node-dirty\attempt_5\pending_category\mutant-1ac7862\testCase.test.ts".

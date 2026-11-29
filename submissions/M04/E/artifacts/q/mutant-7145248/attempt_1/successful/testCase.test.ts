@@ -1,14 +1,13 @@
-import * as Q from "../../../../../../../../../../../../subject_repositories/q/q.js";
+import Q from "../../../../../../../../../../../../subject_repositories/q/q.js";
 
-describe("Q deferred makeNodeResolver", () => {
-    test("resolves with the plain value for a two-argument node callback", () => {
-        const deferred = Q.defer();
-        const nodeback = deferred.makeNodeResolver();
+describe("makeNodeResolver", () => {
+  it("resolves with an array of values when more than two arguments are provided", async () => {
+    const deferred = Q.defer();
+    const nodeback = deferred.makeNodeResolver();
 
-        nodeback(null, 42);
+    nodeback(null, "a", "b", "c");
 
-        return deferred.promise.then((value: any) => {
-            expect(value).toBe(42);
-        });
-    });
+    const value = await deferred.promise;
+    expect(value).toEqual(["a", "b", "c"]);
+  });
 });

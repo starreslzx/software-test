@@ -1,0 +1,3 @@
+Project Name,#Tested mutants,successful,fail_syntax_error,fail_forbidden_libraries,fail_fail_on_original,fail_pass_on_mutation,average time,average tokens_in,average tokens_out
+plural,-2,,1,,,,57.00,20547.00,776.00
+Total,-2,,1,,,,57.00,20547.00,776.00

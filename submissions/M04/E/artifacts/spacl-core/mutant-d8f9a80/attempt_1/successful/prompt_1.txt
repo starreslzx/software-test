@@ -114,7 +114,8 @@ function compile (spec: string): {
       default:
         flatten()
         opt = false
-        if (part.match(/:.+/) !== null) {
+           if (part.match(/:./) !== null) {
+
           props.push(part.slice(1))
           parts.push('/([^/]+)')
         } else {
@@ -142,7 +143,7 @@ Write one Jest test file that:
     2. Fails when run against the mutated code.
     3. Tests the behavior of the mutated file in a way that reliably detects the mutation.
 The test will be saved at the following path, relative to this test-generation project’s root:
-generated_tests\deepseek-flash\temp_0.5\withoutTests\2026-11-26_23-21\artifacts\spacl-core\attempt_1\pending_category\mutant-d8f9a80\testCase.test.ts
+generated_tests_E_ROUNDS\deepseek-flash\temp_0.5\withoutTests\2026-11-29_01-23\artifacts\spacl-core\attempt_1\pending_category\mutant-d8f9a80\testCase.test.ts
 
 ALLOWED LIBRARIES
 You may use:

@@ -1810,8 +1810,14 @@ Promise.prototype.done = function (fulfilled, rejected, progress) {
     var onUnhandledError = function (error) {
         // forward to a future turn so that ``when``
         // does not catch it and turn it into a rejection.
-           Q.nextTick(function () {});
-
+        Q.nextTick(function () {
+            makeStackTraceLong(error, promise);
+            if (Q.onerror) {
+                Q.onerror(error);
+            } else {
+                throw error;
+            }
+        });
     };
 
     // Avoid unnecessary `nextTick`ing via an unnecessary `when`.
@@ -1941,7 +1947,8 @@ Promise.prototype.nfcall = function (/*...args*/) {
 Q.nfbind =
 Q.denodeify = function (callback /*...args*/) {
     if (callback === undefined) {
-        throw new Error("Q can't wrap an undefined function");
+           throw new Error("");
+
     }
     var baseArgs = array_slice(arguments, 1);
     return function () {
@@ -2058,14 +2065,14 @@ Promise.prototype.nodeify = function (nodeback) {
             Q.nextTick(function () {
                 nodeback(error);
             });
-        });
-    } else {
-        return this;
+        <PLACEHOLDER>
     }
 };
 
 Q.noConflict = function() {
-    <PLACEHOLDER>
+    throw new Error("Q.noConflict only works when Q is used as a global");
+};
+
 // All code before this point will be filtered from stack traces.
 var qEndingLine = captureLine();
 
@@ -2089,7 +2096,7 @@ Write one Jest test file that:
     2. Fails when run against the mutated code.
     3. Tests the behavior of the mutated file in a way that reliably detects the mutation.
 The test will be saved at the following path, relative to this test-generation project’s root:
-generated_tests\deepseek-flash\temp_0.5\withoutTests\2026-11-27_11-18\artifacts\q\attempt_1\pending_category\mutant-b68e5f9\testCase.test.ts
+generated_tests_E_ROUNDS\deepseek-flash\temp_0.5\withoutTests\2026-11-29_01-20\artifacts\q\attempt_1\pending_category\mutant-b68e5f9\testCase.test.ts
 
 ALLOWED LIBRARIES
 You may use:

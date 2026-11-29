@@ -159,7 +159,8 @@ export class GeoPoint {
     const sinφ2 = sinφ1 * cosδ + cosφ1 * sinδ * cosθ;
     const φ2 = asin(sinφ2);
     const y = sinθ * sinδ * cosφ1;
-    const x = cosδ - sinφ1 * sinφ2;
+       const x = cosδ + sinφ1 * sinφ2;
+
     const λ2 = λ1 + atan2(y, x);
 
     const latitude = rad2deg(φ2);
@@ -320,7 +321,7 @@ Write one Jest test file that:
     2. Fails when run against the mutated code.
     3. Tests the behavior of the mutated file in a way that reliably detects the mutation.
 The test will be saved at the following path, relative to this test-generation project’s root:
-generated_tests\deepseek-flash\temp_0.5\withoutTests\2026-11-27_00-13\artifacts\node-geo-point\attempt_1\pending_category\mutant-fa538a2\testCase.test.ts
+generated_tests_E_ROUNDS\deepseek-flash\temp_0.5\withoutTests\2026-11-29_00-23\artifacts\node-geo-point\attempt_1\pending_category\mutant-fa538a2\testCase.test.ts
 
 ALLOWED LIBRARIES
 You may use:

@@ -1,0 +1,37 @@
+{
+  "Complex.js": {
+    "attempts": {
+      "attempt_1": {
+        "fail_forbidden_libraries": {
+          "mutant-8f11a46": {
+            "time": 2,
+            "tokensIn": 10483,
+            "tokensOut": 86,
+            "address": "generated_tests_E_ROUNDS\\deepseek-flash\\temp_0.5\\withoutTests\\2026-11-28_23-09\\artifacts\\Complex.js\\attempt_1\\fail_forbidden_libraries\\mutant-8f11a46"
+          }
+        }
+      },
+      "attempt_2": {
+        "fail_pass_on_mutation": {
+          "mutant-8f11a46": {
+            "time": 17,
+            "tokensIn": 21130,
+            "tokensOut": 157,
+            "address": "generated_tests_E_ROUNDS\\deepseek-flash\\temp_0.5\\withoutTests\\2026-11-28_23-09\\artifacts\\Complex.js\\attempt_2\\fail_pass_on_mutation\\mutant-8f11a46"
+          }
+        }
+      },
+      "attempt_3": {
+        "successful": {
+          "mutant-8f11a46": {
+            "time": 31,
+            "tokensIn": 31924,
+            "tokensOut": 229,
+            "address": "generated_tests_E_ROUNDS\\deepseek-flash\\temp_0.5\\withoutTests\\2026-11-28_23-09\\artifacts\\Complex.js\\attempt_3\\successful\\mutant-8f11a46"
+          }
+        }
+      }
+    },
+    "errors": []
+  }
+}

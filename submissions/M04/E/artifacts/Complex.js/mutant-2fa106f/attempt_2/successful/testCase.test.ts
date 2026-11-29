@@ -1,45 +1,21 @@
-describe("Complex atan", () => {
-  test("atan(i) is the point at positive imaginary infinity", () => {
-    const relativeRoots = [
-      "subject_repositories/Complex.js/complex.js",
-      "Complex.js/complex.js",
-      "complex.js",
-    ];
+import Complex from "../../../../../../../../../../../../subject_repositories/Complex.js/complex.js";
 
-    const complexes: any[] = [];
+describe("Complex.csc", () => {
+  it("computes the cosecant of a complex number with nonzero real part", () => {
+    // csc(z) = 2i / (e^(iz) - e^(-iz))
+    // For z = 1 + 1i, the real part of csc(z) is sin(1)*cosh(1)/d
+    // where d = 0.5*cosh(2) - 0.5*cos(2).
+    const z = new Complex(1, 1);
+    const result = z.csc();
 
-    for (let depth = 0; depth <= 16; depth++) {
-      const prefix = depth === 0 ? "./" : "../".repeat(depth);
+    const a = 1;
+    const b = 1;
+    const d = 0.5 * Math.cosh(2 * b) - 0.5 * Math.cos(2 * a);
 
-      for (const root of relativeRoots) {
-        let loaded: any;
-        try {
-          loaded = jest.requireActual(prefix + root);
-        } catch {
-          continue;
-        }
+    const expectedRe = (Math.sin(a) * Math.cosh(b)) / d;
+    const expectedIm = (-Math.cos(a) * Math.sinh(b)) / d;
 
-        let candidate = loaded;
-        if (typeof candidate !== "function" && candidate) {
-          if (typeof candidate.default === "function") {
-            candidate = candidate.default;
-          } else if (typeof candidate.Complex === "function") {
-            candidate = candidate.Complex;
-          }
-        }
-
-        if (typeof candidate === "function" && complexes.indexOf(candidate) === -1) {
-          complexes.push(candidate);
-        }
-      }
-    }
-
-    expect(complexes.length).toBeGreaterThan(0);
-
-    for (const Complex of complexes) {
-      const z = new Complex(0, 1).atan();
-      expect(z.re).toBe(0);
-      expect(z.im).toBe(Infinity);
-    }
+    expect(result.re).toBeCloseTo(expectedRe, 10);
+    expect(result.im).toBeCloseTo(expectedIm, 10);
   });
 });
