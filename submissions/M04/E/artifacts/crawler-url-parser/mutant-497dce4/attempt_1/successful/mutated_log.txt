@@ -1,26 +1,26 @@
-ts-jest[ts-compiler] (WARN) Unable to process 'D:\桌面\软测小组报告\repro\subject_repositories\crawler-url-parser\crawler-url-parser.js', falling back to original file content. You can also configure Jest config option `transformIgnorePatterns` to ignore D:\桌面\软测小组报告\repro\subject_repositories\crawler-url-parser\crawler-url-parser.js from transformation or make sure that `outDir` in your tsconfig is neither `''` or `'.'`
-FAIL generated_tests/deepseek-flash/temp_0.5/withoutTests/2026-11-26_23-33/artifacts/crawler-url-parser/attempt_1/pending_category/mutant-497dce4/testCase.test.ts
+FAIL generated_tests_E_ROUNDS/deepseek-flash/temp_0.5/withoutTests/2026-11-28_23-33/artifacts/crawler-url-parser/attempt_1/pending_category/mutant-8043845/testCase.test.ts
   extract
-    × merges text for multiple links pointing to the same URL (11 ms)
+    × should ignore javascript:, mailto:, and ftp: links and links shorter than 3 chars (10 ms)
 
-  ● extract › merges text for multiple links pointing to the same URL
+  ● extract › should ignore javascript:, mailto:, and ftp: links and links shorter than 3 chars
 
     expect(received).toBe(expected) // Object.is equality
 
-    Expected: "First link text Second link text"
-    Received: "Second link text"
+    Expected: 1
+    Received: 2
 
-      16 |     expect(results).toHaveLength(1);
-      17 |     expect(results[0].url).toBe("http://example.com/docs/page");
-    > 18 |     expect(results[0].text).toBe("First link text Second link text");
-         |                             ^
-      19 |   });
-      20 | });
+      24 |     expect(urls).toContain("http://example.com/page");
+      25 |
+    > 26 |     expect(result.length).toBe(1);
+         |                           ^
+      27 |     expect(result[0].url).toBe("http://example.com/page");
+      28 |     expect(result[0].text).toBe("valid link");
+      29 |   });
 
-      at Object.toBe (generated_tests/deepseek-flash/temp_0.5/withoutTests/2026-11-26_23-33/artifacts/crawler-url-parser/attempt_1/pending_category/mutant-497dce4/testCase.test.ts:18:29)
+      at Object.toBe (generated_tests_E_ROUNDS/deepseek-flash/temp_0.5/withoutTests/2026-11-28_23-33/artifacts/crawler-url-parser/attempt_1/pending_category/mutant-8043845/testCase.test.ts:26:27)
 
 Test Suites: 1 failed, 1 total
 Tests:       1 failed, 1 total
 Snapshots:   0 total
-Time:        2.176 s
-Ran all test suites within paths "D:\桌面\软测小组报告\repro\official\source-code\generated_tests\deepseek-flash\temp_0.5\withoutTests\2026-11-26_23-33\artifacts\crawler-url-parser\attempt_1\pending_category\mutant-497dce4\testCase.test.ts".
+Time:        1.872 s, estimated 2 s
+Ran all test suites within paths "D:\桌面\软测小组报告\repro\official\source-code\generated_tests_E_ROUNDS\deepseek-flash\temp_0.5\withoutTests\2026-11-28_23-33\artifacts\crawler-url-parser\attempt_1\pending_category\mutant-8043845\testCase.test.ts".

@@ -1,0 +1,18 @@
+FAIL generated_tests_E_ROUNDS/deepseek-flash/temp_0.5/withoutTests/2026-11-29_01-12/artifacts/q/attempt_3/pending_category/mutant-08a5bab/testCase.test.ts
+  Q stack trace filtering
+    × preserves external frames whose line numbers fall within Q's line range (6 ms)
+
+  ● Q stack trace filtering › preserves external frames whose line numbers fall within Q's line range
+
+    expect(received).toContain(expected) // indexOf
+
+      Expected substring: "testCase.test.ts"
+      Received string:    "Error: boom
+      From previous event:
+      From previous event:
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 1 total
+Snapshots:   0 total
+Time:        2.131 s
+Ran all test suites within paths "D:\桌面\软测小组报告\repro\official\source-code\generated_tests_E_ROUNDS\deepseek-flash\temp_0.5\withoutTests\2026-11-29_01-12\artifacts\q\attempt_3\pending_category\mutant-08a5bab\testCase.test.ts".

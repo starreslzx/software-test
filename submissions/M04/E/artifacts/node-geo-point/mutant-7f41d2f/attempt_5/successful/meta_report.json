@@ -1,0 +1,10 @@
+{
+  "project": "node-geo-point",
+  "mutationShortId": "mutant-7f41d2f",
+  "attempt": 5,
+  "category": "successful",
+  "elapsedSeconds": 43,
+  "tokensIn": 23498,
+  "tokensOut": 2756,
+  "address": "generated_tests_E_ROUNDS\\deepseek-flash\\temp_0.5\\withoutTests\\2026-11-29_00-24\\artifacts\\node-geo-point\\attempt_5\\successful\\mutant-7f41d2f"
+}

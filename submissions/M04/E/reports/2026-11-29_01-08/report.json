@@ -1,0 +1,49 @@
+{
+  "q": {
+    "attempts": {
+      "attempt_1": {
+        "fail_fail_on_original": {
+          "mutant-2ed8f4e": {
+            "time": 10,
+            "tokensIn": 15601,
+            "tokensOut": 312,
+            "address": "generated_tests_E_ROUNDS\\deepseek-flash\\temp_0.5\\withoutTests\\2026-11-29_01-08\\artifacts\\q\\attempt_1\\fail_fail_on_original\\mutant-2ed8f4e"
+          }
+        },
+        "fail_forbidden_libraries": {
+          "mutant-c125836": {
+            "time": 5,
+            "tokensIn": 15511,
+            "tokensOut": 704,
+            "address": "generated_tests_E_ROUNDS\\deepseek-flash\\temp_0.5\\withoutTests\\2026-11-29_01-08\\artifacts\\q\\attempt_1\\fail_forbidden_libraries\\mutant-c125836"
+          }
+        },
+        "successful": {
+          "mutant-7644a72": {
+            "time": 15,
+            "tokensIn": 15581,
+            "tokensOut": 363,
+            "address": "generated_tests_E_ROUNDS\\deepseek-flash\\temp_0.5\\withoutTests\\2026-11-29_01-08\\artifacts\\q\\attempt_1\\successful\\mutant-7644a72"
+          }
+        }
+      },
+      "attempt_2": {
+        "successful": {
+          "mutant-2ed8f4e": {
+            "time": 23,
+            "tokensIn": 32277,
+            "tokensOut": 616,
+            "address": "generated_tests_E_ROUNDS\\deepseek-flash\\temp_0.5\\withoutTests\\2026-11-29_01-08\\artifacts\\q\\attempt_2\\successful\\mutant-2ed8f4e"
+          },
+          "mutant-c125836": {
+            "time": 25,
+            "tokensIn": 31804,
+            "tokensOut": 885,
+            "address": "generated_tests_E_ROUNDS\\deepseek-flash\\temp_0.5\\withoutTests\\2026-11-29_01-08\\artifacts\\q\\attempt_2\\successful\\mutant-c125836"
+          }
+        }
+      }
+    },
+    "errors": []
+  }
+}

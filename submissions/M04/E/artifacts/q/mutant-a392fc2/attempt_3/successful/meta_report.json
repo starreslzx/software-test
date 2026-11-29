@@ -1,0 +1,10 @@
+{
+  "project": "q",
+  "mutationShortId": "mutant-727d8b5",
+  "attempt": 3,
+  "category": "successful",
+  "elapsedSeconds": 26,
+  "tokensIn": 48959,
+  "tokensOut": 731,
+  "address": "generated_tests_E_ROUNDS\\deepseek-flash\\temp_0.5\\withoutTests\\2026-11-29_01-19\\artifacts\\q\\attempt_3\\successful\\mutant-727d8b5"
+}

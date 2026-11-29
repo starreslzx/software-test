@@ -1,0 +1,25 @@
+FAIL generated_tests_E_ROUNDS/deepseek-flash/temp_0.5/withoutTests/2026-11-29_01-15/artifacts/q/attempt_3/pending_category/mutant-0a20137/testCase.test.ts
+  Q.join
+    × returns a promise fulfilled with the value when both arguments are equal (4 ms)
+
+  ● Q.join › returns a promise fulfilled with the value when both arguments are equal
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 42
+    Received: undefined
+
+      4 |   it("returns a promise fulfilled with the value when both arguments are equal", async () => {
+      5 |     const result = await Q.join(42, 42);
+    > 6 |     expect(result).toBe(42);
+        |                    ^
+      7 |   });
+      8 | });
+
+      at Object.toBe (generated_tests_E_ROUNDS/deepseek-flash/temp_0.5/withoutTests/2026-11-29_01-15/artifacts/q/attempt_3/pending_category/mutant-0a20137/testCase.test.ts:6:20)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 1 total
+Snapshots:   0 total
+Time:        2.24 s
+Ran all test suites within paths "D:\桌面\软测小组报告\repro\official\source-code\generated_tests_E_ROUNDS\deepseek-flash\temp_0.5\withoutTests\2026-11-29_01-15\artifacts\q\attempt_3\pending_category\mutant-0a20137\testCase.test.ts".

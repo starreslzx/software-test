@@ -455,7 +455,8 @@ function isInternalFrame(stackLine) {
     var lineNumber = fileNameAndLineNumber[1];
 
     return fileName === qFileName &&
-        lineNumber >= qStartingLine &&
+           true &&
+
         lineNumber <= qEndingLine;
 }
 
@@ -682,9 +683,8 @@ defer.prototype.makeNodeResolver = function () {
     var self = this;
     return function (error, value) {
         if (error) {
-            self.reject(error);
-           } else if (arguments.length <= 2) {
-
+            <PLACEHOLDER>
+        } else if (arguments.length > 2) {
             self.resolve(array_slice(arguments, 1));
         } else {
             self.resolve(value);
@@ -741,7 +741,9 @@ Promise.prototype.passByCopy = function () {
  * @returns {Any*} a promise for x and y if they are the same, but a rejection
  * otherwise.
  *
- <PLACEHOLDER>
+ */
+Q.join = function (x, y) {
+    return Q(x).join(y);
 };
 
 Promise.prototype.join = function (that) {
@@ -2082,12 +2084,10 @@ return Q;
 
 In the original code, <PLACEHOLDER> has the value:
 
--   Q.join = function (x, y) {
--       return Q(x).join(y);
--   };
+-           } else if (arguments.length > 2) {
 In the mutated code, <PLACEHOLDER> has the value:
 
-+   Q.join = function (x, y) {};
++           } else if (arguments.length <= 2) {
 
 
 YOUR TASK
@@ -2096,7 +2096,7 @@ Write one Jest test file that:
     2. Fails when run against the mutated code.
     3. Tests the behavior of the mutated file in a way that reliably detects the mutation.
 The test will be saved at the following path, relative to this test-generation project’s root:
-generated_tests\deepseek-flash\temp_0.5\withoutTests\2026-11-26_23-03\artifacts\q\attempt_1\pending_category\mutant-0a20137\testCase.test.ts
+generated_tests_E_ROUNDS\deepseek-flash\temp_0.5\withoutTests\2026-11-29_01-15\artifacts\q\attempt_1\pending_category\mutant-7145248\testCase.test.ts
 
 ALLOWED LIBRARIES
 You may use:

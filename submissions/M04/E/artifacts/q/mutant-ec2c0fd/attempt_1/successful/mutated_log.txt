@@ -1,0 +1,28 @@
+ts-jest[ts-compiler] (WARN) [96mgenerated_tests_E_ROUNDS/deepseek-flash/temp_0.5/withoutTests/2026-11-29_01-17/artifacts/q/attempt_1/pending_category/mutant-ec2c0fd/testCase.test.ts[0m:[93m6[0m:[93m23[0m - [91merror[0m[90m TS7057: [0m'yield' expression implicitly results in an 'any' type because its containing generator lacks a return-type annotation.
+
+[7m6[0m             const a = yield Q(1);
+[7m [0m [91m                      ~~~~~[0m
+[96mgenerated_tests_E_ROUNDS/deepseek-flash/temp_0.5/withoutTests/2026-11-29_01-17/artifacts/q/attempt_1/pending_category/mutant-ec2c0fd/testCase.test.ts[0m:[93m7[0m:[93m23[0m - [91merror[0m[90m TS7057: [0m'yield' expression implicitly results in an 'any' type because its containing generator lacks a return-type annotation.
+
+[7m7[0m             const b = yield Q(2);
+[7m [0m [91m                      ~~~~~[0m
+
+<--- Last few GCs --->
+
+[57360:000001AA62CC5000]    60967 ms: Scavenge 3704.6 (4122.7) -> 3694.5 (4126.2) MB, pooled: 3 MB, 7.81 / 0.00 ms  (average mu = 0.289, current mu = 0.246) allocation failure; 
+[57360:000001AA62CC5000]    63639 ms: Mark-Compact 3710.2 (4128.5) -> 3607.3 (4103.7) MB, pooled: 26 MB, 2666.73 / 0.00 ms  (average mu = 0.236, current mu = 0.172) allocation failure; scavenge might not succeed
+
+
+<--- JS stacktrace --->
+
+FATAL ERROR: Ineffective mark-compacts near heap limit Allocation failed - JavaScript heap out of memory
+----- Native stack trace -----
+
+ 1: 00007FF636F23587 node::SetCppgcReference+21127
+ 2: 00007FF636E83A5B v8::base::CPU::num_virtual_address_bits+102587
+ 3: 00007FF637A8CCD1 v8::Isolate::ReportExternalAllocationLimitReached+65
+ 4: 00007FF637A79786 v8::Function::Experimental_IsNopFunction+3302
+ 5: 00007FF6378D5ED0 v8::internal::StrongRootAllocatorBase::StrongRootAllocatorBase+33904
+ 6: 00007FF6378CF31A v8::internal::StrongRootAllocatorBase::StrongRootAllocatorBase+6330
+ 7: 00007FF6378CAB55 v8::CpuProfileNode::GetScriptResourceNameStr+190277
+ 8: 00007FF637253F7D BIO_ssl_shutdown+189

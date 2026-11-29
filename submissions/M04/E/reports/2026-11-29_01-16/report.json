@@ -1,0 +1,23 @@
+{
+  "q": {
+    "attempts": {
+      "attempt_1": {
+        "successful": {
+          "mutant-c369491": {
+            "time": 14,
+            "tokensIn": 15600,
+            "tokensOut": 188,
+            "address": "generated_tests_E_ROUNDS\\deepseek-flash\\temp_0.5\\withoutTests\\2026-11-29_01-16\\artifacts\\q\\attempt_1\\successful\\mutant-c369491"
+          },
+          "mutant-f52bdbd": {
+            "time": 16,
+            "tokensIn": 15580,
+            "tokensOut": 111,
+            "address": "generated_tests_E_ROUNDS\\deepseek-flash\\temp_0.5\\withoutTests\\2026-11-29_01-16\\artifacts\\q\\attempt_1\\successful\\mutant-f52bdbd"
+          }
+        }
+      }
+    },
+    "errors": []
+  }
+}

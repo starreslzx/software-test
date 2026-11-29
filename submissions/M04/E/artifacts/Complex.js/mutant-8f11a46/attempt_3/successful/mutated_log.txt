@@ -1,0 +1,26 @@
+FAIL generated_tests_E_ROUNDS/deepseek-flash/temp_0.5/withoutTests/2026-11-28_23-09/artifacts/Complex.js/attempt_3/pending_category/mutant-8f11a46/testCase.test.ts
+  Complex string parsing validation
+    × throws SyntaxError when the string contains an invalid token (2 ms)
+
+  ● Complex string parsing validation › throws SyntaxError when the string contains an invalid token
+
+    expect(received).toThrow(expected)
+
+    Expected constructor: SyntaxError
+
+    Received function did not throw
+
+      3 | describe("Complex string parsing validation", () => {
+      4 |   it("throws SyntaxError when the string contains an invalid token", () => {
+    > 5 |     expect(() => new Complex("1+2x")).toThrow(SyntaxError);
+        |                                       ^
+      6 |   });
+      7 | });
+
+      at Object.toThrow (generated_tests_E_ROUNDS/deepseek-flash/temp_0.5/withoutTests/2026-11-28_23-09/artifacts/Complex.js/attempt_3/pending_category/mutant-8f11a46/testCase.test.ts:5:39)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 1 total
+Snapshots:   0 total
+Time:        1.177 s, estimated 2 s
+Ran all test suites within paths "D:\桌面\软测小组报告\repro\official\source-code\generated_tests_E_ROUNDS\deepseek-flash\temp_0.5\withoutTests\2026-11-28_23-09\artifacts\Complex.js\attempt_3\pending_category\mutant-8f11a46\testCase.test.ts".

@@ -1,26 +1,26 @@
-FAIL generated_tests/deepseek-flash/temp_0.5/withoutTests/2026-11-26_21-57/artifacts/crawler-url-parser/attempt_1/pending_category/mutant-af25bdc/testCase.test.ts
-  crawler-url-parser main-module behavior
-    × prints the testing message when the file is executed as the main module (301 ms)
+FAIL generated_tests_E_ROUNDS/deepseek-flash/temp_0.5/withoutTests/2026-11-28_23-33/artifacts/crawler-url-parser/attempt_1/pending_category/mutant-bc3e948/testCase.test.ts
+  extract
+    × should preserve the anchor text of extracted links (8 ms)
 
-  ● crawler-url-parser main-module behavior › prints the testing message when the file is executed as the main module
+  ● extract › should preserve the anchor text of extracted links
 
-    expect(received).toContain(expected) // indexOf
+    expect(received).toEqual(expected) // deep equality
 
-    Expected substring: "for testing purpose"
-    Received string:    "
-    "
+    Expected: ArrayContaining [ObjectContaining {"text": "First Link", "url": "http://www.example.com/page1"}, ObjectContaining {"text": "Second Link", "url": "http://www.example.com/page2"}]
+    Received: [{"text": "", "type": "sublevel", "url": "http://www.example.com/page1"}, {"text": "", "type": "sublevel", "url": "http://www.example.com/page2"}]
 
-      34 |     );
-      35 |
-    > 36 |     expect(stdout).toContain("for testing purpose");
+      14 |     const result = extract(html, "http://www.example.com/");
+      15 |
+    > 16 |     expect(result).toEqual(
          |                    ^
-      37 |   });
-      38 | });
+      17 |       expect.arrayContaining([
+      18 |         expect.objectContaining({
+      19 |           url: "http://www.example.com/page1",
 
-      at Object.toContain (generated_tests/deepseek-flash/temp_0.5/withoutTests/2026-11-26_21-57/artifacts/crawler-url-parser/attempt_1/pending_category/mutant-af25bdc/testCase.test.ts:36:20)
+      at Object.toEqual (generated_tests_E_ROUNDS/deepseek-flash/temp_0.5/withoutTests/2026-11-28_23-33/artifacts/crawler-url-parser/attempt_1/pending_category/mutant-bc3e948/testCase.test.ts:16:20)
 
 Test Suites: 1 failed, 1 total
 Tests:       1 failed, 1 total
 Snapshots:   0 total
-Time:        1.499 s, estimated 2 s
-Ran all test suites within paths "D:\桌面\软测小组报告\repro\official\source-code\generated_tests\deepseek-flash\temp_0.5\withoutTests\2026-11-26_21-57\artifacts\crawler-url-parser\attempt_1\pending_category\mutant-af25bdc\testCase.test.ts".
+Time:        2.063 s
+Ran all test suites within paths "D:\桌面\软测小组报告\repro\official\source-code\generated_tests_E_ROUNDS\deepseek-flash\temp_0.5\withoutTests\2026-11-28_23-33\artifacts\crawler-url-parser\attempt_1\pending_category\mutant-bc3e948\testCase.test.ts".

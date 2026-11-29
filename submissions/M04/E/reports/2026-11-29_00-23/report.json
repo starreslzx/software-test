@@ -1,0 +1,47 @@
+{
+  "node-geo-point": {
+    "attempts": {
+      "attempt_1": {
+        "fail_pass_on_mutation": {
+          "mutant-775e92b": {
+            "time": 10,
+            "tokensIn": 3485,
+            "tokensOut": 92,
+            "address": "generated_tests_E_ROUNDS\\deepseek-flash\\temp_0.5\\withoutTests\\2026-11-29_00-23\\artifacts\\node-geo-point\\attempt_1\\fail_pass_on_mutation\\mutant-775e92b"
+          }
+        },
+        "successful": {
+          "mutant-0d10ae7": {
+            "time": 9,
+            "tokensIn": 3499,
+            "tokensOut": 93,
+            "address": "generated_tests_E_ROUNDS\\deepseek-flash\\temp_0.5\\withoutTests\\2026-11-29_00-23\\artifacts\\node-geo-point\\attempt_1\\successful\\mutant-0d10ae7"
+          },
+          "mutant-13ad216": {
+            "time": 10,
+            "tokensIn": 3487,
+            "tokensOut": 129,
+            "address": "generated_tests_E_ROUNDS\\deepseek-flash\\temp_0.5\\withoutTests\\2026-11-29_00-23\\artifacts\\node-geo-point\\attempt_1\\successful\\mutant-13ad216"
+          },
+          "mutant-fa538a2": {
+            "time": 12,
+            "tokensIn": 3479,
+            "tokensOut": 127,
+            "address": "generated_tests_E_ROUNDS\\deepseek-flash\\temp_0.5\\withoutTests\\2026-11-29_00-23\\artifacts\\node-geo-point\\attempt_1\\successful\\mutant-fa538a2"
+          }
+        }
+      },
+      "attempt_2": {
+        "successful": {
+          "mutant-775e92b": {
+            "time": 19,
+            "tokensIn": 7138,
+            "tokensOut": 220,
+            "address": "generated_tests_E_ROUNDS\\deepseek-flash\\temp_0.5\\withoutTests\\2026-11-29_00-23\\artifacts\\node-geo-point\\attempt_2\\successful\\mutant-775e92b"
+          }
+        }
+      }
+    },
+    "errors": []
+  }
+}

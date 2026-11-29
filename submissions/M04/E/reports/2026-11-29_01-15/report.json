@@ -1,0 +1,79 @@
+{
+  "q": {
+    "attempts": {
+      "attempt_1": {
+        "fail_forbidden_libraries": {
+          "mutant-0a20137": {
+            "time": 2,
+            "tokensIn": 15588,
+            "tokensOut": 90,
+            "address": "generated_tests_E_ROUNDS\\deepseek-flash\\temp_0.5\\withoutTests\\2026-11-29_01-15\\artifacts\\q\\attempt_1\\fail_forbidden_libraries\\mutant-0a20137"
+          }
+        },
+        "fail_pass_on_mutation": {
+          "mutant-e0dce9c": {
+            "time": 14,
+            "tokensIn": 15582,
+            "tokensOut": 113,
+            "address": "generated_tests_E_ROUNDS\\deepseek-flash\\temp_0.5\\withoutTests\\2026-11-29_01-15\\artifacts\\q\\attempt_1\\fail_pass_on_mutation\\mutant-e0dce9c"
+          }
+        },
+        "successful": {
+          "mutant-7145248": {
+            "time": 14,
+            "tokensIn": 15587,
+            "tokensOut": 111,
+            "address": "generated_tests_E_ROUNDS\\deepseek-flash\\temp_0.5\\withoutTests\\2026-11-29_01-15\\artifacts\\q\\attempt_1\\successful\\mutant-7145248"
+          }
+        }
+      },
+      "attempt_2": {
+        "fail_fail_on_original": {
+          "mutant-e0dce9c": {
+            "time": 21,
+            "tokensIn": 31353,
+            "tokensOut": 235,
+            "address": "generated_tests_E_ROUNDS\\deepseek-flash\\temp_0.5\\withoutTests\\2026-11-29_01-15\\artifacts\\q\\attempt_2\\fail_fail_on_original\\mutant-e0dce9c"
+          }
+        },
+        "fail_forbidden_libraries": {
+          "mutant-0a20137": {
+            "time": 4,
+            "tokensIn": 31344,
+            "tokensOut": 180,
+            "address": "generated_tests_E_ROUNDS\\deepseek-flash\\temp_0.5\\withoutTests\\2026-11-29_01-15\\artifacts\\q\\attempt_2\\fail_forbidden_libraries\\mutant-0a20137"
+          }
+        }
+      },
+      "attempt_3": {
+        "fail_pass_on_mutation": {
+          "mutant-e0dce9c": {
+            "time": 34,
+            "tokensIn": 47874,
+            "tokensOut": 427,
+            "address": "generated_tests_E_ROUNDS\\deepseek-flash\\temp_0.5\\withoutTests\\2026-11-29_01-15\\artifacts\\q\\attempt_3\\fail_pass_on_mutation\\mutant-e0dce9c"
+          }
+        },
+        "successful": {
+          "mutant-0a20137": {
+            "time": 17,
+            "tokensIn": 47268,
+            "tokensOut": 255,
+            "address": "generated_tests_E_ROUNDS\\deepseek-flash\\temp_0.5\\withoutTests\\2026-11-29_01-15\\artifacts\\q\\attempt_3\\successful\\mutant-0a20137"
+          }
+        }
+      },
+      "attempt_4": {
+        "successful": {
+          "mutant-e0dce9c": {
+            "time": 48,
+            "tokensIn": 64663,
+            "tokensOut": 723,
+            "address": "generated_tests_E_ROUNDS\\deepseek-flash\\temp_0.5\\withoutTests\\2026-11-29_01-15\\artifacts\\q\\attempt_4\\successful\\mutant-e0dce9c"
+          }
+        }
+      }
+    },
+    "errors": []
+  }
+}

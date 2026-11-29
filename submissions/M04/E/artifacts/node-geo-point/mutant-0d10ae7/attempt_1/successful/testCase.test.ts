@@ -1,11 +1,9 @@
 import { GeoPoint } from "../../../../../../../../../../../../subject_repositories/node-geo-point/src/geo-point.ts";
 
-describe("GeoPoint longitude boundary validation", () => {
-  it("should accept a longitude of exactly -180 degrees", () => {
-    const point = new GeoPoint(0, -180);
-
-    expect(point.latitude).toBe(0);
-    expect(point.longitude).toBe(-180);
-    expect(point.toLngLatArray()).toEqual([-180, 0]);
+describe("GeoPoint constructor longitude validation", () => {
+  it("throws a RangeError with the message 'bad longitude value' for out-of-range longitude", () => {
+    expect(() => new GeoPoint(0, 181)).toThrow(RangeError);
+    expect(() => new GeoPoint(0, 181)).toThrow("bad longitude value");
+    expect(() => new GeoPoint(0, -181)).toThrow("bad longitude value");
   });
 });

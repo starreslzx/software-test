@@ -1,9 +1,9 @@
-PASS generated_tests/deepseek-flash/temp_0.5/withoutTests/2026-11-26_21-55/artifacts/crawler-url-parser/attempt_1/pending_category/mutant-8043845/testCase.test.ts
-  crawler-url-parser extract
-    √ skips anchor hrefs shorter than three characters (8 ms)
+PASS generated_tests_E_ROUNDS/deepseek-flash/temp_0.5/withoutTests/2026-11-28_23-33/artifacts/crawler-url-parser/attempt_1/pending_category/mutant-8043845/testCase.test.ts
+  extract
+    √ should ignore javascript:, mailto:, and ftp: links and links shorter than 3 chars (9 ms)
 
 Test Suites: 1 passed, 1 total
 Tests:       1 passed, 1 total
 Snapshots:   0 total
-Time:        1.985 s
-Ran all test suites within paths "D:\桌面\软测小组报告\repro\official\source-code\generated_tests\deepseek-flash\temp_0.5\withoutTests\2026-11-26_21-55\artifacts\crawler-url-parser\attempt_1\pending_category\mutant-8043845\testCase.test.ts".
+Time:        1.865 s
+Ran all test suites within paths "D:\桌面\软测小组报告\repro\official\source-code\generated_tests_E_ROUNDS\deepseek-flash\temp_0.5\withoutTests\2026-11-28_23-33\artifacts\crawler-url-parser\attempt_1\pending_category\mutant-8043845\testCase.test.ts".

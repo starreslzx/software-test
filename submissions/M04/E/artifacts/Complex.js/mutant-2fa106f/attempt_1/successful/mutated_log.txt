@@ -1,0 +1,26 @@
+FAIL generated_tests_E_ROUNDS/deepseek-flash/temp_0.5/withoutTests/2026-11-28_23-12/artifacts/Complex.js/attempt_1/pending_category/mutant-2fa106f/testCase.test.ts
+  Complex atan
+    × returns pure imaginary infinity for atan(0 + 1i) (2 ms)
+
+  ● Complex atan › returns pure imaginary infinity for atan(0 + 1i)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: NaN
+
+      4 |   it("returns pure imaginary infinity for atan(0 + 1i)", () => {
+      5 |     const result = new Complex(0, 1).atan();
+    > 6 |     expect(result.re).toBe(0);
+        |                       ^
+      7 |     expect(result.im).toBe(Infinity);
+      8 |   });
+      9 | });
+
+      at Object.toBe (generated_tests_E_ROUNDS/deepseek-flash/temp_0.5/withoutTests/2026-11-28_23-12/artifacts/Complex.js/attempt_1/pending_category/mutant-2fa106f/testCase.test.ts:6:23)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 1 total
+Snapshots:   0 total
+Time:        1.152 s, estimated 2 s
+Ran all test suites within paths "D:\桌面\软测小组报告\repro\official\source-code\generated_tests_E_ROUNDS\deepseek-flash\temp_0.5\withoutTests\2026-11-28_23-12\artifacts\Complex.js\attempt_1\pending_category\mutant-2fa106f\testCase.test.ts".

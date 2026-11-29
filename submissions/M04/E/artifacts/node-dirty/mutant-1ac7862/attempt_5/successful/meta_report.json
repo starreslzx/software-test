@@ -1,0 +1,10 @@
+{
+  "project": "node-dirty",
+  "mutationShortId": "mutant-1ac7862",
+  "attempt": 5,
+  "category": "successful",
+  "elapsedSeconds": 128,
+  "tokensIn": 22829,
+  "tokensOut": 9517,
+  "address": "generated_tests_E_ROUNDS\\deepseek-flash\\temp_0.5\\withoutTests\\2026-11-29_00-21\\artifacts\\node-dirty\\attempt_5\\successful\\mutant-1ac7862"
+}

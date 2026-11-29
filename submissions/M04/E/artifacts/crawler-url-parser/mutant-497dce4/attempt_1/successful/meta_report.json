@@ -1,10 +1,10 @@
 {
   "project": "crawler-url-parser",
-  "mutationShortId": "mutant-497dce4",
+  "mutationShortId": "mutant-8043845",
   "attempt": 1,
   "category": "successful",
-  "elapsedSeconds": 20,
-  "tokensIn": 2587,
-  "tokensOut": 2080,
-  "address": "generated_tests\\deepseek-flash\\temp_0.5\\withoutTests\\2026-11-26_23-33\\artifacts\\crawler-url-parser\\attempt_1\\successful\\mutant-497dce4"
+  "elapsedSeconds": 13,
+  "tokensIn": 2695,
+  "tokensOut": 310,
+  "address": "generated_tests_E_ROUNDS\\deepseek-flash\\temp_0.5\\withoutTests\\2026-11-28_23-33\\artifacts\\crawler-url-parser\\attempt_1\\successful\\mutant-8043845"
 }

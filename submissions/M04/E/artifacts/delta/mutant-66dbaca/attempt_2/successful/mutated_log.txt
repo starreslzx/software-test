@@ -1,0 +1,26 @@
+FAIL generated_tests_E_ROUNDS/deepseek-flash/temp_0.5/withoutTests/2026-11-28_23-43/artifacts/delta/attempt_2/pending_category/mutant-66dbaca/testCase.test.ts
+  Delta CommonJS export
+    × sets module.exports to the Delta class when loaded as CommonJS (3 ms)
+
+  ● Delta CommonJS export › sets module.exports to the Delta class when loaded as CommonJS
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: [Function Delta]
+    Received: {"AttributeMap": {"compose": [Function compose], "diff": [Function diff], "invert": [Function invert], "transform": [Function transform]}, "Op": {"length": [Function length]}, "OpIterator": [Function Iterator], "default": [Function Delta]}
+
+       7 |     // In the original code, module.exports is reassigned to the Delta class itself.
+       8 |     // In the mutated code, module.exports remains the default exports object.
+    >  9 |     expect(required).toBe(Delta);
+         |                      ^
+      10 |     expect(typeof required).toBe("function");
+      11 |     const instance = new required().insert("hello");
+      12 |     expect(instance.ops).toEqual([{ insert: "hello" }]);
+
+      at Object.toBe (generated_tests_E_ROUNDS/deepseek-flash/temp_0.5/withoutTests/2026-11-28_23-43/artifacts/delta/attempt_2/pending_category/mutant-66dbaca/testCase.test.ts:9:22)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 1 total
+Snapshots:   0 total
+Time:        1.664 s, estimated 2 s
+Ran all test suites within paths "D:\桌面\软测小组报告\repro\official\source-code\generated_tests_E_ROUNDS\deepseek-flash\temp_0.5\withoutTests\2026-11-28_23-43\artifacts\delta\attempt_2\pending_category\mutant-66dbaca\testCase.test.ts".

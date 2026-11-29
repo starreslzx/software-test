@@ -1,0 +1,24 @@
+FAIL generated_tests_E_ROUNDS/deepseek-flash/temp_0.5/withoutTests/2026-11-29_01-10/artifacts/q/attempt_9/pending_category/mutant-c854557/testCase.test.ts
+  q.js stack trace line parsing
+    × filters anonymous internal frames with multi-digit line numbers from stack traces (43 ms)
+
+  ● q.js stack trace line parsing › filters anonymous internal frames with multi-digit line numbers from stack traces
+
+    expect(received).not.toContain(expected) // indexOf
+
+    Expected substring: not "D:\\桌面\\软测小组报告\\repro\\subject_repositories\\q\\q.js:500:20"
+    Received string:        "Error: boom
+
+      at someUserFunction (../../../../../some/user/file.js:10:5)
+      at ../../subject_repositories/q/q.js:500:20
+      at anotherUserFunction (../../../../../some/user/file.js:20:5)
+      From previous event:
+      Promise stack
+      at userCode (../../../../../user/code.js:5:1)"
+      at Object.toContain (generated_tests_E_ROUNDS/deepseek-flash/temp_0.5/withoutTests/2026-11-29_01-10/artifacts/q/attempt_9/pending_category/mutant-c854557/testCase.test.ts:53:27)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 1 total
+Snapshots:   0 total
+Time:        1.38 s, estimated 2 s
+Ran all test suites within paths "D:\桌面\软测小组报告\repro\official\source-code\generated_tests_E_ROUNDS\deepseek-flash\temp_0.5\withoutTests\2026-11-29_01-10\artifacts\q\attempt_9\pending_category\mutant-c854557\testCase.test.ts".

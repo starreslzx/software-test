@@ -1,0 +1,4 @@
+Project Name,#Tested mutants,successful,fail_syntax_error,fail_forbidden_libraries,fail_fail_on_original,fail_pass_on_mutation,average time,average tokens_in,average tokens_out
+delta,1,,,,1,,15.00,5076.00,77.00
+crawler-url-parser,0,4,,,,,11.25,2674.75,225.25
+Total,1,4,,,1,,15.00,5076.00,77.00

@@ -1,0 +1,122 @@
+{
+  "countries-and-timezones": {
+    "attempts": {
+      "attempt_1": {
+        "fail_fail_on_original": {
+          "mutant-36f4eda": {
+            "time": 41,
+            "tokensIn": 1474,
+            "tokensOut": 94,
+            "address": "generated_tests_E_ROUNDS\\deepseek-flash\\temp_0.5\\withoutTests\\2026-11-28_23-21\\artifacts\\countries-and-timezones\\attempt_1\\fail_fail_on_original\\mutant-36f4eda"
+          }
+        }
+      },
+      "attempt_10": {
+        "fail_fail_on_original": {
+          "mutant-36f4eda": {
+            "time": 402,
+            "tokensIn": 41749,
+            "tokensOut": 3040,
+            "address": "generated_tests_E_ROUNDS\\deepseek-flash\\temp_0.5\\withoutTests\\2026-11-28_23-21\\artifacts\\countries-and-timezones\\attempt_10\\fail_fail_on_original\\mutant-36f4eda"
+          }
+        }
+      },
+      "attempt_2": {
+        "fail_pass_on_mutation": {
+          "mutant-36f4eda": {
+            "time": 110,
+            "tokensIn": 3524,
+            "tokensOut": 178,
+            "address": "generated_tests_E_ROUNDS\\deepseek-flash\\temp_0.5\\withoutTests\\2026-11-28_23-21\\artifacts\\countries-and-timezones\\attempt_2\\fail_pass_on_mutation\\mutant-36f4eda"
+          }
+        }
+      },
+      "attempt_3": {
+        "fail_pass_on_mutation": {
+          "mutant-36f4eda": {
+            "time": 181,
+            "tokensIn": 5734,
+            "tokensOut": 327,
+            "address": "generated_tests_E_ROUNDS\\deepseek-flash\\temp_0.5\\withoutTests\\2026-11-28_23-21\\artifacts\\countries-and-timezones\\attempt_3\\fail_pass_on_mutation\\mutant-36f4eda"
+          }
+        }
+      },
+      "attempt_4": {
+        "fail_fail_on_original": {
+          "mutant-36f4eda": {
+            "time": 218,
+            "tokensIn": 8169,
+            "tokensOut": 779,
+            "address": "generated_tests_E_ROUNDS\\deepseek-flash\\temp_0.5\\withoutTests\\2026-11-28_23-21\\artifacts\\countries-and-timezones\\attempt_4\\fail_fail_on_original\\mutant-36f4eda"
+          }
+        }
+      },
+      "attempt_5": {
+        "fail_fail_on_original": {
+          "mutant-36f4eda": {
+            "time": 253,
+            "tokensIn": 11774,
+            "tokensOut": 995,
+            "address": "generated_tests_E_ROUNDS\\deepseek-flash\\temp_0.5\\withoutTests\\2026-11-28_23-21\\artifacts\\countries-and-timezones\\attempt_5\\fail_fail_on_original\\mutant-36f4eda"
+          }
+        }
+      },
+      "attempt_6": {
+        "fail_fail_on_original": {
+          "mutant-36f4eda": {
+            "time": 289,
+            "tokensIn": 16076,
+            "tokensOut": 1137,
+            "address": "generated_tests_E_ROUNDS\\deepseek-flash\\temp_0.5\\withoutTests\\2026-11-28_23-21\\artifacts\\countries-and-timezones\\attempt_6\\fail_fail_on_original\\mutant-36f4eda"
+          }
+        }
+      },
+      "attempt_7": {
+        "fail_fail_on_original": {
+          "mutant-36f4eda": {
+            "time": 325,
+            "tokensIn": 21021,
+            "tokensOut": 1553,
+            "address": "generated_tests_E_ROUNDS\\deepseek-flash\\temp_0.5\\withoutTests\\2026-11-28_23-21\\artifacts\\countries-and-timezones\\attempt_7\\fail_fail_on_original\\mutant-36f4eda"
+          }
+        }
+      },
+      "attempt_8": {
+        "fail_fail_on_original": {
+          "mutant-36f4eda": {
+            "time": 363,
+            "tokensIn": 26866,
+            "tokensOut": 2054,
+            "address": "generated_tests_E_ROUNDS\\deepseek-flash\\temp_0.5\\withoutTests\\2026-11-28_23-21\\artifacts\\countries-and-timezones\\attempt_8\\fail_fail_on_original\\mutant-36f4eda"
+          }
+        }
+      },
+      "attempt_9": {
+        "fail_syntax_error": {
+          "mutant-36f4eda": {
+            "time": 367,
+            "tokensIn": 33902,
+            "tokensOut": 2778,
+            "address": "generated_tests_E_ROUNDS\\deepseek-flash\\temp_0.5\\withoutTests\\2026-11-28_23-21\\artifacts\\countries-and-timezones\\attempt_9\\fail_syntax_error\\mutant-36f4eda"
+          }
+        }
+      }
+    },
+    "errors": []
+  },
+  "Complex.js": {
+    "attempts": {
+      "attempt_1": {
+        "successful": {
+          "mutant-129bc94": {
+            "time": 18,
+            "tokensIn": 10461,
+            "tokensOut": 71,
+            "address": "generated_tests_E_ROUNDS\\deepseek-flash\\temp_0.5\\withoutTests\\2026-11-28_23-21\\artifacts\\Complex.js\\attempt_1\\successful\\mutant-129bc94"
+          }
+        }
+      }
+    },
+    "errors": []
+  }
+}

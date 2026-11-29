@@ -1,27 +1,26 @@
-ts-jest[ts-compiler] (WARN) Unable to process 'D:\桌面\软测小组报告\repro\subject_repositories\q\q.js', falling back to original file content. You can also configure Jest config option `transformIgnorePatterns` to ignore D:\桌面\软测小组报告\repro\subject_repositories\q\q.js from transformation or make sure that `outDir` in your tsconfig is neither `''` or `'.'`
-FAIL generated_tests/deepseek-flash/temp_0.5/withoutTests/2026-11-27_11-15/artifacts/q/attempt_2/pending_category/mutant-ab94fe2/testCase.test.ts
-  Q.done unhandled rejection
-    × notifies Q.onerror when a rejected promise is terminated with done (584 ms)
+FAIL generated_tests_E_ROUNDS/deepseek-flash/temp_0.5/withoutTests/2026-11-29_01-20/artifacts/q/attempt_2/pending_category/mutant-ab94fe2/testCase.test.ts
+  Q.done unhandled error propagation
+    × forwards the rejection reason to Q.onerror when set (67 ms)
 
-  ● Q.done unhandled rejection › notifies Q.onerror when a rejected promise is terminated with done
+  ● Q.done unhandled error propagation › forwards the rejection reason to Q.onerror when set
 
-    expect(jest.fn()).toHaveBeenCalledTimes(expected)
+    expect(received).toBe(expected) // Object.is equality
 
-    Expected number of calls: 1
-    Received number of calls: 0
+    Expected: 1
+    Received: 0
 
-      47 |       });
-      48 |
-    > 49 |       expect(onerror).toHaveBeenCalledTimes(1);
-         |                       ^
-      50 |       expect(onerror).toHaveBeenCalledWith(error);
-      51 |     } finally {
-      52 |       Q.onerror = originalOnerror;
+      16 |             (Q as any).onerror = previousOnError;
+      17 |             try {
+    > 18 |                 expect(received.length).toBe(1);
+         |                                         ^
+      19 |                 expect(received[0]).toBe(error);
+      20 |                 done();
+      21 |             } catch (e) {
 
-      at Object.toHaveBeenCalledTimes (generated_tests/deepseek-flash/temp_0.5/withoutTests/2026-11-27_11-15/artifacts/q/attempt_2/pending_category/mutant-ab94fe2/testCase.test.ts:49:23)
+      at Timeout.toBe [as _onTimeout] (generated_tests_E_ROUNDS/deepseek-flash/temp_0.5/withoutTests/2026-11-29_01-20/artifacts/q/attempt_2/pending_category/mutant-ab94fe2/testCase.test.ts:18:41)
 
 Test Suites: 1 failed, 1 total
 Tests:       1 failed, 1 total
 Snapshots:   0 total
-Time:        1.536 s, estimated 2 s
-Ran all test suites within paths "D:\桌面\软测小组报告\repro\official\source-code\generated_tests\deepseek-flash\temp_0.5\withoutTests\2026-11-27_11-15\artifacts\q\attempt_2\pending_category\mutant-ab94fe2\testCase.test.ts".
+Time:        1.631 s, estimated 2 s
+Ran all test suites within paths "D:\桌面\软测小组报告\repro\official\source-code\generated_tests_E_ROUNDS\deepseek-flash\temp_0.5\withoutTests\2026-11-29_01-20\artifacts\q\attempt_2\pending_category\mutant-ab94fe2\testCase.test.ts".

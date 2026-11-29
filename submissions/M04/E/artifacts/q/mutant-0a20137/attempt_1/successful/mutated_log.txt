@@ -1,27 +1,25 @@
-ts-jest[ts-compiler] (WARN) Unable to process 'D:\桌面\软测小组报告\repro\subject_repositories\q\q.js', falling back to original file content. You can also configure Jest config option `transformIgnorePatterns` to ignore D:\桌面\软测小组报告\repro\subject_repositories\q\q.js from transformation or make sure that `outDir` in your tsconfig is neither `''` or `'.'`
-FAIL generated_tests/deepseek-flash/temp_0.5/withoutTests/2026-11-26_23-03/artifacts/q/attempt_1/pending_category/mutant-0a20137/testCase.test.ts
-  Q.join
-    × resolves when both values are identical and rejects when they differ (3 ms)
+FAIL generated_tests_E_ROUNDS/deepseek-flash/temp_0.5/withoutTests/2026-11-29_01-15/artifacts/q/attempt_1/pending_category/mutant-7145248/testCase.test.ts
+  makeNodeResolver
+    × resolves with an array of values when more than two arguments are provided (5 ms)
 
-  ● Q.join › resolves when both values are identical and rejects when they differ
+  ● makeNodeResolver › resolves with an array of values when more than two arguments are provided
 
-    expect(received).toBe(expected) // Object.is equality
+    expect(received).toEqual(expected) // deep equality
 
-    Expected: 42
-    Received: undefined
+    Expected: ["a", "b", "c"]
+    Received: "a"
 
-      4 |   it("resolves when both values are identical and rejects when they differ", async () => {
-      5 |     const joined = await Q.join(42, 42);
-    > 6 |     expect(joined).toBe(42);
-        |                    ^
-      7 |
-      8 |     let rejection: any;
-      9 |     try {
+       9 |
+      10 |     const value = await deferred.promise;
+    > 11 |     expect(value).toEqual(["a", "b", "c"]);
+         |                   ^
+      12 |   });
+      13 | });
 
-      at Object.toBe (generated_tests/deepseek-flash/temp_0.5/withoutTests/2026-11-26_23-03/artifacts/q/attempt_1/pending_category/mutant-0a20137/testCase.test.ts:6:20)
+      at Object.toEqual (generated_tests_E_ROUNDS/deepseek-flash/temp_0.5/withoutTests/2026-11-29_01-15/artifacts/q/attempt_1/pending_category/mutant-7145248/testCase.test.ts:11:19)
 
 Test Suites: 1 failed, 1 total
 Tests:       1 failed, 1 total
 Snapshots:   0 total
-Time:        1.717 s, estimated 2 s
-Ran all test suites within paths "D:\桌面\软测小组报告\repro\official\source-code\generated_tests\deepseek-flash\temp_0.5\withoutTests\2026-11-26_23-03\artifacts\q\attempt_1\pending_category\mutant-0a20137\testCase.test.ts".
+Time:        2.01 s
+Ran all test suites within paths "D:\桌面\软测小组报告\repro\official\source-code\generated_tests_E_ROUNDS\deepseek-flash\temp_0.5\withoutTests\2026-11-29_01-15\artifacts\q\attempt_1\pending_category\mutant-7145248\testCase.test.ts".

@@ -1542,12 +1542,8 @@ Promise.prototype.fcall = function (/*...args*/) {
 Q.fbind = function (object /*...args*/) {
     var promise = Q(object);
     var args = array_slice(arguments, 1);
-    return function fbound() {
-        return promise.dispatch("apply", [
-            this,
-            args.concat(array_slice(arguments))
-        ]);
-    };
+       return function fbound() {};
+
 };
 Promise.prototype.fbind = function (/*...args*/) {
     var promise = this;
@@ -1570,9 +1566,7 @@ Q.keys = function (object) {
     return Q(object).dispatch("keys", []);
 };
 
-Promise.prototype.keys = function () {
-    return this.dispatch("keys", []);
-};
+<PLACEHOLDER>
 
 /**
  * Turns an array of promises into a promise for an array.  If any of
@@ -1780,7 +1774,7 @@ Q["finally"] = function (object, callback) {
 
 Promise.prototype.fin = // XXX legacy
 Promise.prototype["finally"] = function (callback) {
-    <PLACEHOLDER>
+    if (!callback || typeof callback.apply !== "function") {
         throw new Error("Q can't apply finally callback");
     }
     callback = Q(callback);
@@ -2083,10 +2077,12 @@ return Q;
 
 In the original code, <PLACEHOLDER> has the value:
 
--       if (!callback || typeof callback.apply !== "function") {
+-   Q.keys = function (object) {
+-       return Q(object).dispatch("keys", []);
+-   };
 In the mutated code, <PLACEHOLDER> has the value:
 
-+       if (true) {
++   Q.keys = function (object) {};
 
 
 YOUR TASK
@@ -2095,7 +2091,7 @@ Write one Jest test file that:
     2. Fails when run against the mutated code.
     3. Tests the behavior of the mutated file in a way that reliably detects the mutation.
 The test will be saved at the following path, relative to this test-generation project’s root:
-generated_tests\deepseek-flash\temp_0.5\withoutTests\2026-11-26_23-17\artifacts\q\attempt_1\pending_category\mutant-a392fc2\testCase.test.ts
+generated_tests_E_ROUNDS\deepseek-flash\temp_0.5\withoutTests\2026-11-29_01-19\artifacts\q\attempt_1\pending_category\mutant-d91c516\testCase.test.ts
 
 ALLOWED LIBRARIES
 You may use:

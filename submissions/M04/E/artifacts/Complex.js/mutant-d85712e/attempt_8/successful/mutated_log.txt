@@ -1,0 +1,26 @@
+FAIL generated_tests_E_ROUNDS/deepseek-flash/temp_0.5/withoutTests/2026-11-28_23-07/artifacts/Complex.js/attempt_8/pending_category/mutant-d85712e/testCase.test.ts
+  Complex string parsing with imaginary unit followed by a coefficient
+    × parses '2+i3' as 2 + 3i (4 ms)
+
+  ● Complex string parsing with imaginary unit followed by a coefficient › parses '2+i3' as 2 + 3i
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 3
+    Received: NaN
+
+       5 |     const c = new Complex("2+i3");
+       6 |     expect(c.re).toBe(2);
+    >  7 |     expect(c.im).toBe(3);
+         |                  ^
+       8 |     expect(c.toString()).toBe("2 + 3i");
+       9 |   });
+      10 | });
+
+      at Object.toBe (generated_tests_E_ROUNDS/deepseek-flash/temp_0.5/withoutTests/2026-11-28_23-07/artifacts/Complex.js/attempt_8/pending_category/mutant-d85712e/testCase.test.ts:7:18)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 1 total
+Snapshots:   0 total
+Time:        1.162 s, estimated 2 s
+Ran all test suites within paths "D:\桌面\软测小组报告\repro\official\source-code\generated_tests_E_ROUNDS\deepseek-flash\temp_0.5\withoutTests\2026-11-28_23-07\artifacts\Complex.js\attempt_8\pending_category\mutant-d85712e\testCase.test.ts".

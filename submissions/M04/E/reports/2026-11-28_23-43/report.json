@@ -1,0 +1,27 @@
+{
+  "delta": {
+    "attempts": {
+      "attempt_1": {
+        "fail_pass_on_mutation": {
+          "mutant-66dbaca": {
+            "time": 16,
+            "tokensIn": 5081,
+            "tokensOut": 154,
+            "address": "generated_tests_E_ROUNDS\\deepseek-flash\\temp_0.5\\withoutTests\\2026-11-28_23-43\\artifacts\\delta\\attempt_1\\fail_pass_on_mutation\\mutant-66dbaca"
+          }
+        }
+      },
+      "attempt_2": {
+        "successful": {
+          "mutant-66dbaca": {
+            "time": 35,
+            "tokensIn": 10392,
+            "tokensOut": 326,
+            "address": "generated_tests_E_ROUNDS\\deepseek-flash\\temp_0.5\\withoutTests\\2026-11-28_23-43\\artifacts\\delta\\attempt_2\\successful\\mutant-66dbaca"
+          }
+        }
+      }
+    },
+    "errors": []
+  }
+}

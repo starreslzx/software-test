@@ -1,9 +1,9 @@
-PASS generated_tests/deepseek-flash/temp_0.5/withoutTests/2026-11-27_11-37/artifacts/pull-stream/attempt_1/pending_category/mutant-79747e0/testCase.test.ts
-  drain sink
-    √ does not require a done callback when the source ends normally (16 ms)
+PASS generated_tests_E_ROUNDS/deepseek-flash/temp_0.5/withoutTests/2026-11-29_00-29/artifacts/pull-stream/attempt_1/pending_category/mutant-8303b1e/testCase.test.ts
+  prop
+    √ should extract matches from a regexp key (1 ms)
 
 Test Suites: 1 passed, 1 total
 Tests:       1 passed, 1 total
 Snapshots:   0 total
-Time:        1.482 s
-Ran all test suites within paths "D:\桌面\软测小组报告\repro\official\source-code\generated_tests\deepseek-flash\temp_0.5\withoutTests\2026-11-27_11-37\artifacts\pull-stream\attempt_1\pending_category\mutant-79747e0\testCase.test.ts".
+Time:        1.478 s
+Ran all test suites within paths "D:\桌面\软测小组报告\repro\official\source-code\generated_tests_E_ROUNDS\deepseek-flash\temp_0.5\withoutTests\2026-11-29_00-29\artifacts\pull-stream\attempt_1\pending_category\mutant-8303b1e\testCase.test.ts".

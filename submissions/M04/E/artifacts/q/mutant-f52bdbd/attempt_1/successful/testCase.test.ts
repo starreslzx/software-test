@@ -1,15 +1,14 @@
-const Q: any = require("../../../../../../../../../../../../subject_repositories/q/q.js");
+import Q from "../../../../../../../../../../../../subject_repositories/q/q.js";
 
-describe("unhandled rejection tracking", () => {
-  it("records the stack trace of the reason for a rejected promise", () => {
-    Q.resetUnhandledRejections();
+describe("Q unhandled rejection tracking", () => {
+    it("records the stack of an unhandled rejection reason", () => {
+        Q.resetUnhandledRejections();
 
-    const reason = new Error("unique-unhandled-rejection-reason");
-    Q.reject(reason);
+        const error = new Error("boom");
+        Q.reject(error);
 
-    const reasons = Q.getUnhandledReasons();
-
-    expect(reasons).toHaveLength(1);
-    expect(reasons[0]).toBe(reason.stack);
-  });
+        const reasons = Q.getUnhandledReasons();
+        expect(reasons.length).toBe(1);
+        expect(reasons[0]).toBe(error.stack);
+    });
 });

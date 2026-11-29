@@ -1,31 +1,30 @@
-ts-jest[ts-compiler] (WARN) Unable to process 'D:\桌面\软测小组报告\repro\subject_repositories\Complex.js\complex.js', falling back to original file content. You can also configure Jest config option `transformIgnorePatterns` to ignore D:\桌面\软测小组报告\repro\subject_repositories\Complex.js\complex.js from transformation or make sure that `outDir` in your tsconfig is neither `''` or `'.'`
-FAIL generated_tests/deepseek-flash/temp_0.5/withoutTests/2026-11-26_21-17/artifacts/Complex.js/attempt_2/pending_category/mutant-44bef4d/testCase.test.ts
-  Complex.acsc
-    × matches asin(1/z) for a complex number with non-zero imaginary part (3 ms)
+FAIL generated_tests_E_ROUNDS/deepseek-flash/temp_0.5/withoutTests/2026-11-28_23-14/artifacts/Complex.js/attempt_2/pending_category/mutant-44bef4d/testCase.test.ts
+  Complex acsc
+    × computes the arcus cosecans of a complex number (2 ms)
 
-  ● Complex.acsc › matches asin(1/z) for a complex number with non-zero imaginary part
+  ● Complex acsc › computes the arcus cosecans of a complex number
 
     expect(received).toBeCloseTo(expected, precision)
 
-    Expected: 0.15038560432786197
-    Received: 0.003943456623658892
+    Expected: 0.40158639166780613
+    Received: 0.07829530395136894
 
     Expected precision:    10
     Expected difference: < 0.00000000005
-    Received difference:   0.14644214770420308
+    Received difference:   0.3232910877164372
 
-      40 |     const expected = z.inverse().asin();
-      41 |
-    > 42 |     expect(actual.re).toBeCloseTo(expected.re, 10);
+       5 |     const result = new Complex(2, 1).acsc();
+       6 |     const expected = new Complex(2 / 5, -1 / 5).asin();
+    >  7 |     expect(result.re).toBeCloseTo(expected.re, 10);
          |                       ^
-      43 |     expect(actual.im).toBeCloseTo(expected.im, 10);
-      44 |   });
-      45 | });
+       8 |     expect(result.im).toBeCloseTo(expected.im, 10);
+       9 |   });
+      10 | });
 
-      at Object.toBeCloseTo (generated_tests/deepseek-flash/temp_0.5/withoutTests/2026-11-26_21-17/artifacts/Complex.js/attempt_2/pending_category/mutant-44bef4d/testCase.test.ts:42:23)
+      at Object.toBeCloseTo (generated_tests_E_ROUNDS/deepseek-flash/temp_0.5/withoutTests/2026-11-28_23-14/artifacts/Complex.js/attempt_2/pending_category/mutant-44bef4d/testCase.test.ts:7:23)
 
 Test Suites: 1 failed, 1 total
 Tests:       1 failed, 1 total
 Snapshots:   0 total
-Time:        2.005 s
-Ran all test suites within paths "D:\桌面\软测小组报告\repro\official\source-code\generated_tests\deepseek-flash\temp_0.5\withoutTests\2026-11-26_21-17\artifacts\Complex.js\attempt_2\pending_category\mutant-44bef4d\testCase.test.ts".
+Time:        1.228 s, estimated 2 s
+Ran all test suites within paths "D:\桌面\软测小组报告\repro\official\source-code\generated_tests_E_ROUNDS\deepseek-flash\temp_0.5\withoutTests\2026-11-28_23-14\artifacts\Complex.js\attempt_2\pending_category\mutant-44bef4d\testCase.test.ts".

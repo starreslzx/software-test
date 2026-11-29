@@ -1,0 +1,9 @@
+PASS generated_tests_E_ROUNDS/deepseek-flash/temp_0.5/withoutTests/2026-11-28_23-10/artifacts/Complex.js/attempt_2/pending_category/mutant-ed38344/testCase.test.ts
+  Complex.sub infinity handling
+    √ subtracts a finite number from infinity and yields infinity, not NaN (2 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       1 passed, 1 total
+Snapshots:   0 total
+Time:        1.535 s
+Ran all test suites within paths "D:\桌面\软测小组报告\repro\official\source-code\generated_tests_E_ROUNDS\deepseek-flash\temp_0.5\withoutTests\2026-11-28_23-10\artifacts\Complex.js\attempt_2\pending_category\mutant-ed38344\testCase.test.ts".

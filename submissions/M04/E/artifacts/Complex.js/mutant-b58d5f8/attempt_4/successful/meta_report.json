@@ -1,0 +1,10 @@
+{
+  "project": "Complex.js",
+  "mutationShortId": "mutant-b58d5f8",
+  "attempt": 4,
+  "category": "successful",
+  "elapsedSeconds": 101,
+  "tokensIn": 42807,
+  "tokensOut": 792,
+  "address": "generated_tests_E_ROUNDS\\deepseek-flash\\temp_0.5\\withoutTests\\2026-11-29_11-02\\artifacts\\Complex.js\\attempt_4\\successful\\mutant-b58d5f8"
+}

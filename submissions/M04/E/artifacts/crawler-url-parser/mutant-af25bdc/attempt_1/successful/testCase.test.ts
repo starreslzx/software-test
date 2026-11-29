@@ -1,38 +1,29 @@
-const fs = require("fs");
-const path = require("path");
-const { execFileSync } = require("child_process");
+import { extract } from "../../../../../../../../../../../../subject_repositories/crawler-url-parser/crawler-url-parser.js";
 
-describe("crawler-url-parser main-module behavior", () => {
-  it("prints the testing message when the file is executed as the main module", () => {
-    let dir = __dirname;
-    let subjectFilePath: string | null = null;
+describe("extract", () => {
+  it("should preserve the anchor text of extracted links", () => {
+    const html = `
+      <html>
+        <body>
+          <a href="http://www.example.com/page1">First Link</a>
+          <a href="http://www.example.com/page2">Second Link</a>
+        </body>
+      </html>
+    `;
 
-    while (true) {
-      const candidate = path.join(
-        dir,
-        "subject_repositories",
-        "crawler-url-parser",
-        "crawler-url-parser.js"
-      );
-      if (fs.existsSync(candidate)) {
-        subjectFilePath = candidate;
-        break;
-      }
-      const parent = path.dirname(dir);
-      if (parent === dir) {
-        break;
-      }
-      dir = parent;
-    }
+    const result = extract(html, "http://www.example.com/");
 
-    expect(subjectFilePath).not.toBeNull();
-
-    const stdout = String(
-      execFileSync(process.execPath, [subjectFilePath as string], {
-        encoding: "utf8",
-      })
+    expect(result).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          url: "http://www.example.com/page1",
+          text: "First Link",
+        }),
+        expect.objectContaining({
+          url: "http://www.example.com/page2",
+          text: "Second Link",
+        }),
+      ])
     );
-
-    expect(stdout).toContain("for testing purpose");
   });
 });

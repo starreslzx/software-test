@@ -1,0 +1,21 @@
+FAIL generated_tests_E_ROUNDS/deepseek-flash/temp_0.5/withoutTests/2026-11-29_01-14/artifacts/q/attempt_4/pending_category/mutant-c9b0349/testCase.test.ts
+  Q long stack traces
+    × preserves q.js frames from before the module body in long stack traces (41 ms)
+
+  ● Q long stack traces › preserves q.js frames from before the module body in long stack traces
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected substring: "D:\\桌面\\软测小组报告\\repro\\subject_repositories\\q\\q.js:1:1"
+    Received string:    "Error: boom
+
+      at test (testfile.js:10:5)
+      From previous event:
+      at Object.then (generated_tests_E_ROUNDS/deepseek-flash/temp_0.5/withoutTests/2026-11-29_01-14/artifacts/q/attempt_4/pending_category/mutant-c9b0349/testCase.test.ts:20:14)
+      at Object.toContain (generated_tests_E_ROUNDS/deepseek-flash/temp_0.5/withoutTests/2026-11-29_01-14/artifacts/q/attempt_4/pending_category/mutant-c9b0349/testCase.test.ts:39:30)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 1 total
+Snapshots:   0 total
+Time:        1.418 s, estimated 2 s
+Ran all test suites within paths "D:\桌面\软测小组报告\repro\official\source-code\generated_tests_E_ROUNDS\deepseek-flash\temp_0.5\withoutTests\2026-11-29_01-14\artifacts\q\attempt_4\pending_category\mutant-c9b0349\testCase.test.ts".

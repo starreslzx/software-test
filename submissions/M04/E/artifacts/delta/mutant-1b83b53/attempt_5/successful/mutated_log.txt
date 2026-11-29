@@ -1,0 +1,30 @@
+ts-jest[ts-compiler] (WARN) [96m../../subject_repositories/delta/src/Delta.ts[0m:[93m291[0m:[93m22[0m - [91merror[0m[90m TS2367: [0mThis comparison appears to be unintentional because the types '"insert" | "retain"' and '""' have no overlap.
+
+[7m291[0m                      action === "",
+[7m   [0m [91m                     ~~~~~~~~~~~~~[0m
+FAIL generated_tests_E_ROUNDS/deepseek-flash/temp_0.5/withoutTests/2026-11-28_23-37/artifacts/delta/attempt_5/pending_category/mutant-1b83b53/testCase.test.ts
+  Delta compose with embed handlers
+    × passes keepNull=true to the embed handler when composing a retain with a retain (4 ms)
+
+  ● Delta compose with embed handlers › passes keepNull=true to the embed handler when composing a retain with a retain
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      25 |
+      26 |       expect(calls.length).toBe(1);
+    > 27 |       expect(calls[0].keepNull).toBe(true);
+         |                                 ^
+      28 |       expect(result.ops).toEqual([{ retain: { counter: { value: 3 } } }]);
+      29 |     } finally {
+      30 |       Delta.unregisterEmbed("counter");
+
+      at Object.toBe (generated_tests_E_ROUNDS/deepseek-flash/temp_0.5/withoutTests/2026-11-28_23-37/artifacts/delta/attempt_5/pending_category/mutant-1b83b53/testCase.test.ts:27:33)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 1 total
+Snapshots:   0 total
+Time:        1.889 s, estimated 2 s
+Ran all test suites within paths "D:\桌面\软测小组报告\repro\official\source-code\generated_tests_E_ROUNDS\deepseek-flash\temp_0.5\withoutTests\2026-11-28_23-37\artifacts\delta\attempt_5\pending_category\mutant-1b83b53\testCase.test.ts".

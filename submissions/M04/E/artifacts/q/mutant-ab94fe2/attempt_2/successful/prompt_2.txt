@@ -1,29 +1,46 @@
 This test case doesn't meet the criteria (Reminder: The criteria is that the test case must pass on the original code,and fail on the mutated code.)
  
 This test case fails on the original code with the following log:
-ts-jest[ts-compiler] (WARN) [96mgenerated_tests/deepseek-flash/temp_0.5/withoutTests/2026-11-27_11-15/artifacts/q/attempt_1/pending_category/mutant-ab94fe2/testCase.test.ts[0m:[93m1[0m:[93m15[0m - [91merror[0m[90m TS2307: [0mCannot find module '../../../../../../../../../../subject_repositories/q/q.js' or its corresponding type declarations.
+FAIL generated_tests_E_ROUNDS/deepseek-flash/temp_0.5/withoutTests/2026-11-29_01-20/artifacts/q/attempt_1/pending_category/mutant-ab94fe2/testCase.test.ts
+  Q.done unhandled error propagation
+    × throws the rejection reason asynchronously when no onerror handler is set (61 ms)
 
-[7m1[0m import Q from "../../../../../../../../../../subject_repositories/q/q.js";
-[7m [0m [91m              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
-FAIL generated_tests/deepseek-flash/temp_0.5/withoutTests/2026-11-27_11-15/artifacts/q/attempt_1/pending_category/mutant-ab94fe2/testCase.test.ts
-  ● Test suite failed to run
+  ● Q.done unhandled error propagation › throws the rejection reason asynchronously when no onerror handler is set
 
-    Cannot find module '../../../../../../../../../../subject_repositories/q/q.js' from 'generated_tests/deepseek-flash/temp_0.5/withoutTests/2026-11-27_11-15/artifacts/q/attempt_1/pending_category/mutant-ab94fe2/testCase.test.ts'
+    boom
 
-    > 1 | import Q from "../../../../../../../../../../subject_repositories/q/q.js";
-        | ^
-      2 |
-      3 | describe("Q.done unhandled error handling", () => {
-      4 |   it("calls Q.onerror when a rejected promise is terminated with done", async () => {
+      3 | describe("Q.done unhandled error propagation", () => {
+      4 |     it("throws the rejection reason asynchronously when no onerror handler is set", (done) => {
+    > 5 |         const error = new Error("boom");
+        |                       ^
+      6 |
+      7 |         const originalSetTimeout = global.setTimeout;
+      8 |         const uncaught: any[] = [];
 
-      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/resolver.js:427:11)
-      at Object.require (generated_tests/deepseek-flash/temp_0.5/withoutTests/2026-11-27_11-15/artifacts/q/attempt_1/pending_category/mutant-ab94fe2/testCase.test.ts:1:1)
+      at Object.<anonymous> (generated_tests_E_ROUNDS/deepseek-flash/temp_0.5/withoutTests/2026-11-29_01-20/artifacts/q/attempt_1/pending_category/mutant-ab94fe2/testCase.test.ts:5:23)
+
+  ● Q.done unhandled error propagation › throws the rejection reason asynchronously when no onerror handler is set
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: [Error: boom]
+    Received: null
+
+      47 |
+      48 |             try {
+    > 49 |                 expect(observed).toBe(error);
+         |                                  ^
+      50 |                 done();
+      51 |             } catch (e) {
+      52 |                 done(e);
+
+      at Timeout.toBe [as _onTimeout] (generated_tests_E_ROUNDS/deepseek-flash/temp_0.5/withoutTests/2026-11-29_01-20/artifacts/q/attempt_1/pending_category/mutant-ab94fe2/testCase.test.ts:49:34)
 
 Test Suites: 1 failed, 1 total
-Tests:       0 total
+Tests:       1 failed, 1 total
 Snapshots:   0 total
-Time:        1.342 s
-Ran all test suites within paths "D:\桌面\软测小组报告\repro\official\source-code\generated_tests\deepseek-flash\temp_0.5\withoutTests\2026-11-27_11-15\artifacts\q\attempt_1\pending_category\mutant-ab94fe2\testCase.test.ts".
+Time:        1.56 s
+Ran all test suites within paths "D:\桌面\软测小组报告\repro\official\source-code\generated_tests_E_ROUNDS\deepseek-flash\temp_0.5\withoutTests\2026-11-29_01-20\artifacts\q\attempt_1\pending_category\mutant-ab94fe2\testCase.test.ts".
 
 ---
 Please try again and give me a new test case.

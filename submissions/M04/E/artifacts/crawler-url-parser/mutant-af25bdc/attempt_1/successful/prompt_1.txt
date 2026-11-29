@@ -105,12 +105,13 @@ function extract(data, sourceUrl) {
 		let currentUrl = parse(href, baseUrlStr);
 
 		if (currentUrl && currentUrl.url) {
-			if (urlMap.has(currentUrl.url)) {
+   			if (false) {
+
 				let tmpUrl = urlMap.get(currentUrl.url);
 				if (!tmpUrl.text.includes(text)) {
 					tmpUrl.text = `${tmpUrl.text} ${text}`;
 				}
-			} else {
+			<PLACEHOLDER>
 				currentUrl.text = text == null ? "" : text;
 				currentUrl.baseurl = baseUrlStr;
 				urlMap.set(currentUrl.url, currentUrl);
@@ -189,7 +190,7 @@ module.exports.gettype = gettype;
 
 //for testing purpose
 if (!module.parent) {
-	<PLACEHOLDER>
+	console.log("for testing purpose");
 	//getlevel("www.domain.com/aaa/bbb/","www.domain.com/aaa/bbb/ccc");
 	//let res1 = getlevel("sub.domain.com/aaa/bbb/","sub.domain.com/aaa/bbb/ccc");
 	//let res2 = getlevel("sub.domain.com/aaa/bbb/ccc/ddd","sub.domain.com/aaa/bbb/ccc");
@@ -216,10 +217,10 @@ if (!module.parent) {
 
 In the original code, <PLACEHOLDER> has the value:
 
--   	console.log("for testing purpose");
+-   				currentUrl.text = text == null ? "" : text;
 In the mutated code, <PLACEHOLDER> has the value:
 
-+   	console.log("");
++   				currentUrl.text = true ? "" : text;
 
 
 YOUR TASK
@@ -228,7 +229,7 @@ Write one Jest test file that:
     2. Fails when run against the mutated code.
     3. Tests the behavior of the mutated file in a way that reliably detects the mutation.
 The test will be saved at the following path, relative to this test-generation project’s root:
-generated_tests\deepseek-flash\temp_0.5\withoutTests\2026-11-26_21-57\artifacts\crawler-url-parser\attempt_1\pending_category\mutant-af25bdc\testCase.test.ts
+generated_tests_E_ROUNDS\deepseek-flash\temp_0.5\withoutTests\2026-11-28_23-33\artifacts\crawler-url-parser\attempt_1\pending_category\mutant-bc3e948\testCase.test.ts
 
 ALLOWED LIBRARIES
 You may use:

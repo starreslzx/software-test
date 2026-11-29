@@ -1,0 +1,4 @@
+Project Name,#Tested mutants,successful,fail_syntax_error,fail_forbidden_libraries,fail_fail_on_original,fail_pass_on_mutation,average time,average tokens_in,average tokens_out
+node-dirty,1,,,,,1,34.00,4945.00,1004.00
+image-downloader,-1,,,,,,,,
+Total,0,,,,,1,34.00,4945.00,1004.00

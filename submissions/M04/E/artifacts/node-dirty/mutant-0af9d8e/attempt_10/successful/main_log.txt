@@ -1,0 +1,9 @@
+PASS generated_tests_E_ROUNDS/deepseek-flash/temp_0.5/withoutTests/2026-11-28_23-47/artifacts/node-dirty/attempt_10/pending_category/mutant-0af9d8e/testCase.test.ts
+  Dirty drain event count when write stream drains with empty queue
+    √ emits exactly one drain event for a single large write (472 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       1 passed, 1 total
+Snapshots:   0 total
+Time:        2.036 s
+Ran all test suites within paths "D:\桌面\软测小组报告\repro\official\source-code\generated_tests_E_ROUNDS\deepseek-flash\temp_0.5\withoutTests\2026-11-28_23-47\artifacts\node-dirty\attempt_10\pending_category\mutant-0af9d8e\testCase.test.ts".

@@ -1,0 +1,25 @@
+FAIL generated_tests_E_ROUNDS/deepseek-flash/temp_0.5/withoutTests/2026-11-29_01-15/artifacts/q/attempt_4/pending_category/mutant-e0dce9c/testCase.test.ts
+  Q promise valueOf behavior
+    × returns the fulfillment value (not the promise) for a fulfilled promise via valueOf (3 ms)
+
+  ● Q promise valueOf behavior › returns the fulfillment value (not the promise) for a fulfilled promise via valueOf
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 42
+    Received: {"inspect": [Function inspect], "promiseDispatch": [Function anonymous], "valueOf": [Function anonymous]}
+
+      10 |         const value = promise.valueOf();
+      11 |
+    > 12 |         expect(value).toBe(42);
+         |                       ^
+      13 |     });
+      14 | });
+
+      at Object.toBe (generated_tests_E_ROUNDS/deepseek-flash/temp_0.5/withoutTests/2026-11-29_01-15/artifacts/q/attempt_4/pending_category/mutant-e0dce9c/testCase.test.ts:12:23)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 1 total
+Snapshots:   0 total
+Time:        1.745 s, estimated 2 s
+Ran all test suites within paths "D:\桌面\软测小组报告\repro\official\source-code\generated_tests_E_ROUNDS\deepseek-flash\temp_0.5\withoutTests\2026-11-29_01-15\artifacts\q\attempt_4\pending_category\mutant-e0dce9c\testCase.test.ts".

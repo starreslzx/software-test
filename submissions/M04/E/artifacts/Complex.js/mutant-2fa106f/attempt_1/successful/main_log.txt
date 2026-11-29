@@ -1,0 +1,9 @@
+PASS generated_tests_E_ROUNDS/deepseek-flash/temp_0.5/withoutTests/2026-11-28_23-12/artifacts/Complex.js/attempt_1/pending_category/mutant-2fa106f/testCase.test.ts
+  Complex atan
+    √ returns pure imaginary infinity for atan(0 + 1i) (1 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       1 passed, 1 total
+Snapshots:   0 total
+Time:        1.382 s
+Ran all test suites within paths "D:\桌面\软测小组报告\repro\official\source-code\generated_tests_E_ROUNDS\deepseek-flash\temp_0.5\withoutTests\2026-11-28_23-12\artifacts\Complex.js\attempt_1\pending_category\mutant-2fa106f\testCase.test.ts".

@@ -1,15 +1,8 @@
-// @ts-ignore
-const Q = require("../../../../../../../../../../../../subject_repositories/q/q.js");
+import Q from "../../../../../../../../../../../../subject_repositories/q/q.js";
 
-describe("Q promise finally", () => {
-    it("runs the finally callback and preserves the fulfillment value", async () => {
-        let called = 0;
-
-        const result = await Q("hello").finally(function () {
-            called += 1;
-        });
-
-        expect(called).toBe(1);
-        expect(result).toBe("hello");
-    });
+describe("Q.keys", () => {
+  it("returns a promise for the own keys of an object", async () => {
+    const result = await Q.keys({ a: 1, b: 2 });
+    expect(result.sort()).toEqual(["a", "b"]);
+  });
 });

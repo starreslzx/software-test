@@ -1,0 +1,37 @@
+{
+  "q": {
+    "attempts": {
+      "attempt_1": {
+        "fail_pass_on_mutation": {
+          "mutant-1f17b8d": {
+            "time": 19,
+            "tokensIn": 15589,
+            "tokensOut": 125,
+            "address": "generated_tests_E_ROUNDS\\deepseek-flash\\temp_0.5\\withoutTests\\2026-11-29_00-35\\artifacts\\q\\attempt_1\\fail_pass_on_mutation\\mutant-1f17b8d"
+          }
+        }
+      },
+      "attempt_2": {
+        "fail_pass_on_mutation": {
+          "mutant-1f17b8d": {
+            "time": 31,
+            "tokensIn": 31379,
+            "tokensOut": 263,
+            "address": "generated_tests_E_ROUNDS\\deepseek-flash\\temp_0.5\\withoutTests\\2026-11-29_00-35\\artifacts\\q\\attempt_2\\fail_pass_on_mutation\\mutant-1f17b8d"
+          }
+        }
+      },
+      "attempt_3": {
+        "successful": {
+          "mutant-1f17b8d": {
+            "time": 44,
+            "tokensIn": 47383,
+            "tokensOut": 433,
+            "address": "generated_tests_E_ROUNDS\\deepseek-flash\\temp_0.5\\withoutTests\\2026-11-29_00-35\\artifacts\\q\\attempt_3\\successful\\mutant-1f17b8d"
+          }
+        }
+      }
+    },
+    "errors": []
+  }
+}

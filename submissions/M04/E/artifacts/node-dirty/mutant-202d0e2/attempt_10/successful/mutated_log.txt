@@ -1,0 +1,23 @@
+FAIL generated_tests_E_ROUNDS/deepseek-flash/temp_0.5/withoutTests/2026-11-28_23-47/artifacts/node-dirty/attempt_10/pending_category/mutant-0af9d8e/testCase.test.ts
+  Dirty drain event count when write stream drains with empty queue
+    × emits exactly one drain event for a single large write (459 ms)
+
+  ● Dirty drain event count when write stream drains with empty queue › emits exactly one drain event for a single large write
+
+    Expected exactly 1 drain event, got 2
+
+      69 |         setTimeout(() => {
+      70 |           if (drainCount !== 1) {
+    > 71 |             finish(new Error(`Expected exactly 1 drain event, got ${drainCount}`));
+         |                    ^
+      72 |             return;
+      73 |           }
+      74 |           finish();
+
+      at Timeout._onTimeout (generated_tests_E_ROUNDS/deepseek-flash/temp_0.5/withoutTests/2026-11-28_23-47/artifacts/node-dirty/attempt_10/pending_category/mutant-0af9d8e/testCase.test.ts:71:20)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 1 total
+Snapshots:   0 total
+Time:        2.12 s
+Ran all test suites within paths "D:\桌面\软测小组报告\repro\official\source-code\generated_tests_E_ROUNDS\deepseek-flash\temp_0.5\withoutTests\2026-11-28_23-47\artifacts\node-dirty\attempt_10\pending_category\mutant-0af9d8e\testCase.test.ts".

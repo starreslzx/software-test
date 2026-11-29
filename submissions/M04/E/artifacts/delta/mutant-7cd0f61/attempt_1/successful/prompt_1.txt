@@ -294,7 +294,8 @@ class Delta {
                 [embedType]: handler.compose(
                   thisData,
                   otherData,
-                  action === 'retain',
+                     action === "",
+
                 ),
               };
             }
@@ -351,8 +352,8 @@ class Delta {
         .map((op) => {
           if (op.insert != null) {
             return typeof op.insert === 'string' ? op.insert : NULL_CHARACTER;
-          }
           <PLACEHOLDER>
+          const prep = delta === other ? 'on' : 'with';
           throw new Error('diff() called ' + prep + ' non-document');
         })
         .join('');
@@ -592,7 +593,7 @@ Write one Jest test file that:
     2. Fails when run against the mutated code.
     3. Tests the behavior of the mutated file in a way that reliably detects the mutation.
 The test will be saved at the following path, relative to this test-generation project’s root:
-generated_tests\deepseek-flash\temp_0.5\withoutTests\2026-11-26_22-05\artifacts\delta\attempt_1\pending_category\mutant-7cd0f61\testCase.test.ts
+generated_tests_E_ROUNDS\deepseek-flash\temp_0.5\withoutTests\2026-11-28_23-38\artifacts\delta\attempt_1\pending_category\mutant-7cd0f61\testCase.test.ts
 
 ALLOWED LIBRARIES
 You may use:

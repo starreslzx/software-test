@@ -1,0 +1,10 @@
+{
+  "project": "pull-stream",
+  "mutationShortId": "mutant-9937593",
+  "attempt": 4,
+  "category": "successful",
+  "elapsedSeconds": 46,
+  "tokensIn": 6046,
+  "tokensOut": 609,
+  "address": "generated_tests_E_ROUNDS\\deepseek-flash\\temp_0.5\\withoutTests\\2026-11-29_00-29\\artifacts\\pull-stream\\attempt_4\\successful\\mutant-9937593"
+}

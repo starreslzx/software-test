@@ -1,0 +1,25 @@
+FAIL generated_tests_E_ROUNDS/deepseek-flash/temp_0.5/withoutTests/2026-11-28_23-16/artifacts/Complex.js/attempt_4/pending_category/mutant-f977050/testCase.test.ts
+  Complex acosh
+    × computes acosh for a value that exercises the positive-imaginary branch (2 ms)
+
+  ● Complex acosh › computes acosh for a value that exercises the positive-imaginary branch
+
+    expect(received).not.toBeNaN()
+
+    Received: NaN
+
+       9 |
+      10 |     // The imaginary part must be a real number (not NaN) and equal -pi/2.
+    > 11 |     expect(result.im).not.toBeNaN();
+         |                           ^
+      12 |     expect(Number.isFinite(result.im)).toBe(true);
+      13 |     expect(result.im).toBeCloseTo(-Math.PI / 2, 10);
+      14 |   });
+
+      at Object.toBeNaN (generated_tests_E_ROUNDS/deepseek-flash/temp_0.5/withoutTests/2026-11-28_23-16/artifacts/Complex.js/attempt_4/pending_category/mutant-f977050/testCase.test.ts:11:27)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 1 total
+Snapshots:   0 total
+Time:        1.149 s, estimated 2 s
+Ran all test suites within paths "D:\桌面\软测小组报告\repro\official\source-code\generated_tests_E_ROUNDS\deepseek-flash\temp_0.5\withoutTests\2026-11-28_23-16\artifacts\Complex.js\attempt_4\pending_category\mutant-f977050\testCase.test.ts".
