@@ -8,4 +8,4 @@
 
 运行在 Windows Node 24 而非官方 Linux Node 20；两种上下文分别为函数或顶层代码单元。CSV 轮次及 token 是选定运行的累计值，不包含早期被中断运行或其他重跑的额外消耗，不可当作账户总费用。`sample_id`、费用、人工标签和人工复核结果尚无可信数据，保留空白或 unknown。
 
-依据用户要求，逐轮 Prompt、对话、日志、原始 reports 和 calls 过程记录仅保存在本地，未推送；结果表和配置可供复核时定位。
+The submitted calls.csv contains 479 attempts from the selected run for each of the 100 mutants, including 11 selected reruns. Replaced and interrupted runs are excluded. elapsed_seconds, tokens_in and tokens_out are cumulative per mutant run; do not sum them across attempts. Costs and network retries are not recorded. The address field identifies local artifacts, which are not included.
