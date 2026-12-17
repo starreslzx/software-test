@@ -31,7 +31,11 @@ GitHub 上的共享仓库 `starreslzx/software-test` 目前只保存了统一说
 │   ├── prepare_official.mjs  # 给官方工具安装 B/C/D/E 补丁并编译
 │   ├── selfcheck.mjs         # 离线自检
 │   ├── lib/                  # 样本、CSV、报告解析小工具
-│   └── patches/              # 安装到官方 source-code 的补丁文件
+│   ├── patches/              # 安装到官方 source-code 的补丁文件
+│   ├── B/                    # B 组独立源码（已提交）
+│   ├── D/                    # D 组独立源码目录（待补）
+│   ├── E/                    # E 组历史驱动脚本（本目录）
+│   └── F/                    # F 组汇报图表脚本
 └── runs/                     # 运行时输出（已 gitignore）
 ```
 
