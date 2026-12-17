@@ -1,0 +1,34 @@
+--- a/source-code/src/core/MutationTestWorker.ts
++++ b/source-code/src/core/MutationTestWorker.ts
+@@ -468,22 +468,27 @@
+         });
+       }
+     } else {
+-      // Special-case: mixed → fail_pass_on_mutation uses the mixed template (includes mutated log)
++      // D 组修改
++      // 忽略具体的 log，只给大模型一句固定的提示
++      const simpleFeedbackMsg = "The generated test did not meet the requirements. Please try again.";
++
+       const useMixedRetry =
+         category === "fail_pass_on_mutation" && this.lastWasMixedForRetry;
+       if (useMixedRetry) {
+         userPrompt = await compileTemplate(
+           "retry_mixed_fail_pass_on_mutation.hb",
+           {
+-            errorLog: log ?? "",
++            errorLog: simpleFeedbackMsg, // 替换具体日志
+           }
+         );
+       } else {
+         const tpl = TEMPLATE_BY_CATEGORY[category as RetryCategory];
+         if (category === "fail_syntax_error" || category === "fail_forbidden_libraries") {
+-          userPrompt = await compileTemplate(tpl, { errorMessage: log ?? "" });
++          // 替换 errorMessage
++          userPrompt = await compileTemplate(tpl, { errorMessage: simpleFeedbackMsg });
+         } else {
+-          userPrompt = await compileTemplate(tpl, { errorLog: log ?? "" });
++          // 替换 errorLog
++          userPrompt = await compileTemplate(tpl, { errorLog: simpleFeedbackMsg });
+         }
+       }
+     }
