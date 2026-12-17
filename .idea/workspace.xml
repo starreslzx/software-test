@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="BranchesTreeState">
+    <expand>
+      <path>
+        <item name="ROOT" type="e8cecc67:BranchNodeDescriptor" />
+        <item name="LOCAL_ROOT" type="e8cecc67:BranchNodeDescriptor" />
+      </path>
+      <path>
+        <item name="ROOT" type="e8cecc67:BranchNodeDescriptor" />
+        <item name="REMOTE_ROOT" type="e8cecc67:BranchNodeDescriptor" />
+      </path>
+      <path>
+        <item name="ROOT" type="e8cecc67:BranchNodeDescriptor" />
+        <item name="REMOTE_ROOT" type="e8cecc67:BranchNodeDescriptor" />
+        <item name="GROUP_NODE:origin" type="e8cecc67:BranchNodeDescriptor" />
+      </path>
+    </expand>
+    <select />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="94a78d9b-312b-4d06-8de3-1ccc9736c4f9" name="Default Changelist" comment="1" />
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="ProjectId" id="3MUEK75rYMu616I8SuZcgQQ5C3v" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">
+    <property name="RunOnceActivity.OpenProjectViewOnStart" value="true" />
+    <property name="settings.editor.selected.configurable" value="terminal" />
+  </component>
+  <component name="RecentsManager">
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="E:\work\LLMutantKiller___Artifact\source-code\mutations" />
+    </key>
+  </component>
+  <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="94a78d9b-312b-4d06-8de3-1ccc9736c4f9" name="Default Changelist" comment="" />
+      <created>1795396678341</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1795396678341</updated>
+    </task>
+    <task id="LOCAL-00001" summary="1">
+      <created>1797518587666</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1797518587666</updated>
+    </task>
+    <option name="localTasksCounter" value="2" />
+    <servers />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
+    <option name="oldMeFiltersMigrated" value="true" />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="1" />
+    <option name="LAST_COMMIT_MESSAGE" value="1" />
+  </component>
+  <component name="WindowStateProjectService">
+    <state x="144" y="289" key="#com.intellij.fileTypes.FileTypeChooser" timestamp="1795397238584">
+      <screen x="0" y="0" width="1536" height="912" />
+    </state>
+    <state x="144" y="289" key="#com.intellij.fileTypes.FileTypeChooser/0.0.1536.912@0.0.1536.912" timestamp="1795397238584" />
+    <state x="153" y="222" key="FileChooserDialogImpl" timestamp="1795407614504">
+      <screen x="0" y="0" width="1536" height="912" />
+    </state>
+    <state x="153" y="222" key="FileChooserDialogImpl/0.0.1536.912@0.0.1536.912" timestamp="1795407614504" />
+    <state x="-127" y="125" key="SettingsEditor" timestamp="1795407615655">
+      <screen x="0" y="0" width="1536" height="912" />
+    </state>
+    <state x="-127" y="125" key="SettingsEditor/0.0.1536.912@0.0.1536.912" timestamp="1795407615655" />
+    <state x="361" y="189" key="Vcs.Push.Dialog.v2" timestamp="1797518789584">
+      <screen x="0" y="0" width="1536" height="912" />
+    </state>
+    <state x="361" y="189" key="Vcs.Push.Dialog.v2/0.0.1536.912@0.0.1536.912" timestamp="1797518789584" />
+    <state x="576" y="369" key="com.intellij.openapi.vcs.update.UpdateOrStatusOptionsDialogupdate-v2" timestamp="1797519181053">
+      <screen x="0" y="0" width="1536" height="912" />
+    </state>
+    <state x="576" y="369" key="com.intellij.openapi.vcs.update.UpdateOrStatusOptionsDialogupdate-v2/0.0.1536.912@0.0.1536.912" timestamp="1797519181053" />
+    <state x="415" y="108" width="650" height="804" key="find.popup" timestamp="1795398674627">
+      <screen x="0" y="0" width="1536" height="912" />
+    </state>
+    <state x="415" y="108" width="650" height="804" key="find.popup/0.0.1536.912@0.0.1536.912" timestamp="1795398674627" />
+    <state x="523" y="356" key="git4idea.remote.GitConfigureRemotesDialog" timestamp="1797519176949">
+      <screen x="0" y="0" width="1536" height="912" />
+    </state>
+    <state x="523" y="356" key="git4idea.remote.GitConfigureRemotesDialog/0.0.1536.912@0.0.1536.912" timestamp="1797519176949" />
+  </component>
+</project>
