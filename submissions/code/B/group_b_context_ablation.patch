@@ -1,0 +1,146 @@
+diff --git a/source-code/src/core/ChatClient.ts b/source-code/src/core/ChatClient.ts
+--- a/source-code/src/core/ChatClient.ts
++++ b/source-code/src/core/ChatClient.ts
+@@ -114,6 +114,10 @@
+       temperature: this.temperature,
+     };
+ 
++    if (process.env.DEEPSEEK_NON_THINKING === "true") {
++      body.thinking = { type: "disabled" };
++    }
++
+     if (this.shouldUseTopLevelCacheControl()) {
+       body.cache_control = { type: "ephemeral" };
+     }
+diff --git a/source-code/src/core/MutationTestWorker.ts b/source-code/src/core/MutationTestWorker.ts
+--- a/source-code/src/core/MutationTestWorker.ts
++++ b/source-code/src/core/MutationTestWorker.ts
+@@ -15,6 +15,7 @@
+   run_stash_and_checkout,
+   compileTemplate,
+   buildOrigFileWithPlaceholder,
++  buildMethodWithPlaceholder,
+   extractTestCode,
+   runJest,
+   joinAbsolute,
+@@ -419,6 +420,8 @@
+     let userPrompt: string;
+ 
+     if (isInitial) {
++      // Initial source context must come from the unmutated branch.
++      await run_stash_and_checkout(this.repoPath, "main", true, this.LOCK_MS);
+       const importPathToMutatedFile = this.computeImportPathToMutatedFile(extra);
+ 
+       if (this.chatHistory.length === 0) {
+@@ -430,10 +433,10 @@
+         }
+       }
+ 
+-      const origFileWithPlaceHolder = await buildOrigFileWithPlaceholder(
+-        this.repoPath,
+-        this.mutationObj
+-      );
++      const methodOnly = process.env.LLM_METHOD_ONLY === "true";
++      const context = methodOnly ? await buildMethodWithPlaceholder(this.repoPath, this.mutationObj) : null;
++      const topLevelContext = context?.topLevel ?? false;
++      const origFileWithPlaceHolder = context ? context.text : await buildOrigFileWithPlaceholder(this.repoPath, this.mutationObj);
+ 
+       const allowedExternalLibraries =
+         await this.getAllowedExternalLibrariesForProject();
+@@ -450,6 +453,8 @@
+           testCaseRelPath: extra?.testCaseRelPath ?? "",
+           mutationId: this.mutationId,
+           mutationObj: this.mutationObj,
++          methodOnly,
++          topLevelContext,
+           origFileWithPlaceHolder,
+           existingTestCases,
+           packageDotJson,
+@@ -462,6 +467,8 @@
+           testCaseRelPath: extra?.testCaseRelPath ?? "",
+           mutationId: this.mutationId,
+           mutationObj: this.mutationObj,
++          methodOnly,
++          topLevelContext,
+           origFileWithPlaceHolder,
+           allowedExternalLibraries,
+           importPathToMutatedFile,
+diff --git a/source-code/src/utils/prompt.ts b/source-code/src/utils/prompt.ts
+--- a/source-code/src/utils/prompt.ts
++++ b/source-code/src/utils/prompt.ts
+@@ -2,6 +2,7 @@
+ 
+ import Handlebars from "handlebars";
+ import path from "path";
++import ts from "typescript";
+ import { PlaceholderMutation } from "../types";
+ import { templatePath, readFileOrJson } from "."
+ 
+@@ -111,4 +112,41 @@
+   const { ok, result } = replaceOnceFlexible(fileSrc, original, "<PLACEHOLDER>");
+   // Return the raw newline style from the file when possible
+   return ok ? result : fileSrcRaw;
+-}
+\ No newline at end of file
++}
++
++/** Extract the innermost function enclosing the mutation; never fall back to the full file. */
++export async function buildMethodWithPlaceholder(repoPath: string, mutationObj: PlaceholderMutation): Promise<{text: string; topLevel: boolean}> {
++  const raw = normalizeNewlines(String(await readFileOrJson(path.join(repoPath, mutationObj.file))));
++  const source = ts.createSourceFile(mutationObj.file, raw, ts.ScriptTarget.Latest, true);
++  const startLine = Number((mutationObj as any).startLine);
++  const endLine = Number((mutationObj as any).endLine);
++  if (!Number.isInteger(startLine) || !Number.isInteger(endLine) || startLine < 1 || endLine <= startLine) throw new Error('Invalid mutation line range');
++  let selected: ts.Node | undefined;
++  const visit = (node: ts.Node) => {
++    if (ts.isFunctionLike(node) && 'body' in node && node.body) {
++      const first = source.getLineAndCharacterOfPosition(node.getStart(source)).line + 1;
++      const last = source.getLineAndCharacterOfPosition(node.getEnd() - 1).line + 1;
++      if (first < startLine && last >= endLine && (!selected || node.getWidth(source) < selected.getWidth(source))) selected = node;
++    }
++    ts.forEachChild(node, visit);
++  };
++  visit(source);
++  if (!selected) {
++    const statements = [...source.statements];
++    const index = statements.findIndex(node => {
++      const first = source.getLineAndCharacterOfPosition(node.getStart(source)).line + 1;
++      const last = source.getLineAndCharacterOfPosition(node.getEnd() - 1).line + 1;
++      return first <= startLine && last >= endLine - 1 && (ts.isVariableStatement(node) || ts.isTryStatement(node) || ts.isIfStatement(node) || ts.isExpressionStatement(node));
++    });
++    if (index < 0) throw new Error(`No enclosing multiline function or supported top-level unit for ${mutationObj.file}:${startLine}`);
++    const isTry = ts.isTryStatement(statements[index]);
++    if (isTry && (index === 0 || !ts.isVariableStatement(statements[index - 1]))) throw new Error(`Top-level try context not found for ${mutationObj.file}:${startLine}`);
++    const firstNode = isTry ? statements[index - 1] : statements[index];
++    const first = source.getLineAndCharacterOfPosition(firstNode.getStart(source)).line + 1;
++    const last = source.getLineAndCharacterOfPosition(statements[index].getEnd() - 1).line + 1;
++    return {text: injectPlaceholderByLineRange(raw, startLine, endLine).split('\n').slice(first - 1, last - (endLine - startLine) + 1).join('\n'), topLevel: true};
++  }
++  const first = source.getLineAndCharacterOfPosition(selected.getStart(source)).line + 1;
++  const last = source.getLineAndCharacterOfPosition(selected.getEnd() - 1).line + 1;
++  return {text: injectPlaceholderByLineRange(raw, startLine, endLine).split('\n').slice(first - 1, last - (endLine - startLine) + 1).join('\n'), topLevel: false};
++}
+diff --git a/source-code/templates/initialPrompt.hb b/source-code/templates/initialPrompt.hb
+--- a/source-code/templates/initialPrompt.hb
++++ b/source-code/templates/initialPrompt.hb
+@@ -3,7 +3,7 @@
+ MUTATION DETAILS
+ The mutation affects the following file:
+ {{{mutationObj.file}}}
+-Here is the full content of that file (shown with a <PLACEHOLDER> marker):
++Here is {{#if topLevelContext}}the relevant top-level code{{else}}{{#if methodOnly}}the containing function{{else}}the full content of that file{{/if}}{{/if}} (shown with a <PLACEHOLDER> marker):
+ {{{origFileWithPlaceHolder}}}
+ In the original code, <PLACEHOLDER> has the value:
+ {{{mutationObj.originalCode}}}
+diff --git a/source-code/templates/initialPromptWithTestCases.hb b/source-code/templates/initialPromptWithTestCases.hb
+--- a/source-code/templates/initialPromptWithTestCases.hb
++++ b/source-code/templates/initialPromptWithTestCases.hb
+@@ -3,7 +3,7 @@
+ MUTATION DETAILS
+ The mutation affects the following file:
+ {{{mutationObj.file}}}
+-Here is the full content of that file (shown with a <PLACEHOLDER> marker):
++Here is {{#if topLevelContext}}the relevant top-level code{{else}}{{#if methodOnly}}the containing function{{else}}the full content of that file{{/if}}{{/if}} (shown with a <PLACEHOLDER> marker):
+ {{{origFileWithPlaceHolder}}}
+ In the original code, <PLACEHOLDER> has the value:
+ {{{mutationObj.originalCode}}}
