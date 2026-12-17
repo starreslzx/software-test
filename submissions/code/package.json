@@ -1,0 +1,15 @@
+{
+  "name": "software-test-experiment-runner",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Unified runner for group B/C/D/E LLMutantKiller replication experiments",
+  "engines": {
+    "node": ">=20.19.4"
+  },
+  "scripts": {
+    "check": "node selfcheck.mjs",
+    "prepare:official": "node prepare_official.mjs",
+    "run": "node run_experiment.mjs"
+  }
+}

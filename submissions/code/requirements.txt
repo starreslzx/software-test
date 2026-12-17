@@ -1,0 +1,18 @@
+# Runtime requirements for the integrated B/C/D/E experiment code
+# Install with your system package manager / Node version manager.
+
+node>=20.19.4
+npm>=10.0.0
+git>=2.40.0
+
+# Official LLMutantKiller artifact (clone separately, then npm install inside source-code/)
+# https://github.com/neu-se/LLMutantKiller___Artifact
+# Install its dependencies with:
+#   cd <official-artifact>/source-code
+#   npm install
+
+# Subject repositories (clone into ../subject_repositories or pass --subjects)
+# https://github.com/neu-se-experiments
+
+# Python is NOT required to run the experiment runner.
+# The runner uses only Node.js built-in modules.
