@@ -271,3 +271,24 @@ group,total_samples,non_equivalent_samples,equivalent_samples,auto_killed_non_eq
 - Token 和费用只累计实际调用，不要把 `report.json` 中累计数据重复相加。
 - 不提交 `.env`、API Key、密码、`node_modules/`、缓存或临时文件。
 - 使用分支 `member/M01`～`member/M06`，通过 Pull Request 合并。
+
+## 11. 可运行代码（B/C/D/E 整合）
+
+本仓库此前只提交样本与实验结果，没有提交各组实验运行器源码。为方便合并后复跑，已在 `submissions/code/` 下加入统一运行器：
+
+- `submissions/code/run_experiment.mjs`：一个入口支持 B/C/D/E 四组，调用官方 LLMutantKiller 工具完成生成与差分验证。
+- `submissions/code/prepare_official.mjs`：给本地官方 `source-code` 副本安装共用补丁（E 组等价早停、B 组缩减上下文、D 组简单反馈）并编译。
+- `submissions/code/selfcheck.mjs`：离线自检，不调用模型。
+- `submissions/code/patches/`：对官方工具的最小补丁文件。
+- `submissions/code/README.md`：完整安装、配置、运行、输出说明。
+- `submissions/code/requirements.txt`：运行环境要求。
+
+先做不花 token 的检查：
+
+```bash
+cd submissions/code
+node selfcheck.mjs --official <官方source-code路径> --subjects <subject_repositories路径>
+node run_experiment.mjs --group B --dry-run --limit 2 --model <完整模型ID>
+```
+
+`--group` 可换成 `C`、`D`、`E`。四组实验定义、样本和字段仍以本文档前面章节为准；运行器不会修改本仓库中的样本和历史结果。

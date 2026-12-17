@@ -1,0 +1,258 @@
+# B/C/D/E 组实验代码整合说明
+
+## 0. 先说结论
+
+GitHub 上的共享仓库 `starreslzx/software-test` 目前只保存了统一说明、样本和各组**结果产物**，没有 B/C/D/E 各自的实验驱动脚本。能找到的可运行代码来源是官方工件仓库：
+
+- 官方仓库：<https://github.com/neu-se/LLMutantKiller___Artifact>
+- 官方实验工具目录：`source-code/`
+
+因此这里的整合方案是：
+
+1. **不动各组已提交的结果目录**（`submissions/M01`、`M02`、`M03`、`M04`）。
+2. **不改官方仓库原文件**；只在本地克隆的 `source-code/` 上安装最小补丁。
+3. 用一套统一驱动脚本 `run_experiment.mjs` 跑 B/C/D/E 四组，保证样本、模型、温度、轮数、反馈规则、产物格式一致。
+4. 提供 `prepare_official.mjs`、`selfcheck.mjs`、本 README 和根目录 `requirements.txt`。
+
+所有新增代码都在 `submissions/code/`，不改变原有结果文件的主要内容。
+
+---
+
+## 1. 目录结构
+
+```text
+.
+├── README.md                 # 原仓库说明（协议、字段定义）
+├── requirements.txt          # 运行环境要求
+├── submissions/code/
+│   ├── README.md             # 本文件
+│   ├── package.json          # npm scripts
+│   ├── run_experiment.mjs    # 统一实验入口
+│   ├── prepare_official.mjs  # 给官方工具安装 B/C/D/E 补丁并编译
+│   ├── selfcheck.mjs         # 离线自检
+│   ├── lib/                  # 样本、CSV、报告解析小工具
+│   └── patches/              # 安装到官方 source-code 的补丁文件
+└── runs/                     # 运行时输出（已 gitignore）
+```
+
+---
+
+## 2. 四组模式如何对齐
+
+| 组 | 初始上下文 | 后续反馈 | 对话历史 | 特殊规则 |
+|---|---|---|---|---|
+| B | 变异所在函数；函数外变异用最小顶层单元 | detailed | 保留 | `CONTEXT_MODE=function_or_top_level` |
+| C | 完整源文件 | detailed | 保留 | 官方完整文件 Prompt |
+| D | 完整源文件 | simple（只说“不满足要求，请重试”，不给日志） | 保留 | `FEEDBACK_MODE=simple` |
+| E | 完整源文件 | detailed | 保留 | 每轮可输出 `EQUIVALENT` 早停；这里用 `EQUIVALENT`，调用时由统一脚本设置 `E_GROUP_MODE=1` |
+
+四组统一使用：
+- `data/focus100.json`
+- `--attempts 10`
+- `--caching false`
+- `--temperature 0.5`
+- 官方差分验证：原程序 PASS、变异程序 FAIL
+- `LLM_THINKING=disabled`，保证 DeepSeek 的温度参数真正生效
+
+官方原始类别仍保留：
+`successful`、`fail_syntax_error`、`fail_forbidden_libraries`、`fail_fail_on_original`、`fail_pass_on_mutation`。
+E 组额外增加 `EQUIVALENT` 类别，用于记录模型在某一轮判定为等价并早停。
+
+## 3. 安装
+
+### 3.1 本机要求
+
+见仓库根目录 `requirements.txt`。核心是：
+
+- Node.js >= 20.19.4
+- npm >= 10
+- Git
+
+### 3.2 克隆并准备官方工具
+
+```bash
+git clone https://github.com/neu-se/LLMutantKiller___Artifact.git
+cd LLMutantKiller___Artifact/source-code
+npm install
+```
+
+本机当前已有一份可直接复用的官方工具副本：
+
+```text
+D:/桌面/软测小组报告/repro/official/source-code
+```
+
+### 3.3 准备 subject repositories
+
+实验要求使用官方 prepared repositories（原项目 `main` 分支 + `mutant-<id>` 分支）：
+
+```bash
+mkdir -p ../subject_repositories
+cd ../subject_repositories
+git clone https://github.com/neu-se-experiments/zip-a-folder.git
+# ...其余项目同理
+```
+
+注意：官方工具会在 `main` 和 `mutant-<id>` 分支间切换，所以运行前 subject 仓库必须干净，不能有未提交修改。
+
+## 4. 配置 API Key 和模型
+
+在官方工具 `source-code/.env` 中配置，或直接在 shell 里设置环境变量：
+
+```dotenv
+OPENROUTER_API_KEY=你的密钥
+OPENROUTER_LLM_API_ENDPOINT=https://openrouter.ai/api/v1/chat/completions
+```
+
+如果用 DeepSeek 官方接口：
+
+```dotenv
+OPENROUTER_LLM_API_ENDPOINT=https://api.deepseek.com/chat/completions
+OPENROUTER_API_KEY=你的DeepSeek密钥
+```
+
+运行器也接受 `OPENROUTER_LLM_AUTH_HEADERS`。**不要把密钥提交到 GitHub**；本仓库 `.gitignore` 已忽略 `.env`。
+
+模型 ID 用完整名称显式传入，例如：
+
+```bash
+--model deepseek-flash
+```
+
+## 5. 安装 B/C/D/E 补丁（只需一次）
+
+共享仓库里只有样本和结果，没有各组运行器源码；官方 `source-code` 原生也不支持 E 组早停、B 组缩减上下文、D 组简单反馈。整合代码通过 `prepare_official.mjs` 给本地官方副本打最小补丁：
+
+```bash
+cd <repo>/submissions/code
+node prepare_official.mjs --official <path-to-official-source-code>
+```
+
+它会：
+
+- 备份目标文件为 `*.bak_before_group_patch`
+- 复制 `submissions/code/patches/` 下的 6 个补丁文件到官方副本
+- 运行 `npm run build` 生成新的 `dist/src/run.js`
+
+补丁内容：
+
+| 文件 | 作用 |
+|---|---|
+| `patches/testRun.ts` | 增加 `EQUIVALENT` category |
+| `patches/report.ts` | 报告/汇总识别 `EQUIVALENT` |
+| `patches/ChatClient.ts` | `LLM_THINKING=disabled` 时禁用 DeepSeek thinking，使 temperature 生效 |
+| `patches/MutationTestWorker.ts` | 统一读取 `GROUP_MODE` / `CONTEXT_MODE` / `FEEDBACK_MODE` / `E_GROUP_MODE` |
+| `patches/groupContext.ts` | B 组函数级/最小顶层代码单元上下文抽取 |
+| `patches/retry_simple.hb` | D 组简单反馈模板 |
+
+原官方代码、原结果目录、README 的实验定义都没有改；补丁只作用于本地官方工具副本。
+
+## 6. 离线自检（不花 token）
+
+```bash
+cd <repo>/submissions/code
+node selfcheck.mjs --official <path> --subjects <path> --samples <repo>/data/focus100.json
+```
+
+检查 Node 版本、样本数量、官方 CLI 是否编译、补丁是否安装、subject 项目是否齐全、API 配置是否存在。
+
+## 7. 运行实验
+
+### 7.1 先 dry-run（完全不调用模型和官方工具）
+
+```bash
+node run_experiment.mjs \
+  --group B \
+  --model deepseek-flash \
+  --dry-run \
+  --limit 2 \
+  --official <path> \
+  --subjects <path> \
+  --samples <repo>/data/focus100.json \
+  --out-root <repo>/runs
+```
+
+把 `--group` 换成 `C` / `D` / `E` 即可分别预览四组。dry-run 只打印将要执行的官方命令并写 `run_config.json`。
+
+### 7.2 真正运行
+
+去掉 `--dry-run`：
+
+```bash
+node run_experiment.mjs \
+  --group C \
+  --model deepseek-flash \
+  --attempts 10 \
+  --temperature 0.5 \
+  --official <path> \
+  --subjects <path> \
+  --samples <repo>/data/focus100.json \
+  --out-root <repo>/runs
+```
+
+常用参数：
+
+| 参数 | 含义 |
+|---|---|
+| `--group B\|C\|D\|E` | 选择实验组；默认 C |
+| `--model <id>` | 完整模型 ID |
+| `--limit N` | 只跑前 N 个样本 |
+| `--only M001,M002` | 只跑指定样本 |
+| `--resume` | 跳过已成功/已判定等价/已满轮次的样本 |
+| `--force` | 配合 `--resume` 强制重跑已完成样本 |
+| `--withTests` | 使用官方“含原有测试”初始 prompt |
+| `--no-prepare` | 跳过自动补丁安装 |
+| `--out-root <path>` | 输出根目录 |
+
+四组模式差异（运行器通过环境变量传给官方工具）：
+
+| 组 | context_mode | feedback_mode | 特殊规则 |
+|---|---|---|---|
+| B | `function_or_top_level` | `detailed` | 只给变异所在函数/最小顶层单元 |
+| C | `full_file` | `detailed` | 完整文件 + 详细失败日志 |
+| D | `full_file` | `simple` | 完整文件 + 只说“未达要求，请重试” |
+| E | `full_file` | `detailed` | 每轮可输出 `EQUIVALENT` 早停 |
+
+## 8. 输出结构
+
+每次运行在 `<out-root>/<GROUP>/<run-id>/` 下生成：
+
+```text
+run_config.json
+calls.csv
+mutant_summary.csv
+analysis.md
+predictions.jsonl        # 仅 E 组
+tests/<project>/<mutantShortId>.test.ts
+logs/<sample_id>.log
+raw/<model>/temp_<t>/<withTests|withoutTests>/<timestamp>/
+  artifacts/...
+  reports/...
+```
+
+`raw/` 保留官方原始 `artifacts/` 和 `reports/`，不要只留 `mutant_summary.csv`。字段定义沿用根目录 `README.md` 第 5～9 节。
+
+`auto_killed=true` 仅表示官方差分执行通过；`valid_kill` 默认 `unknown`，仍需按 README 做人工行为有效性复核。
+
+## 9. 合并到提交目录
+
+运行器输出在 `runs/`，按 `.gitignore` 不入库。确认结果后，把选定运行的以下文件复制到对应提交目录即可：
+
+- `run_config.json`
+- `calls.csv`
+- `mutant_summary.csv`
+- `analysis.md`
+- `predictions.jsonl`（E 组）
+- `tests/` 与 `raw/artifacts`、`raw/reports`
+
+不要复制 `logs/` 里可能含敏感错误信息的完整响应，除非确认已脱敏。
+
+## 10. 常见问题
+
+- **CLI 参数报错**：官方 `run.js` 使用 yargs strict，不支持未定义参数；请用本运行器的参数，不要用自造 flag。
+- **Windows 下 npm ENOENT**：补丁脚本已优先调用 `npm.cmd`；若仍失败，请检查 Node/npm 是否在 PATH。
+- **官方工具必须在自身目录执行**：运行器已设置 `cwd=OFFICIAL`，不要手动从其他目录直接 `node dist/src/run.js`。
+- **网络中断**：用 `--resume`；它按 `mutant_summary.csv` 判断已完成样本，不重复烧 token。
+- **要补跑某个失败样本**：`--resume --only M002,M071`。
+- **temperature 不生效**：DeepSeek 默认 thinking 模式会忽略 temperature；补丁脚本统一设置 `LLM_THINKING=disabled`。
+- **等价样本判断**：E 组由模型每轮输出 `EQUIVALENT` 早停；不要在 E 组提交预测前读取 `gold_label`。
