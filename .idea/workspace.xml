@@ -6,20 +6,13 @@
         <item name="ROOT" type="e8cecc67:BranchNodeDescriptor" />
         <item name="LOCAL_ROOT" type="e8cecc67:BranchNodeDescriptor" />
       </path>
-      <path>
-        <item name="ROOT" type="e8cecc67:BranchNodeDescriptor" />
-        <item name="REMOTE_ROOT" type="e8cecc67:BranchNodeDescriptor" />
-      </path>
-      <path>
-        <item name="ROOT" type="e8cecc67:BranchNodeDescriptor" />
-        <item name="REMOTE_ROOT" type="e8cecc67:BranchNodeDescriptor" />
-        <item name="GROUP_NODE:origin" type="e8cecc67:BranchNodeDescriptor" />
-      </path>
     </expand>
     <select />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="94a78d9b-312b-4d06-8de3-1ccc9736c4f9" name="Default Changelist" comment="1" />
+    <list default="true" id="94a78d9b-312b-4d06-8de3-1ccc9736c4f9" name="Default Changelist" comment="1">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -35,7 +28,7 @@
   </component>
   <component name="PropertiesComponent">
     <property name="RunOnceActivity.OpenProjectViewOnStart" value="true" />
-    <property name="settings.editor.selected.configurable" value="terminal" />
+    <property name="settings.editor.selected.configurable" value="project.propVCSSupport.Mappings" />
   </component>
   <component name="RecentsManager">
     <key name="MoveFile.RECENT_KEYS">
@@ -58,7 +51,14 @@
       <option name="project" value="LOCAL" />
       <updated>1797518587666</updated>
     </task>
-    <option name="localTasksCounter" value="2" />
+    <task id="LOCAL-00002" summary="1">
+      <created>1797519246110</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1797519246110</updated>
+    </task>
+    <option name="localTasksCounter" value="3" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -82,29 +82,33 @@
       <screen x="0" y="0" width="1536" height="912" />
     </state>
     <state x="144" y="289" key="#com.intellij.fileTypes.FileTypeChooser/0.0.1536.912@0.0.1536.912" timestamp="1795397238584" />
+    <state x="44" y="77" key="DiffContextDialog" timestamp="1797519358574">
+      <screen x="0" y="0" width="1536" height="912" />
+    </state>
+    <state x="44" y="77" key="DiffContextDialog/0.0.1536.912@0.0.1536.912" timestamp="1797519358574" />
     <state x="153" y="222" key="FileChooserDialogImpl" timestamp="1795407614504">
       <screen x="0" y="0" width="1536" height="912" />
     </state>
     <state x="153" y="222" key="FileChooserDialogImpl/0.0.1536.912@0.0.1536.912" timestamp="1795407614504" />
-    <state x="-127" y="125" key="SettingsEditor" timestamp="1795407615655">
+    <state x="62" y="122" key="SettingsEditor" timestamp="1797519565596">
       <screen x="0" y="0" width="1536" height="912" />
     </state>
-    <state x="-127" y="125" key="SettingsEditor/0.0.1536.912@0.0.1536.912" timestamp="1795407615655" />
-    <state x="361" y="189" key="Vcs.Push.Dialog.v2" timestamp="1797518789584">
+    <state x="62" y="122" key="SettingsEditor/0.0.1536.912@0.0.1536.912" timestamp="1797519565596" />
+    <state x="257" y="191" key="Vcs.Push.Dialog.v2" timestamp="1797519743808">
       <screen x="0" y="0" width="1536" height="912" />
     </state>
-    <state x="361" y="189" key="Vcs.Push.Dialog.v2/0.0.1536.912@0.0.1536.912" timestamp="1797518789584" />
-    <state x="576" y="369" key="com.intellij.openapi.vcs.update.UpdateOrStatusOptionsDialogupdate-v2" timestamp="1797519181053">
+    <state x="257" y="191" key="Vcs.Push.Dialog.v2/0.0.1536.912@0.0.1536.912" timestamp="1797519743808" />
+    <state x="576" y="369" key="com.intellij.openapi.vcs.update.UpdateOrStatusOptionsDialogupdate-v2" timestamp="1797519819565">
       <screen x="0" y="0" width="1536" height="912" />
     </state>
-    <state x="576" y="369" key="com.intellij.openapi.vcs.update.UpdateOrStatusOptionsDialogupdate-v2/0.0.1536.912@0.0.1536.912" timestamp="1797519181053" />
+    <state x="576" y="369" key="com.intellij.openapi.vcs.update.UpdateOrStatusOptionsDialogupdate-v2/0.0.1536.912@0.0.1536.912" timestamp="1797519819565" />
     <state x="415" y="108" width="650" height="804" key="find.popup" timestamp="1795398674627">
       <screen x="0" y="0" width="1536" height="912" />
     </state>
     <state x="415" y="108" width="650" height="804" key="find.popup/0.0.1536.912@0.0.1536.912" timestamp="1795398674627" />
-    <state x="523" y="356" key="git4idea.remote.GitConfigureRemotesDialog" timestamp="1797519176949">
+    <state x="523" y="356" key="git4idea.remote.GitConfigureRemotesDialog" timestamp="1797519299438">
       <screen x="0" y="0" width="1536" height="912" />
     </state>
-    <state x="523" y="356" key="git4idea.remote.GitConfigureRemotesDialog/0.0.1536.912@0.0.1536.912" timestamp="1797519176949" />
+    <state x="523" y="356" key="git4idea.remote.GitConfigureRemotesDialog/0.0.1536.912@0.0.1536.912" timestamp="1797519299438" />
   </component>
 </project>
