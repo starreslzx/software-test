@@ -286,12 +286,11 @@ group,total_samples,non_equivalent_samples,equivalent_samples,auto_killed_non_eq
 - `submissions/code/README.md`：完整安装、配置、运行、输出说明。
 - `submissions/code/requirements.txt`：运行环境要求。
 
-先做不花 token 的检查：
+先做不花 token 的离线自检：
 
 ```bash
 cd submissions/code
 node selfcheck.mjs --official <官方source-code路径> --subjects <subject_repositories路径>
-node run_experiment.mjs --group B --dry-run --limit 2 --model <完整模型ID>
 ```
 
-`--group` 可换成 `C`、`D`、`E`。四组实验定义、样本和字段仍以本文档前面章节为准；运行器不会修改本仓库中的样本和历史结果。
+正式运行见 `submissions/code/README.md` 第 7 节。四组实验定义、样本和字段仍以本文档前面章节为准；运行器不会修改本仓库中的样本和历史结果。

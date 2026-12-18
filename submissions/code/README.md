@@ -182,26 +182,6 @@ node selfcheck.mjs --official <path> --subjects <path> --samples <repo>/data/foc
 
 ## 7. 运行实验
 
-### 7.1 先 dry-run（完全不调用模型和官方工具）
-
-```bash
-node run_experiment.mjs \
-  --group B \
-  --model deepseek-flash \
-  --dry-run \
-  --limit 2 \
-  --official <path> \
-  --subjects <path> \
-  --samples <repo>/data/focus100.json \
-  --out-root <repo>/runs
-```
-
-把 `--group` 换成 `C` / `D` / `E` 即可分别预览四组。dry-run 只打印将要执行的官方命令并写 `run_config.json`。
-
-### 7.2 真正运行
-
-去掉 `--dry-run`：
-
 ```bash
 node run_experiment.mjs \
   --group C \
@@ -213,6 +193,8 @@ node run_experiment.mjs \
   --samples <repo>/data/focus100.json \
   --out-root <repo>/runs
 ```
+
+`--group` 换成 `B` / `D` / `E` 即运行对应组。这会真正调用模型、切换分支并做差分验证，需要有效的 API Key。
 
 常用参数：
 
