@@ -20,7 +20,8 @@ import { execFileSync, execSync } from "node:child_process";
 import { createHash } from "node:crypto";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const REPRO = __dirname;
+// REPRO_DIR 可覆盖：指向含 official/source-code、subject_repositories、focus100.json 的实验根目录。
+const REPRO = process.env.REPRO_DIR || __dirname;
 const OFFICIAL = join(REPRO, "official", "source-code");
 const SUBJECTS = join(REPRO, "subject_repositories");
 const FOCUS = join(REPRO, "focus100.json");

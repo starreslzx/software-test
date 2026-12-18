@@ -1,19 +1,21 @@
 // 端到端演示：差分执行能“杀死”一个非等价变异体。
 // 在 plural 仓库创建一个临时分支，注入一个真实非等价变异（默认复数 word+'s' -> word+'es'），
 // 手写测试 plural('dog')==='dogs'：main 应通过、变异分支应失败。完成后删除临时分支。
-const { runJest } = require("D:/桌面/软测小组报告/repro/official/source-code/dist/src/utils/tests.js");
-const { run_stash_and_checkout } = require("D:/桌面/软测小组报告/repro/official/source-code/dist/src/utils/git.js");
-const pm = require("D:/桌面/软测小组报告/repro/official/source-code/dist/src/utils/packageManager.js");
+// 路径可用环境变量 OFFICIAL_DIR / SUBJECTS_DIR 覆盖；下方为原作者机器的默认值。
 const fs = require("fs");
 const { execSync } = require("child_process");
 const path = require("path");
+const SOURCE_CODE = process.env.OFFICIAL_DIR || "D:/桌面/软测小组报告/repro/official/source-code";
+const SUBJECTS = process.env.SUBJECTS_DIR || "D:/桌面/软测小组报告/repro/subject_repositories";
+const { runJest } = require(path.join(SOURCE_CODE, "dist/src/utils/tests.js"));
+const { run_stash_and_checkout } = require(path.join(SOURCE_CODE, "dist/src/utils/git.js"));
+const pm = require(path.join(SOURCE_CODE, "dist/src/utils/packageManager.js"));
 
 // runJest 以 process.cwd() 为编排器根目录，强制切到 source-code。
-const SOURCE_CODE = "D:/桌面/软测小组报告/repro/official/source-code";
 process.chdir(SOURCE_CODE);
 pm.ensureRepoInstalled = async () => {};
 
-const REPO = "D:/桌面/软测小组报告/repro/subject_repositories/plural";
+const REPO = path.join(SUBJECTS, "plural");
 const TEMP = "temp-demo-kill";
 const IDX = path.join(REPO, "index.js");
 const testDir = path.join(SOURCE_CODE, "__selfcheck__");

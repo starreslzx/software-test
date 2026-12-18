@@ -6,7 +6,7 @@
 const fs = require("fs");
 const path = require("path");
 
-const REPRO = __dirname;
+const REPRO = process.env.REPRO_DIR || __dirname;
 const OFFICIAL = path.join(REPRO, "official", "source-code");
 const OUT = path.join(REPRO, "M04_E_ROUNDS");
 const GEN = path.join(OFFICIAL, "generated_tests_E_ROUNDS");

@@ -1,18 +1,31 @@
-# Runtime requirements for the integrated B/C/D/E experiment code
-# Install with your system package manager / Node version manager.
+# ============================================================
+# B/C/D/E 统一实验运行器 —— 运行环境要求
+# 路径：submissions/code/requirements.txt
+# ============================================================
+# 这是 Node 项目（npm scripts + Node 内置模块），不是 pip 项目。
+# 不要用 pip install -r 本文件；下面只是环境清单。
 
-node>=20.19.4
-npm>=10.0.0
-git>=2.40.0
+# ---------- 必需 ----------
+node>=20.19.4        # 官方 LLMutantKiller 要求；本机实测 22.23.4 可用
+npm>=10.0.0          # 随 Node 安装包附带
+git>=2.40.0          # 官方工具需要在 main / mutant-<id> 分支间切换
 
-# Official LLMutantKiller artifact (clone separately, then npm install inside source-code/)
-# https://github.com/neu-se/LLMutantKiller___Artifact
-# Install its dependencies with:
-#   cd <official-artifact>/source-code
-#   npm install
+# ---------- 官方工具（克隆后 npm install / npm ci）----------
+# git clone https://github.com/neu-se/LLMutantKiller___Artifact.git
+# cd LLMutantKiller___Artifact/source-code && npm install
+# 依赖（handlebars / dotenv / yargs / csv-stringify / jest / typescript 等）
+# 由该目录的 package.json + package-lock.json 管理，无需在此重复安装。
 
-# Subject repositories (clone into ../subject_repositories or pass --subjects)
-# https://github.com/neu-se-experiments
+# ---------- 被测仓库 ----------
+# 需预置官方 prepared repositories（原项目 main 分支 + mutant-<id> 分支），
+# 放到 subject_repositories/ 或运行时用 --subjects 指定。
+# 参考：https://github.com/neu-se-experiments
 
-# Python is NOT required to run the experiment runner.
-# The runner uses only Node.js built-in modules.
+# ---------- 可选 ----------
+# Python 3.9+ —— 仅 B 组历史驱动脚本 run_context_ablation.py 需要。
+# C 组源码包自带完整工具副本，用其自身 package-lock.json 安装即可。
+# E 组历史脚本为 Node（.mjs/.cjs），不额外需要 Python。
+
+# ---------- 说明 ----------
+# API 密钥不写在本仓库；按 README 第 4 节在本地 .env 填。
+# .gitignore 已忽略 .env / node_modules / dist / runs。

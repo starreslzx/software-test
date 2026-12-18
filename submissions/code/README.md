@@ -2,19 +2,21 @@
 
 ## 0. 先说结论
 
-GitHub 上的共享仓库 `starreslzx/software-test` 目前只保存了统一说明、样本和各组**结果产物**，没有 B/C/D/E 各自的实验驱动脚本。能找到的可运行代码来源是官方工件仓库：
+`submissions/code/` 汇总了 B/C/D/E 四组的实验代码，分两层：
 
-- 官方仓库：<https://github.com/neu-se/LLMutantKiller___Artifact>
-- 官方实验工具目录：`source-code/`
+1. **统一运行器**（本目录根）：`run_experiment.mjs` 一个入口跑四组，保证样本、模型、温度、轮数、反馈规则和产物格式一致；配套 `prepare_official.mjs`、`selfcheck.mjs`、`lib/`、`patches/`。
+2. **各组原生源码**：`B/`、`C/`、`D/`、`E/` 保存各组自己提交的脚本/补丁（来源见下表）；`F/` 为汇报图表脚本。
 
-因此这里的整合方案是：
+各组源码来源：
 
-1. **不动各组已提交的结果目录**（`submissions/M01`、`M02`、`M03`、`M04`）。
-2. **不改官方仓库原文件**；只在本地克隆的 `source-code/` 上安装最小补丁。
-3. 用一套统一驱动脚本 `run_experiment.mjs` 跑 B/C/D/E 四组，保证样本、模型、温度、轮数、反馈规则、产物格式一致。
-4. 提供 `prepare_official.mjs`、`selfcheck.mjs`、本 README 和根目录 `requirements.txt`。
+| 组 | 目录 | 来源 |
+|---|---|---|
+| B | `B/` | 缩减上下文驱动脚本 + patch |
+| C | `C/` | `member/M01` 分支 `M01_C组实验源码.zip` 解压，含完整官方工具副本 |
+| D | `D/` | `m03` 分支 `source-code` 的 Worker 修改 + diff |
+| E | `E/` | 本机历史驱动脚本（旧版单轮、新版多轮、恢复/自检） |
 
-所有新增代码都在 `submissions/code/`，不改变原有结果文件的主要内容。
+统一运行器不改官方仓库原文件，只在本地克隆的 `source-code/` 上安装最小补丁；也不动各组已提交的结果目录（`submissions/M01`～`M04`）。依赖要求见本目录 `requirements.txt`。所有代码都在 `submissions/code/`，不改变原有结果文件的主要内容。
 
 ---
 
@@ -67,7 +69,7 @@ E 组额外增加 `EQUIVALENT` 类别，用于记录模型在某一轮判定为�
 
 ### 3.1 本机要求
 
-见仓库根目录 `requirements.txt`。核心是：
+见本目录 `submissions/code/requirements.txt`。核心是：
 
 - Node.js >= 20.19.4
 - npm >= 10
@@ -126,7 +128,7 @@ OPENROUTER_API_KEY=你的DeepSeek密钥
 
 ## 5. 安装 B/C/D/E 补丁（只需一次）
 
-共享仓库里只有样本和结果，没有各组运行器源码；官方 `source-code` 原生也不支持 E 组早停、B 组缩减上下文、D 组简单反馈。整合代码通过 `prepare_official.mjs` 给本地官方副本打最小补丁：
+官方 `source-code` 原生不支持 E 组早停、B 组缩减上下文、D 组简单反馈。统一运行器通过 `prepare_official.mjs` 给本地官方副本打最小补丁（各组原生源码另见 `B/C/D/E/` 子目录）：
 
 ```bash
 cd <repo>/submissions/code
@@ -217,6 +219,21 @@ node run_experiment.mjs \
 | C | `full_file` | `detailed` | 完整文件 + 详细失败日志 |
 | D | `full_file` | `simple` | 完整文件 + 只说“未达要求，请重试” |
 | E | `full_file` | `detailed` | 每轮可输出 `EQUIVALENT` 早停 |
+
+### 7.3 各组原生源码如何运行（可选，非统一入口）
+
+这些是各组当时实际用的脚本，保留作证据与独立复跑；日常复跑推荐用上面的统一入口。它们默认路径是原作者本机目录，克隆后请用环境变量指向你自己的实验根目录：
+
+```bash
+export OFFICIAL_DIR=/path/to/LLMutantKiller___Artifact/source-code
+export SUBJECTS_DIR=/path/to/subject_repositories
+export REPRO_DIR=/path/to/repro   # 含 official/source-code、subject_repositories、focus100.json
+```
+
+- `C/`：自带完整工具副本。在 `C/LLMutantKiller___Artifact/source-code/` 下 `npm ci && npm run build`，按 `C/README.md` 用 PowerShell 跑 `scripts/run_C_group.ps1`。
+- `D/`：把 `MutationTestWorker.ts` 覆盖到官方副本对应文件即可（等价补丁见 `group_d_simple_feedback.patch`）。
+- `B/`：见 `B/README.md`（Python 驱动 + `group_b_context_ablation.patch`）。
+- `E/`：`m04_egroup_rounds.mjs` 为新版多轮驱动；`REPRO_DIR` 指向含 `focus100.json`、`subject_repositories/`、`official/source-code/` 的目录。两个 `selfcheck*.cjs` 是零 token 的差分执行自检，同样支持 `OFFICIAL_DIR` / `SUBJECTS_DIR`。
 
 ## 8. 输出结构
 

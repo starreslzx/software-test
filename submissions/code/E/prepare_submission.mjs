@@ -4,7 +4,7 @@ import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, statSy
 import { join, dirname } from "node:path";
 
 const __dirname = dirname(decodeURIComponent(new URL(import.meta.url).pathname).replace(/^\/(\w:)/, "$1"));
-const REPRO = __dirname;
+const REPRO = process.env.REPRO_DIR || __dirname;
 const OFFICIAL = join(REPRO, "official", "source-code");
 const SRC = process.env.M04_SRC_DIR || join(REPRO, "M04_E");
 const GEN_ROOT = process.env.M04_GEN_DIR || join(OFFICIAL, "generated_tests");
