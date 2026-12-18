@@ -37,7 +37,7 @@
 │   ├── B/                    # B 组独立源码（已提交）
 │   ├── C/                    # C 组完整源码包（从 member/M01 分支的 zip 解压）
 │   ├── D/                    # D 组简单反馈源码（m03 分支 source-code 补丁）
-│   ├── E/                    # E 组历史驱动脚本（本目录）
+│   ├── E/                    # E 组多轮驱动脚本（本目录）
 │   └── F/                    # F 组汇报图表脚本
 └── runs/                     # 运行时输出（已 gitignore）
 ```
@@ -250,7 +250,7 @@ export REPRO_DIR=/path/to/repro   # 含 official/source-code、subject_repositor
 - `C/`：自带完整工具副本。在 `C/LLMutantKiller___Artifact/source-code/` 下 `npm ci && npm run build`，按 `C/README.md` 用 PowerShell 跑 `scripts/run_C_group.ps1`。
 - `D/`：把 `MutationTestWorker.ts` 覆盖到官方副本对应文件即可（等价补丁见 `group_d_simple_feedback.patch`）。
 - `B/`：见 `B/README.md`（Python 驱动 + `group_b_context_ablation.patch`）。
-- `E/`：`m04_egroup_rounds.mjs` 为新版多轮驱动；`REPRO_DIR` 指向含 `focus100.json`、`subject_repositories/`、`official/source-code/` 的目录。两个 `selfcheck*.cjs` 是零 token 的差分执行自检，同样支持 `OFFICIAL_DIR` / `SUBJECTS_DIR`。
+- `E/`：`m04_egroup_rounds.mjs` 为多轮驱动；`REPRO_DIR` 指向含 `focus100.json`、`subject_repositories/`、`official/source-code/` 的目录。两个 `selfcheck*.cjs` 是零 token 的差分执行自检，同样支持 `OFFICIAL_DIR` / `SUBJECTS_DIR`。
 
 ## 8. 输出结构
 
