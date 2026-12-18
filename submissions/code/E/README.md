@@ -1,6 +1,6 @@
 # E 组（M04）历史实验脚本
 
-本目录保存 E 组实验过程中实际使用过的原始驱动脚本，按当时运行时的形态保留，便于追溯旧版结果与新版多轮结果的产生过程。
+本目录保存 E 组实验使用的驱动脚本（新版多轮）及配套的提交组装、恢复与自检脚本。旧版单轮驱动已移除；复现结果请以新版多轮脚本或父目录的统一运行器为准。
 
 推荐使用父目录的统一运行器进行复现：
 
@@ -15,11 +15,9 @@ node run_experiment.mjs --group E --model <完整模型ID>
 
 | 文件 | 用途 |
 |---|---|
-| `m04_egroup.mjs` | 旧版单轮 E 组驱动：先做一次 EQUIVALENT/TEST 判断，判 TEST 后生成测试并差分验证 |
-| `m04_egroup_rounds.mjs` | 新版多轮 E 组驱动：每轮可输出 EQUIVALENT 早停，否则继续生成测试，最多 10 轮 |
+| `m04_egroup_rounds.mjs` | 多轮 E 组驱动：每轮可输出 EQUIVALENT 早停，否则继续生成测试，最多 10 轮 |
 | `prepare_submission.mjs` | 从运行产物组装 `submissions/M04/E/` 提交目录，生成 predictions/calls/summary |
-| `recover_from_artifacts.cjs` | 旧版：从官方 artifacts 恢复 successful / EQUIVALENT 结果，避免断网后重复烧 token |
-| `recover_from_artifacts_rounds.cjs` | 新版：对应多轮版本的 artifacts 恢复脚本 |
+| `recover_from_artifacts_rounds.cjs` | 对应多轮版本的 artifacts 恢复脚本，避免断网后重复烧 token |
 | `recollect.cjs` | 历史结果重收集脚本 |
 | `selfcheck.cjs` | 早期差分链路自检脚本 |
 | `selfcheck_kill.cjs` | 早期杀死能力自检脚本 |
