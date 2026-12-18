@@ -1,0 +1,79 @@
+diff --git a/source-code/src/utils/packageManager.ts b/source-code/src/utils/packageManager.ts
+index d92014cf6..58a207033 100644
+--- a/source-code/src/utils/packageManager.ts
++++ b/source-code/src/utils/packageManager.ts
+@@ -12,7 +12,7 @@ async function isModernLockfile(lockPath: string): Promise<boolean> {
+     const j = JSON.parse(raw);
+     const v = j?.lockfileVersion;
+     const hasPackages = !!j?.packages;
+-    return typeof v === "number" && v >= 3 && hasPackages;
++    return typeof v === "number" && v >= 2 && hasPackages;
+   } catch {
+     return false;
+   }
+@@ -30,6 +30,11 @@ function looksLikeLifecycleOrTSFailure(err: any): boolean {
+ }
+ 
+ export async function ensureRepoInstalled(repoPath: string): Promise<void> {
++  const preinstalledSubject = process.env.LLMUTANTKILLER_PREINSTALLED_SUBJECT;
++  if (preinstalledSubject && path.resolve(preinstalledSubject) === path.resolve(repoPath)) {
++    await fs.access(path.join(repoPath, "node_modules", ".package-lock.json"));
++    return;
++  }
+   const env = {
+     ...process.env,
+     CI: "true",
+@@ -107,4 +112,4 @@ export async function ensureSubjectTestDepsInstalled(
+     env: { ...process.env, CI: "true" },
+     maxBuffer: 20 * 1024 * 1024,
+   });
+-}
+\ No newline at end of file
++}
+diff --git a/source-code/src/utils/tests.ts b/source-code/src/utils/tests.ts
+index 1b78d1743..7f01be323 100644
+--- a/source-code/src/utils/tests.ts
++++ b/source-code/src/utils/tests.ts
+@@ -46,7 +46,7 @@ export async function runJest(
+   await ensureRepoInstalled(repoPath);
+ 
+   const orchestratorRoot = process.cwd();
+-  const jestBin = path.join(orchestratorRoot, "node_modules", ".bin", "jest");
++  const jestBin = require.resolve("jest/bin/jest", { paths: [orchestratorRoot] });
+ 
+   const jestConfigCjs = path.join(orchestratorRoot, "jest.config.cjs");
+   const jestConfigJson = path.join(orchestratorRoot, "jest.config.json");
+@@ -75,22 +75,20 @@ export async function runJest(
+   }
+ 
+   const args = [
++    jestBin,
+     "--config",
+-    `"${jestConfig}"`,
++    jestConfig,
+     "--runInBand",
+     noColor ? "--no-color" : "--color",
+     "--runTestsByPath",
+-    `"${testFileAbsPath}"`,
++    testFileAbsPath,
+   ];
+ 
+-  const cmd = `"${jestBin}" ${args.join(" ")}`;
+-
+   return new Promise<JestResult>((resolve) => {
+     let combined = "";
+-    const child = spawn(cmd, {
++    const child = spawn(process.execPath, args, {
+       cwd: orchestratorRoot,
+       env,
+-      shell: true,
+     });
+ 
+     child.stdout.on("data", (d) => {
+@@ -155,4 +153,4 @@ export function extractTestCode(text: string): string {
+   }
+ 
+   return (best?.content ?? text).trim();
+-}
+\ No newline at end of file
++}

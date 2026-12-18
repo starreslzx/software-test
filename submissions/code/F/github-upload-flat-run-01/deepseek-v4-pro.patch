@@ -1,0 +1,15 @@
+diff --git a/source-code/src/core/ChatClient.ts b/source-code/src/core/ChatClient.ts
+index 1abd20542..cce5fbc3e 100644
+--- a/source-code/src/core/ChatClient.ts
++++ b/source-code/src/core/ChatClient.ts
+@@ -114,6 +114,10 @@ export class ChatClient implements IChatClient {
+       temperature: this.temperature,
+     };
+ 
++    if (this.model === "deepseek-v4-pro" && new URL(this.apiEndpoint).hostname === "api.deepseek.com") {
++      body.thinking = { type: "disabled" };
++    }
++
+     if (this.shouldUseTopLevelCacheControl()) {
+       body.cache_control = { type: "ephemeral" };
+     }
