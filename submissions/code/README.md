@@ -91,14 +91,31 @@ D:/桌面/软测小组报告/repro/official/source-code
 
 ### 3.3 准备 subject repositories
 
-实验要求使用官方 prepared repositories（原项目 `main` 分支 + `mutant-<id>` 分支）：
+实验要求使用官方 prepared repositories（原项目 `main` 分支 + `mutant-<id>` 分支）。被测仓库体积大且带完整 git 历史，不随代码打包；请按下面的地址自行克隆到 `subject_repositories/` 目录，运行时用 `--subjects` 指向它。
+
+本实验用到的 13 个项目（均在 `neu-se-experiments` 组织下）：
 
 ```bash
-mkdir -p ../subject_repositories
-cd ../subject_repositories
-git clone https://github.com/neu-se-experiments/zip-a-folder.git
-# ...其余项目同理
+mkdir -p subject_repositories && cd subject_repositories
+for p in Complex.js countries-and-timezones crawler-url-parser delta \
+         image-downloader node-dirty node-geo-point node-jsonfile \
+         plural pull-stream q spacl-core zip-a-folder; do
+  git clone "https://github.com/neu-se-experiments/${p}.git"
+done
 ```
+
+Windows PowerShell 用户可用：
+
+```powershell
+$projects = 'Complex.js','countries-and-timezones','crawler-url-parser','delta',
+            'image-downloader','node-dirty','node-geo-point','node-jsonfile',
+            'plural','pull-stream','q','spacl-core','zip-a-folder'
+foreach ($p in $projects) { git clone "https://github.com/neu-se-experiments/$p.git" }
+```
+
+每个仓库都需要有实验记录中对应的 `mutant-<id>` 分支（官方 prepared repositories 默认自带）。若某个分支缺失，可用 `data/sample_manifest.csv` 里的 mutant ID 核对——该文件记录了 100 个样本的完整 mutant ID，是本次实验的唯一输入清单。
+
+C 组提交包 `C/` 里附有 `subject_revisions.json`，记录了 114 个分支（13 个项目）在实验当时的 commit，可用它把分支锁定到原版本以保证复现（该清单只覆盖 C 组使用的样本）。
 
 注意：官方工具会在 `main` 和 `mutant-<id>` 分支间切换，所以运行前 subject 仓库必须干净，不能有未提交修改。
 
