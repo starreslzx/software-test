@@ -280,6 +280,7 @@ group,total_samples,non_equivalent_samples,equivalent_samples,auto_killed_non_eq
 - `submissions/code/prepare_official.mjs`：给本地官方 `source-code` 副本安装共用补丁（E 组等价早停、B 组缩减上下文、D 组简单反馈）并编译。
 - `submissions/code/selfcheck.mjs`：离线自检，不调用模型。
 - `submissions/code/patches/`：对官方工具的最小补丁文件。
+- `submissions/code/C/`：C 组完整源码包（从 `member/M01` 分支 `M01_C组实验源码.zip` 解压，含运行脚本、补丁、官方工具源码与样本输入）。
 - `submissions/code/D/`：D 组简单反馈源码（来自 `m03` 分支 `source-code` 的 Worker 修改及 diff）。
 - `submissions/code/E/`：E 组历史驱动脚本（旧版单轮、新版多轮、恢复与自检脚本）。
 - `submissions/code/README.md`：完整安装、配置、运行、输出说明。

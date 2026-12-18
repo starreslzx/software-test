@@ -1,0 +1,20 @@
+﻿diff --git a/source-code/src/core/ChatClient.ts b/source-code/src/core/ChatClient.ts
+index 1abd20542b..c5756b3533 100644
+--- a/source-code/src/core/ChatClient.ts
++++ b/source-code/src/core/ChatClient.ts
+@@ -118,6 +118,15 @@ export class ChatClient implements IChatClient {
+       body.cache_control = { type: "ephemeral" };
+     }
+ 
++    // Local patch (M01 / group C): allow forcing DeepSeek thinking mode on/off
++    // via LLM_THINKING=enabled|disabled. DeepSeek enables thinking by default,
++    // and thinking mode ignores temperature, so the experiment must set
++    // LLM_THINKING=disabled to keep temperature=0.5 effective.
++    const thinkingMode = process.env.LLM_THINKING;
++    if (thinkingMode) {
++      body.thinking = { type: thinkingMode };
++    }
++
+     const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+     const warnRed = (s: string) => `\x1b[31m${s}\x1b[0m`;
+     let lastErr: any = null;

@@ -1,0 +1,8 @@
+.env
+.env.*
+!.env.example
+node_modules/
+dist/
+generated_tests*/
+subject_repositories/
+*.log
